@@ -1,0 +1,22 @@
+# Fdb version 4
+["pdflatex"] 1796935672.07123 "/run/media/rtx/Files/Study/Semester 5/Minor/latex_report/main.tex" "main.pdf" "main" 1796935672.14516 2
+  "/run/media/rtx/Files/Study/Semester 5/Minor/latex_report/main.tex" 1796935618.40836 86710 632b870693de690cd8c4e4257d32ae9e ""
+  "/usr/share/texmf-dist/tex/generic/iftex/iftex.sty" 1775415801 7984 7dbb9280f03c0a315425f1b4f35d43ee ""
+  "/usr/share/texmf-dist/tex/generic/iftex/ifvtex.sty" 1775415801 1057 525c2192b5febbd8c1f662c9468335bb ""
+  "/usr/share/texmf-dist/tex/latex/base/article.cls" 1775415801 20144 b966087dda3b194755eb460d32e2ef75 ""
+  "/usr/share/texmf-dist/tex/latex/base/size10.clo" 1775415801 8448 686612a86f0e04f41ea577f5ec7e83d8 ""
+  "/usr/share/texmf-dist/tex/latex/fontspec/fontspec.sty" 1775415801 3804 debc05110ffb506cef68ea4e72c7bcee ""
+  "/usr/share/texmf-dist/tex/latex/geometry/geometry.sty" 1775415801 41601 9cf6c5257b1bc7af01a58859749dd37a ""
+  "/usr/share/texmf-dist/tex/latex/graphics/keyval.sty" 1775415801 2671 d9941f4bf4750e9b0603c9a2ec54693b ""
+  "/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def" 1775415801 30662 bfd6e864f4ffc5018b0e2b6260c3181c ""
+  "/usr/share/texmf-dist/tex/latex/l3kernel/expl3.sty" 1775415801 6558 45786cbbf5684a09ee65aa45a7b367e0 ""
+  "/usr/share/texmf-dist/tex/latex/l3packages/xparse/xparse.sty" 1775415801 10176 c2fc1c663b3f3899ddac6e6ed3fb1d7e ""
+  "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
+  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1792535593 3084561 182774a8f8357d6bacba698f402bfadd ""
+  "main.aux" 1796935664.06901 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "main.tex" 1796935618.40836 86710 632b870693de690cd8c4e4257d32ae9e ""
+  (generated)
+  "main.aux"
+  "main.log"
+  "main.pdf"
+  (rewritten before read)

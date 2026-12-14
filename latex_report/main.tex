@@ -1,0 +1,1000 @@
+\documentclass[10pt,letterpaper]{article}
+
+% --------------------------------------------------
+% Page layout matching Project_Report.docx (US Letter, single-column IEEE style)
+% --------------------------------------------------
+\usepackage[
+  letterpaper,
+  left=0.72in,
+  right=0.72in,
+  top=0.72in,
+  bottom=0.72in,
+  headheight=14pt,
+  headsep=16pt
+]{geometry}
+
+% --------------------------------------------------
+% Fonts (XeLaTeX: TeX Gyre TermesX with true Small Caps + Noto Serif Devanagari)
+% --------------------------------------------------
+\usepackage{fontspec}
+\setmainfont{TeXGyreTermesX}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold,
+  ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic
+]
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}[Scale=0.84]
+\newfontfamily\devfont{Noto Serif Devanagari}[Script=Devanagari,Scale=0.95]
+\newcommand{\dev}[1]{{\devfont #1}}
+\newcommand{\inr}{{\devfont ₹}}
+
+% --------------------------------------------------
+% Core typography, math, tables, colors, graphics
+% --------------------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{cite}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\usepackage{url}
+
+% --------------------------------------------------
+% TikZ for clean vector architecture & state diagrams
+% --------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+
+% --------------------------------------------------
+% Color palette matching Project_Report.docx
+% --------------------------------------------------
+\definecolor{tblhead}{HTML}{DCE6F1}
+\definecolor{tblborder}{HTML}{6E7E8E}
+\definecolor{algobg}{HTML}{FAFBFC}
+\definecolor{algoborder}{HTML}{4A5568}
+\definecolor{linkblue}{HTML}{1155CC}
+
+% Diagram pastel palette (matching Fig. 1–4 of reference report)
+\definecolor{nodeIO}{HTML}{E6EEF5}      % blue-grey: control / I/O / UI
+\definecolor{nodeGPU}{HTML}{FBEBD3}     % amber: local GPU
+\definecolor{nodeCPU}{HTML}{DFF0E6}     % green: local CPU / rules / retrieval
+\definecolor{nodeSafety}{HTML}{FADEDE}  % red: safety / guard / abstention
+\definecolor{nodeStore}{HTML}{EAE4F4}   % violet: data store / index / cache
+\definecolor{nodeCloud}{HTML}{E2F0FB}   % sky blue: cloud Gemini API
+\definecolor{strokeDark}{HTML}{3B4754}
+
+% --------------------------------------------------
+% Header / Footer (top-right page number like reference DOCX)
+% --------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --------------------------------------------------
+% IEEE-style Section & Subsection Formatting
+% --------------------------------------------------
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+\titleformat{\section}
+  {\normalfont\normalsize\scshape\centering}
+  {\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{5pt plus 1pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\itshape}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% --------------------------------------------------
+% Captions (IEEE style: TABLE I centered small caps; Fig. 1. left/center)
+% --------------------------------------------------
+\captionsetup[figure]{
+  font=footnotesize,
+  labelfont=rm,
+  labelsep=period,
+  name=Fig.,
+  skip=5pt
+}
+\captionsetup[table]{
+  font={footnotesize,sc},
+  labelfont={footnotesize,sc},
+  labelsep=newline,
+  name=TABLE,
+  justification=centering,
+  skip=4pt
+}
+\renewcommand{\thetable}{\Roman{table}}
+
+% --------------------------------------------------
+% Boxed Algorithm Environment (atomic: heading never splits from body)
+% --------------------------------------------------
+\newcounter{algo}
+\newenvironment{algobox}[1]{%
+  \refstepcounter{algo}%
+  \begin{tcolorbox}[
+    colback=algobg,
+    colframe=algoborder,
+    colbacktitle=tblhead,
+    coltitle=black,
+    fonttitle=\bfseries\small,
+    title={Algorithm~\thealgo: #1},
+    boxrule=0.6pt,
+    arc=1.5pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    toptitle=3pt,
+    bottomtitle=3pt,
+    before skip=6pt,
+    after skip=6pt
+  ]%
+  \ttfamily\footnotesize\setlength{\parindent}{0pt}\setlength{\parskip}{1.5pt}%
+}{%
+  \end{tcolorbox}%
+}
+
+% Compact paragraph indent & spacing (IEEE style)
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{1.5pt}
+\renewcommand{\arraystretch}{1.18}
+
+% Helper column types
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\begin{document}
+
+% ==========================================================================
+% PAGE 1: COVER PAGE
+% ==========================================================================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{0.25in}
+  {\fontsize{17}{22}\selectfont\bfseries
+    Full-Duplex Multilingual Voice-First Academic AI Assistant with\\
+    Hybrid Retrieval and Low-Latency Speech Synthesis for\\
+    Low-Resource Vernacular Dialects\par}
+
+  \vspace{0.28in}
+  {\large Project report submitted for\par}
+  \vspace{0.10in}
+  {\large\bfseries 5\textsuperscript{th} Semester Minor Project\par}
+  \vspace{0.10in}
+  {\large\bfseries in\par}
+  \vspace{0.10in}
+  {\large\bfseries Department of Artificial Intelligence and Data Science\par}
+
+  \vspace{0.34in}
+  {\large By,\par}
+  \vspace{0.14in}
+  {\large\bfseries
+    Punyansh Thakur (Roll No.\ 241020461)\\[6pt]
+    Harsh Dadsena (Roll No.\ 241020433)\\[6pt]
+    Aakash Sen (Roll No.\ 241000202)\par}
+
+  \vspace{0.35in}
+  \includegraphics[width=2.05in]{assets/iiitnr_logo.png}
+
+  \vspace{0.35in}
+  {\large\bfseries
+    Department of Artificial Intelligence and Data Science\\[6pt]
+    Dr.\ Shyama Prasad Mukherjee\\[6pt]
+    International Institute of Information Technology, Naya Raipur\\[6pt]
+    (A Joint Initiative of Govt.\ of Chhattisgarh and NTPC)\\[6pt]
+    \normalsize
+    Email: \textcolor{linkblue}{\underline{\href{mailto:iiitnr@iiitnr.ac.in}{iiitnr@iiitnr.ac.in}}},
+    Tel: (0771) 2474040,
+    Web: \textcolor{linkblue}{\underline{\href{https://www.iiitnr.ac.in}{www.iiitnr.ac.in}}}\par}
+\end{center}
+\clearpage
+
+% ==========================================================================
+% PAGE 2: CERTIFICATE
+% ==========================================================================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{0.35in}
+  {\Large\bfseries CERTIFICATE\par}
+\end{center}
+
+\vspace{0.45in}
+\noindent{\large\linespread{1.45}\selectfont
+This is to certify that the project titled ``Full-Duplex Multilingual Voice-First Academic AI Assistant with Hybrid Retrieval and Low-Latency Speech Synthesis for Low-Resource Vernacular Dialects'' by Punyansh Thakur, Harsh Dadsena, and Aakash Sen has been carried out under my supervision and that this work has not been submitted elsewhere for a degree.\par}
+
+\vfill
+\begin{flushright}
+  {\large (Signature of Guide)\par}
+  \vspace{0.32in}
+  \rule{3.2in}{0.6pt}\\[8pt]
+  {\large\bfseries Prof.\ Santosh Kumar\\[6pt]
+  [Designation]\\[6pt]
+  Department of Artificial Intelligence and Data Science\\[6pt]
+  Dr.\ SPM IIIT-NR\\[6pt]
+  November, 2026\par}
+\end{flushright}
+\vspace*{0.45in}
+\clearpage
+
+% ==========================================================================
+% PAGE 3: DECLARATION
+% ==========================================================================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{0.35in}
+  {\Large\bfseries Declaration\par}
+\end{center}
+
+\vspace{0.45in}
+\noindent{\large\linespread{1.45}\selectfont
+I declare that this written submission represents my ideas in my own words and where others' ideas or words have been included, I have adequately cited and referenced the original sources. I also declare that I have adhered to all principles of academic honesty and integrity and have not misrepresented or fabricated or falsified any idea/data/fact/source in my submission. I understand that any violation of the above will be cause for disciplinary action by the Institute and can also evoke penal action from the sources which have thus not been properly cited or from whom proper permission has not been taken when needed.\par}
+
+\vfill
+\begin{flushright}
+  {\large (Signature of Authors)\par}
+  \vspace{0.30in}
+  \rule{2.8in}{0.6pt}\\[8pt]
+  {\large\bfseries Punyansh Thakur, Harsh Dadsena, Aakash Sen\\[6pt]
+  (Roll Nos.: 241020461, 241020433, 241000202)\par}
+\end{flushright}
+
+\vspace{0.40in}
+\noindent{\large\bfseries Date : \rule{2.2in}{0.6pt}\par}
+\vspace*{0.45in}
+\clearpage
+
+% ==========================================================================
+% PAGE 4: PLAGIARISM REPORT
+% ==========================================================================
+\setcounter{page}{4}
+\begin{center}
+  \vspace*{0.35in}
+  {\Large\bfseries PLAGIARISM REPORT\par}
+  \vspace{0.22in}
+  {\normalsize\bfseries
+    (The plagiarism of the minor project report must be less than 10\% for final acceptance of the report by panel members)\par}
+\end{center}
+\clearpage
+
+% ==========================================================================
+% PAGE 5: APPROVAL SHEET
+% ==========================================================================
+\begin{center}
+  \vspace*{0.35in}
+  {\Large\bfseries Approval Sheet\par}
+\end{center}
+
+\vspace{0.40in}
+\noindent{\large\linespread{1.45}\selectfont
+This project report entitled ``Full-Duplex Multilingual Voice-First Academic AI Assistant with Hybrid Retrieval and Low-Latency Speech Synthesis for Low-Resource Vernacular Dialects'' by ``Punyansh Thakur, Harsh Dadsena, Aakash Sen'' is approved for 5\textsuperscript{th} Semester Minor Project.\par}
+
+\vspace{1.15in}
+\begin{flushright}
+  {\large (Signature of Examiner - I)\par}
+  \vspace{0.25in}
+  \rule{2.6in}{0.6pt}\\[6pt]
+  {\large Name of Examiner - I\par}
+
+  \vspace{0.85in}
+  {\large (Signature of Examiner - II)\par}
+  \vspace{0.25in}
+  \rule{2.6in}{0.6pt}\\[6pt]
+  {\large Name of Examiner - II\par}
+
+  \vspace{0.85in}
+  {\large (Signature of Chair)\par}
+  \vspace{0.25in}
+  \rule{2.6in}{0.6pt}\\[6pt]
+  {\large Name of Chair\par}
+\end{flushright}
+
+\vfill
+\noindent{\large Date: \rule{1.8in}{0.6pt}\hspace{0.25in}Place: \rule{2.0in}{0.6pt}\par}
+\vspace*{0.35in}
+\clearpage
+
+% ==========================================================================
+% TECHNICAL REPORT BODY (IEEE SINGLE-COLUMN FORMAT)
+% ==========================================================================
+\begin{center}
+  {\normalsize Punyansh Thakur, Harsh Dadsena, and Aakash Sen\par}
+  \vspace{6pt}
+  {\fontsize{18}{23}\selectfont
+    Full-Duplex Multilingual Voice-First Academic AI Assistant with\\
+    Hybrid Retrieval and Low-Latency Speech Synthesis for\\
+    Low-Resource Vernacular Dialects\par}
+\end{center}
+
+\vspace{6pt}
+
+\noindent\textbf{\textit{Abstract---}\footnotesize
+Institutional academic portals typically distribute admissions policies, ordinances, curricula, and fee schedules across dozens of lengthy English documents, creating an accessibility barrier for regional students and parents who prefer spoken Hindi or low-resource vernacular dialects such as Chhattisgarhi (ISO 639-3: \texttt{hne}). Standard text chatbots and commercial voice assistants struggle with dialect speech recognition, cross-lingual retrieval against English regulations, multi-turn coreference, unverified hallucinations, and brittle browser audio playback. This report presents the design, implementation, and empirical evaluation of a full-duplex, multilingual, voice-first academic AI assistant engineered for Dr.\ Shyama Prasad Mukherjee International Institute of Information Technology, Naya Raipur (IIIT-NR). The system operates as three decoupled microservices: a Streamlit web interface with a top-window client-side Voice Activity Detection (VAD) controller and sequential Web Audio scheduler (port~8501); a GPU-accelerated dual-engine Speech-to-Text (STT) service combining Faster-Whisper \texttt{large-v3-turbo} and Meta MMS-1B (\texttt{hne} adapter) with Devanagari matra repair and spoken-acronym normalization (port~8001); and a hybrid streaming Text-to-Speech (TTS) service routing Chhattisgarhi and Hindi to local GPU Coqui VITS checkpoints (1.25$\times$ pace with Indian-system Devanagari numeral verbalization) and English to native Windows SAPI (1.0$\times$ pace) over WebSocket packet-history replay (port~8000). Grounded reasoning runs over 92 official institutional documents (2,523 single-page chunks) via a cross-lingual query rewriter, hybrid FAISS \texttt{IndexFlatIP} (3,072-dimensional \texttt{gemini-embedding-2}) and in-memory Okapi BM25+ fused by Reciprocal Rank Fusion (RRF), listwise Gemini reranking, a voice-call persona prompt builder, and an Answer Guard citation circuit breaker. Across three automated end-to-end voice benchmarks, the system achieves a 95.5\% pass rate (191/200) on a 200-question trilingual suite with 100.0\% safe refusal on 23 out-of-scope and adversarial prompts, 92.6\% (25/27) on colloquial spoken utterances, and 94.4\% (17/18) on multi-turn coreference dialogues, with 100\% STT/TTS reliability, a median end-to-end latency of 6.36~s (499~ms median TTS), $\approx 4.5$~GB total local VRAM on a 6~GB laptop GPU, and 489 unit tests. We also analyze all observed failure modes and outline a latency optimization roadmap targeting sub-2~s time-to-first-audio.}
+
+\vspace{5pt}
+\noindent\textbf{\textit{Impact Statement---}\footnotesize
+Prospective students and parents across Chhattisgarh frequently navigate high-stakes decisions—such as state domicile quotas, JoSAA/CSAB reporting rules, fee schedules, branch-sliding cutoffs, and fellowship stipends—without fluent English literacy or rapid access to academic offices. By combining local GPU vernacular speech models for Chhattisgarhi and Hindi with citation-verified hybrid retrieval and natural telephone-style voice delivery, this project lowers the linguistic and technical barrier to verified institutional guidance. Because the speech stack fits within a single consumer 6~GB GPU and decouples acoustic streaming from reasoning via lightweight FastAPI microservices, public universities can deploy vernacular voice helpdesks at low operational cost while preserving verifiable source provenance and safe out-of-scope abstention.}
+
+\vspace{5pt}
+\noindent\textbf{\textit{Index Terms---}\footnotesize
+Conversational AI, cross-lingual query rewriting, full-duplex voice agents, hybrid retrieval, low-resource dialects, retrieval-augmented generation, speech synthesis.}
+
+\vspace{4pt}
+
+% ==========================================================================
+% SECTION I: INTRODUCTION
+% ==========================================================================
+\section{Introduction}
+
+Spoken dialogue is the most accessible interface for prospective students, parents, and campus visitors who need fast, authoritative answers regarding university admissions, tuition fees, academic ordinances, and campus facilities. Yet institutional knowledge at higher-education campuses in India is predominantly archived in long English PDFs, regulatory handbooks, and syllabus catalogs. In Chhattisgarh, where families commonly communicate in Chhattisgarhi (ISO~639-3: \texttt{hne}), Hindi (\texttt{hi}), or code-mixed Hinglish alongside English (\texttt{en}), navigating 90+ institutional files to confirm a 75\% attendance rule, a 50\% state domicile quota, or a \inr 90,000 semester tuition fee creates substantial friction.
+
+Deploying a reliable voice-first Retrieval-Augmented Generation (RAG) assistant for this setting requires solving end-to-end engineering challenges across the entire speech-to-speech stack rather than wrapping a single cloud API around a vector database. Commercial Automatic Speech Recognition (ASR) models frequently misclassify or overwrite Chhattisgarhi lexical markers (such as \dev{कतेक}, \dev{बर}, \dev{हावे}, and \dev{ओमा}), while open Connectionist Temporal Classification (CTC) adapters detach Devanagari vowel signs (\textit{matras}). Standard dense retrieval over English corpora degrades when queried in vernacular scripts or with elliptical multi-turn follow-ups (\textit{``What is its fees?''}, ``\dev{ओमा कतेक सीट आरक्षित हे?}''). Generative language models can hallucinate plausible yet fabricated rules, emit unpronounceable raw digits (\inr\texttt{90,000}, \texttt{75\%}) that neural Text-to-Speech (TTS) models skip, or read robotic boilerplate (\textit{``As per the available documents...''}) that breaks natural telephone-style interaction. Finally, implementing true hands-free full-duplex voice loops inside a modern browser requires overcoming Chromium autoplay policies, iframe re-mounting in reactive web frameworks, WebSocket race conditions, and WebM container decoding failures.
+
+This report documents the architecture, implementation, and empirical verification of the \textbf{IIIT-NR Multilingual Voice-First Academic AI Assistant}, engineered for Dr.\ SPM IIIT Naya Raipur. The platform integrates: (i)~a GPU-accelerated dual-engine STT microservice (\texttt{faster-whisper} \texttt{large-v3-turbo} and Meta MMS-1B \texttt{hne} adapter) with Silero VAD streaming support; (ii)~a cross-lingual query rewriter and dialect-sticky language detector; (iii)~a hybrid FAISS + in-memory Okapi BM25+ retriever fused via Reciprocal Rank Fusion (RRF) and refined by a listwise Gemini cross-encoder reranker over 92 official documents (2,523 chunks); (iv)~an Answer Guard citation circuit breaker; and (v)~a hybrid low-latency TTS microservice pairing local GPU Coqui VITS voices (at 1.25$\times$ pace with Devanagari numeral verbalization) for Chhattisgarhi and Hindi with native Windows SAPI (at 1.0$\times$ pace) for English, orchestrated in a hands-free full-duplex browser voice call loop.
+
+% ==========================================================================
+% SECTION II: MOTIVATION
+% ==========================================================================
+\section{Motivation}
+
+Four practical failure modes observed in naive text and voice RAG assistants motivate the system design. First, \textbf{vernacular ASR fragility}: general-purpose Whisper models omit Chhattisgarhi as a native language target and suffer phonetic misrecognitions on institutional acronyms (transcribing spoken \textit{``Triple IT''} as ``\dev{प्रिबल}~IIT'' or \textit{``Triple eye tea''}), whereas Meta MMS-1B covers \texttt{hne} but produces detached Devanagari matras under CTC decoding. Second, \textbf{cross-lingual and multi-turn retrieval drift}: because all 92 source documents at IIIT-NR are authored in English, raw vernacular queries and pronoun-heavy follow-ups (``\dev{ओखर बर का का दस्तावेज जमा करना पड़ही?}'') fail to match exact academic terminology such as JoSAA, CSAB, CPI, or CMIT unless rewritten into standalone English search queries before retrieval. Third, \textbf{groundedness and safety on institutional policy}: an unverified LLM can invent non-existent medical (MBBS) or law (LLB) programs, leak provider error payloads, or fabricate page numbers; every factual response must be strictly grounded and bounded by verifiable page citations, while out-of-scope and prompt-injection queries must be politely refused aloud without terminating the voice call. Fourth, \textbf{full-duplex audio usability and hardware headroom}: running local neural STT and TTS alongside a browser voice loop on a single consumer 6~GB RTX laptop GPU demands tight VRAM budgeting ($\approx 4.5$~GB total), deterministic number-to-word verbalization for Devanagari VITS, non-blocking WebSocket packet replay, and strict browser audio guards. Table~\ref{tab:challenges} summarizes these engineering challenges and our corresponding mechanisms.
+
+\begin{table}[H]
+\centering
+\caption{Challenges Motivating the Work and the Architectural Response in This Project}
+\label{tab:challenges}
+\footnotesize
+\begin{tabularx}{\textwidth}{|L{1.22in}|Y|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{Challenge} & \textbf{Observed Failure in Naive Systems} & \textbf{Response in This Work} \\
+\hline
+Dialect ASR \& acronyms & Whisper lacks \texttt{hne} support and mishears ``Triple IT''; MMS CTC detaches Devanagari matras & Dual-engine GPU STT: Faster-Whisper \texttt{large-v3-turbo} + Meta MMS-1B (\texttt{hne}), \texttt{clean\_mms\_devanagari}, and spoken-acronym normalizer \\
+\hline
+Cross-lingual \& multi-turn lookup & Vernacular queries and pronouns (\dev{ओमा}, \dev{इसमें}, \textit{its}) fail against English ordinances & Dialect-sticky language detector + few-shot cross-lingual query rewriter resolving anaphora over a 6-message window \\
+\hline
+Exact terms vs.\ semantics & Dense search blurs acronyms (CSAB, CMIT, CPI, DSAI); BM25 alone misses paraphrases & Hybrid FAISS \texttt{IndexFlatIP} (3,072-d \texttt{gemini-embedding-2}) + in-memory Lucene BM25+ fused via RRF ($k=60$) + listwise LLM reranker \\
+\hline
+Hallucination \& OOS leakage & Single-pass LLM answers off-topic/adversarial prompts or invents page numbers & 3-layer defense: dense/lexical-coverage floor, reranker gate ($\ge 4.0$), and Answer Guard verifying cited pages $\subseteq$ retrieved pages \\
+\hline
+TTS numeral skips \& robotic tone & Coqui VITS skips raw digits (\inr 90,000, 75\%); prompts repeat greetings and cite ``documents'' & Voice Call Persona (Turn-1 greeting only, counselor tone) + \texttt{num\_to\_hindi} Indian-system normalizer + citation stripping \\
+\hline
+Full-duplex browser reliability & Streamlit iframe reloads kill VAD; WebSocket drops early chunks; short WebM triggers \texttt{EncodingError} & Top-window master VAD controller, AudioContext gesture unlock, 1.5~s min-duration guard, WebSocket packet-history replay, sequential Promise queue \\
+\hline
+Consumer GPU VRAM ceiling & Co-locating local LLM + STT + TTS exceeds 6~GB laptop VRAM & Decoupled cloud Gemini reasoning + local GPU speech ($\approx 4.5$~GB total: VITS 1.2~GB + Whisper 1.5~GB + MMS 1.8~GB) with 1.5~GB headroom \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Contributions}
+
+The major contributions of this minor project are summarized below:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt,label=\arabic*)]
+  \item \textbf{Three-Microservice Full-Duplex Multilingual Voice Platform:} An end-to-end hands-free conversational architecture supporting Chhattisgarhi, Hindi, and English across a Streamlit client (:8501), GPU Dual-Engine STT service (:8001), and Hybrid GPU/SAPI Streaming TTS service (:8000), fitting within $\approx 4.5$~GB of GPU VRAM on a consumer 6~GB RTX laptop.
+  \item \textbf{Dialect-Aware Speech Processing \& Browser Turn-Taking:} Dual ASR routing (\texttt{faster-whisper} \texttt{large-v3-turbo} + Meta MMS-1B \texttt{hne}) with Devanagari matra repair and spoken-acronym normalization, paired with a top-window client-side VAD controller, WebSocket packet-history replay buffer, sequential Web Audio Promise scheduler, and browser \texttt{EncodingError} guardrails.
+  \item \textbf{Cross-Lingual Hybrid RAG with Multi-Layer Anti-Hallucination Gating:} A header-aware ingestion pipeline indexing 92 official IIIT-NR Markdown documents (2,523 single-page chunks) into 3,072-dimensional FAISS \texttt{IndexFlatIP} and custom in-memory Lucene BM25+, coupled with a dialect-sticky cross-lingual query rewriter, RRF fusion, listwise Gemini reranker, and an Answer Guard citation verifier.
+  \item \textbf{Human-Like Voice Call Persona \& Hybrid Low-Latency TTS:} Conversational telephone prompts that avoid repetitive greetings and robotic document disclaimers, paired with deterministic Indian-system Devanagari numeral verbalization (\texttt{num\_to\_hindi}), 1.25$\times$ GPU Coqui VITS synthesis for Indic scripts, and 1.0$\times$ native Windows SAPI synthesis ($\approx 110$~ms mean latency) for English.
+  \item \textbf{Comprehensive Empirical Verification:} Automated evaluation across 200 trilingual inquiries, 27 colloquial spoken queries, and 18 multi-turn coreference turns—backed by 489 automated unit tests in \texttt{tests/} (plus 28 STT service tests), transparent error analysis, and a measured latency roadmap toward sub-2~s time-to-first-audio.
+\end{enumerate}
+
+\noindent\textbf{Organization of the Report:} Section~\ref{sec:lit} reviews related literature and identifies research gaps. Section~\ref{sec:prob} formally defines the system objective and constraints. Section~\ref{sec:framework} details the proposed architecture, algorithms, and microservices. Section~\ref{sec:eval} presents experimental protocols, quantitative results, charts, and failure analysis. Section~\ref{sec:conc} concludes with a prioritized optimization roadmap.
+
+% ==========================================================================
+% SECTION III: LITERATURE WORK
+% ==========================================================================
+\section{Literature Work}
+\label{sec:lit}
+
+Our system builds on five intersecting research areas: multilingual and low-resource speech recognition, end-to-end neural speech synthesis, hybrid dense--lexical retrieval with rank fusion, LLM-based query rewriting and listwise reranking, and selective grounding with citation verification in full-duplex voice agents. Table~\ref{tab:lit} compares foundational techniques, corpora, reported benchmarks, and the specific limitations that shape our design.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of Reviewed Literature and Foundational Systems}
+\label{tab:lit}
+\footnotesize
+\begin{tabularx}{\textwidth}{|L{0.92in}|L{1.45in}|L{1.15in}|L{1.22in}|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{Ref.} & \textbf{Technique Used} & \textbf{Database / Scope} & \textbf{Accuracy / Measures} & \textbf{Remarks (Observations / Limitations)} \\
+\hline
+Whisper~\cite{radford2023whisper} \& Faster-Whisper~\cite{klein2020ctranslate2} & Weakly supervised encoder--decoder Transformer; CTranslate2 \texttt{float16} inference & $\approx 680{,}000$~h web audio, 99 languages & Strong multilingual WER; 4$\times$ faster with CTranslate2 & Omits Chhattisgarhi (\texttt{hne}); prone to silence hallucinations and acronym errors without hotwords \\
+\hline
+Meta MMS~\cite{pratap2023mms} & Wav2Vec2 1B self-supervised backbone with language-specific adapters and CTC head & Pre-trained on $\approx 1{,}400$ languages; adapters for 1,100+ & Lower WER than Whisper on low-resource languages & Supports \texttt{hne}, but CTC decoding inserts spaces before Devanagari matras, requiring regex repair \\
+\hline
+VITS~\cite{kim2021vits} & Conditional VAE + normalizing flows + adversarial HiFi-GAN decoder & LJ Speech, VCTK, Indic checkpoints & MOS 4.43 on LJ Speech (ground truth 4.46) & Fast single-stage synthesis; skips or mispronounces raw digits, currency, and Latin acronyms without normalization \\
+\hline
+Silero VAD~\cite{silerovad2021} & Lightweight ONNX neural voice activity detector & Multilingual speech corpora & Sub-millisecond frame inference & Strictly requires 512-sample frames at 16~kHz; needs residual buffering for arbitrary streaming packet sizes \\
+\hline
+RAG~\cite{lewis2020rag} & Bi-encoder dense retriever + sequence-to-sequence generator & Wikipedia; NQ, TriviaQA, WebQuestions & Strong open-domain QA at publication & Lacks post-generation citation validation and out-of-scope abstention; dense search blurs exact codes \\
+\hline
+Okapi BM25~\cite{robertson2009bm25} \& RRF~\cite{cormack2009rrf} & Probabilistic lexical ranking and scale-free reciprocal rank fusion & TREC collections & RRF consistently outperforms individual rankers & Needs domain tokenization; RRF requires no cross-system score calibration between cosine and BM25 \\
+\hline
+FAISS~\cite{johnson2021faiss} & Exact inner-product (\texttt{IndexFlatIP}) and ANN vector indexing & Million-to-billion vector sets & Exact cosine similarity on L2-normalized vectors & No native metadata filtering; requires oversampling when applying document filters \\
+\hline
+Gemini Embeddings \& Flash~\cite{google2025gemini} & Task-typed 3,072-d dense embeddings (\texttt{RETRIEVAL\_QUERY/DOCUMENT}) & Multilingual web and academic corpora & High multilingual semantic recall & High cosine similarity band overlaps OOS queries; requires reranker precision gating and rate-limit backoff \\
+\hline
+RankGPT~\cite{sun2023rankgpt} & Zero-shot listwise LLM cross-encoder reranking & TREC DL, BEIR benchmarks & Outperforms bi-encoders on zero-shot NDCG@10 & Adds one LLM call ($\approx 1.27$~s); must be fail-safe and avoid truncating multi-row fee/cutoff tables \\
+\hline
+Query Rewriting~\cite{ma2023rewrite} & Rewrite-Retrieve-Read paradigm for RAG & Open-domain and multi-hop QA & Improves retrieval recall on underspecified queries & Unconditional rewriting adds latency; heuristic gating avoids rewriting standalone English turns \\
+\hline
+Adaptive-RAG~\cite{jeong2024adaptiverag} & Complexity classifier routing between no, single, and multi-step retrieval & Single- and multi-hop QA sets & Better accuracy--efficiency trade-off & Bypassing retrieval altogether is unsafe for verifiable institutional regulations \\
+\hline
+ALCE~\cite{gao2023alce} & Citation-grounded LLM generation and automated citation evaluation & ASQA, QAMPARI, ELI5 & Measures citation recall and precision & Standard LLMs still omit or hallucinate page numbers without a deterministic circuit breaker \\
+\hline
+Selective Classification~\cite{geifman2017selective} & Reject option trading coverage for bounded selective risk & Vision and NLP benchmarks & Risk--coverage curves & Adapted here as a 3-layer retrieval + Answer Guard circuit breaker with spoken refusals \\
+\hline
+Web Audio API~\cite{w3c2021webaudio} & Browser-native low-latency PCM decoding and clock-scheduled playback & W3C Web standard & Sample-accurate \texttt{AudioContext} scheduling & Autoplay restrictions and async \texttt{decodeAudioData} races require user-gesture unlock and Promise queuing \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Observations, Research Gaps, and Challenges}
+
+Synthesizing Table~\ref{tab:lit} highlights three concrete engineering and research gaps addressed in this work:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt,label=\arabic*)]
+  \item \textbf{Gap 1: End-to-end dialect voice pipelines for Indic academic counseling.} While Whisper~\cite{radford2023whisper}, Meta MMS~\cite{pratap2023mms}, and VITS~\cite{kim2021vits} are individually well-studied, few documented systems combine dual-engine GPU ASR, CTC Devanagari matra repair, spoken-acronym normalization, dialect-sticky language tracking, and Indian-system numeral verbalization into a cohesive trilingual (Chhattisgarhi/Hindi/English) voice agent.
+  \item \textbf{Gap 2: Cross-lingual grounded RAG with deterministic citation verification and spoken abstention.} Prior RAG work studies hybrid retrieval~\cite{cormack2009rrf}, query rewriting~\cite{ma2023rewrite}, listwise reranking~\cite{sun2023rankgpt}, and citation evaluation~\cite{gao2023alce} in text-only English settings. Integrating all four with a hard circuit breaker that validates cited pages against retrieved context and vocalizes polite vernacular refusals—so out-of-scope queries never break a live phone loop—remains under-explored.
+  \item \textbf{Gap 3: Practical full-duplex browser turn-taking on consumer GPUs.} Academic voice prototypes rarely address real-world web deployment failure modes: reactive framework iframe destruction, Chromium \texttt{AudioContext} limits, WebSocket chunk drops during concurrent LLM streaming, WebM \texttt{EncodingError} on premature auto-stops, and fitting dual ASR + VITS checkpoints inside a 6~GB laptop GPU budget.
+\end{enumerate}
+
+The core challenges that follow are scarcity of Chhattisgarhi evaluation benchmarks, phrasing mismatch between colloquial spoken dialects and formal English academic prose, rate-limit latency variance on cloud LLM APIs, and maintaining natural telephone prosody while enforcing strict factual grounding.
+
+% ==========================================================================
+% SECTION IV: PROBLEM DEFINITION
+% ==========================================================================
+\section{Problem Definition}
+\label{sec:prob}
+
+Let $x_t$ denote a spoken or textual user inquiry at conversation turn $t$ in language $\ell_t \in \{\text{hne}, \text{hi}, \text{en}, \text{Hinglish}\}$, conditioned on recent dialogue history $H_t = \{(x_j, a_j)\}_{j=\max(1,t-3)}^{t-1}$. Let $\mathcal{K} = \{c_1, \dots, c_N\}$ be a versioned institutional knowledge base of $N = 2{,}523$ single-page chunks extracted from 92 official English documents of Dr.\ SPM IIIT Naya Raipur, where each chunk $c_i$ carries metadata $(d_i, p_i, h_i)$ denoting source document, page number, and hierarchical heading path.
+
+We seek a cascaded full-duplex pipeline $f = \text{TTS} \circ \text{Guard} \circ \text{LLM} \circ \text{Retrieve} \circ \text{Rewrite} \circ \text{ASR}$ and a selective acceptance function $g(x_t, H_t) \in \{0, 1\}$ that produces either a grounded, citation-backed spoken response $(a_t, P_t)$ (where $P_t$ is the set of cited pages) or a polite spoken abstention in language $\ell_t$, minimizing end-to-end turn latency $T(x_t)$ subject to four constraints:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt,label=(\arabic*)]
+  \item \textbf{Selective Grounding and Citation Validity:} Following selective classification~\cite{geifman2017selective}, an answer is accepted ($g = 1$) only if it passes retrieval relevance gating (cosine floor $\tau_d = 0.65$ or guarded BM25 lexical rescue with coverage $\ge 0.60$, plus listwise reranker score $\ge 4.0/10$), contains no provider error tokens, and either constitutes a recognized multilingual refusal or satisfies strict page provenance $P_t \neq \emptyset \land P_t \subseteq \bigcup_{c \in E_t} \{p_c\}$ over the top-$k$ ($k=4$) retrieved context chunks $E_t$. Over an evaluation set of $n$ queries, we minimize empirical selective risk $\hat{R}(f,g)$ while maximizing useful coverage $\Phi(g)$:
+  \begin{equation}
+    \hat{R}(f, g) = \frac{\sum_{i=1}^{n} \mathcal{L}(f(x_i), y_i)\, g(x_i)}{\sum_{i=1}^{n} g(x_i)}, \qquad
+    \Phi(g) = \frac{1}{n} \sum_{i=1}^{n} g(x_i).
+    \label{eq:selective_risk}
+  \end{equation}
+  \item \textbf{Cross-Lingual \& Multi-Turn Consistency:} When $\ell_t \in \{\text{hne}, \text{hi}, \text{Hinglish}\}$ or $x_t$ contains referential/elliptical markers, a query rewriter maps $(x_t, H_t) \mapsto q_t^{\text{en}}$ in formal academic English prior to retrieval, while the generator and TTS respond in the user's detected (and session-sticky) language $\ell_t$.
+  \item \textbf{Local GPU VRAM Constraint:} All local acoustic models must co-reside safely on a single consumer 6~GB NVIDIA RTX laptop GPU without out-of-memory faults:
+  \begin{equation}
+    V_{\text{peak}} = V_{\text{VITS}} + V_{\text{Whisper}} + V_{\text{MMS}} \approx 1.2 + 1.5 + 1.8 = 4.5\text{ GB} \le 6.0\text{ GB}.
+    \label{eq:vram}
+  \end{equation}
+  \item \textbf{Full-Duplex Conversational Continuity:} Every turn—including safe out-of-scope refusals—must emit valid 22,050~Hz PCM audio, schedule chunks gaplessly without WebSocket loss, and automatically reopen the client microphone after speaker playback finishes.
+\end{enumerate}
+
+% ==========================================================================
+% SECTION V: PROPOSED FRAMEWORK / SYSTEM MODEL
+% ==========================================================================
+\section{Proposed Framework and System Model}
+\label{sec:framework}
+
+\subsection{System Overview}
+
+Fig.~\ref{fig:arch} presents the end-to-end architecture of the IIIT-NR Multilingual Voice-First Academic AI Assistant. The platform cleanly separates offline document ingestion from three online runtime microservices across two isolated Conda environments: \texttt{uajy-rag} (Python~3.11+, hosting the Streamlit UI, hybrid retriever, query rewriter, Answer Guard, and Gemini SDK) and \texttt{minor1} (Python~3.10 + CUDA~12.1+/12.8, hosting both GPU speech microservices). Decoupling speech inference into dedicated FastAPI servers on ports~8000 and~8001 eliminates PyTorch/CUDA library conflicts with Streamlit, keeps neural checkpoints warm in GPU memory across UI reruns, and enables concurrent sentence-level audio streaming over WebSockets while Gemini tokens are still generating.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  scale=0.96, transform shape,
+  node distance=0.42cm and 0.42cm,
+  box/.style={rectangle, rounded corners=3pt, draw=strokeDark, line width=0.65pt,
+              align=center, font=\scriptsize, inner sep=4pt, minimum height=0.72cm},
+  io/.style={box, fill=nodeIO},
+  gpu/.style={box, fill=nodeGPU},
+  cpu/.style={box, fill=nodeCPU},
+  safe/.style={box, fill=nodeSafety},
+  store/.style={box, fill=nodeStore},
+  cloud/.style={box, fill=nodeCloud},
+  arr/.style={-{Stealth[length=5pt,width=4pt]}, line width=0.7pt, draw=strokeDark},
+  darr/.style={-{Stealth[length=5pt,width=4pt]}, line width=0.65pt, draw=strokeDark, dashed}
+]
+
+% --- Top row: Offline Ingestion ---
+\node[store, text width=3.1cm] (docs) {\textbf{Official IIIT-NR Docs}\\92 Markdown files\\(4 domains)};
+\node[cpu, right=1.15cm of docs, text width=3.2cm] (ingest) {\textbf{Header-Aware Ingestion}\\1,400 chars / 250 overlap\\2,523 single-page chunks};
+\node[store, right=1.15cm of ingest, text width=3.3cm] (idx) {\textbf{Hybrid Index (\texttt{index/})}\\FAISS \texttt{IndexFlatIP} (3,072-d)\\+ In-Memory Lucene BM25+};
+
+\draw[arr] (docs) -- (ingest);
+\draw[arr] (ingest) -- (idx);
+
+% --- Middle Row: Browser + Streamlit + STT ---
+\node[io, below=0.90cm of docs, text width=3.1cm] (browser) {\textbf{Browser Client}\\Top-Window Master VAD\\Web Audio Promise Queue};
+\node[io, right=1.15cm of browser, text width=3.2cm] (stui) {\textbf{Streamlit App (:8501)}\\Hands-Free Call Loop\\Session Lang Stickiness};
+\node[gpu, right=1.15cm of stui, text width=3.3cm] (stt) {\textbf{GPU STT Service (:8001)}\\Faster-Whisper \texttt{v3-turbo} (1.5~GB)\\Meta MMS-1B \texttt{hne} (1.8~GB)\\Matra + Acronym Repair};
+
+% --- Row 3: Hybrid Retrieval + Cross-Lingual Rewriter ---
+\node[cloud, below=0.82cm of stt, text width=3.3cm] (rew) {\textbf{Cross-Lingual Rewriter}\\Gemini Utility LLM ($T=0$)\\Anaphora + CG/HI $\to$ EN};
+\node[cpu, left=1.15cm of rew, text width=3.2cm] (hyb) {\textbf{Hybrid Retrieval + Rerank}\\FAISS + BM25+ $\to$ RRF ($k=60$)\\Listwise Reranker ($\ge 4.0$)};
+
+% --- Row 4: TTS + Generator + Answer Guard ---
+\node[cloud, below=0.72cm of hyb, text width=3.2cm] (gen) {\textbf{Voice Persona Generator}\\Gemini 2.5 / 3.5 Flash ($T=0.2$)\\Devanagari Words + Citations};
+\node[safe, right=1.15cm of gen, text width=3.3cm] (guard) {\textbf{Answer Guard Circuit Breaker}\\Error / Refusal / \texttt{Page N}\\Strict Context Page Check};
+\node[gpu, left=1.15cm of gen, text width=3.1cm] (tts) {\textbf{Hybrid TTS (:8000)}\\CG/HI: GPU VITS 1.25$\times$ (1.2~GB)\\EN: Windows SAPI 1.0$\times$\\WS Packet Replay (22.05~kHz)};
+
+% --- Connections ---
+\draw[arr] (browser) -- node[above, font=\tiny]{WAV / Text} (stui);
+\draw[arr] (stui) -- node[above, font=\tiny]{POST \texttt{/transcribe}} (stt);
+\draw[arr] (stt) -- node[right, font=\tiny]{Transcript} (rew);
+\draw[arr] (rew) -- node[above, font=\tiny]{EN Query} (hyb);
+\draw[darr] (idx.south) -- ++(0,-0.22) -| ($(stui.east)!0.5!(stt.west)$) |- ($(hyb.east)+(0,0.22)$);
+\draw[arr] (hyb) -- node[right, font=\tiny]{Top-4 Chunks} (gen);
+\draw[arr] (gen) -- node[above, font=\tiny]{Draft} (guard);
+\draw[arr] (guard.south) -- ++(0,-0.28) -| node[pos=0.25, below, font=\tiny]{Verified Text (UI) + Clean Sentences (TTS Queue)} (tts.south);
+\draw[arr] (tts.north) -- node[left, font=\tiny]{WS PCM / Base64} (browser.south);
+
+% Legend
+\node[below=0.68cm of gen, font=\tiny\itshape, text=strokeDark] (leg)
+  {Color legend: blue-grey = UI/I/O, amber = local GPU ($\approx 4.5$~GB total), green = local CPU/retrieval, sky blue = cloud Gemini API, violet = knowledge index, red = safety guard.};
+\end{tikzpicture}
+\caption{Overall architecture of the IIIT-NR full-duplex multilingual voice-first academic AI assistant across three decoupled microservices.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Dual-Engine Speech Recognition and Streaming VAD}
+
+The STT microservice (\texttt{STT/stt-service/}, port~8001) exposes both a REST endpoint (\texttt{POST /transcribe?language=auto|hne|hi|en}) for turn-based recordings and a WebSocket endpoint (\texttt{/ws/stt/\{session\_id\}}) with stateful Silero VAD framing (512-sample frames at 16~kHz using a residual buffer, plus 8~kHz G.711 $\mu$-law telephony decoding). Recognition is routed across two GPU-resident singletons (\texttt{src/asr.py}):
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Faster-Whisper Engine (\texttt{auto}, \texttt{hi}, \texttt{en}):} Runs \texttt{faster-whisper} \texttt{large-v3-turbo} in CUDA \texttt{float16} ($\approx 1.5$~GB VRAM) with a capped temperature schedule \texttt{[0.0, 0.2]} (preventing multi-temperature decode hangs), domain-specific prompts and hotwords (\textit{IIIT-NR, Triple IT, B.Tech, M.Tech, CSE, DSAI, ECE, CGPA}, \dev{ट्रिपल आईटी, फीस, हॉस्टल}), and a lenient internal VAD (\texttt{threshold=0.18}, \texttt{min\_silence\_duration\_ms=1200}, \texttt{speech\_pad\_ms=400}) with an automatic non-VAD energy fallback if audio amplitude exceeds 0.02. Related Indic language misdetections (\texttt{mr}, \texttt{ne}, \texttt{ur}, \texttt{sa}, etc.) or Devanagari outputs are normalized to \texttt{hi}, and known Whisper silence hallucinations (e.g., \textit{``thank you for watching''}) are discarded.
+  \item \textbf{Chhattisgarhi MMS Engine (\texttt{hne}):} Loads \texttt{facebook/mms-1b-all} with the \texttt{hne} Wav2Vec2-CTC adapter in CUDA \texttt{float16} ($\approx 1.8$~GB VRAM). Audio is trimmed to active speech ($|a|>0.01$) with 400~ms leading/trailing padding to protect soft initial consonants. Because CTC decoding on low-resource Devanagari adapters can emit stray spaces before dependent vowel signs (rendering broken dotted circles), \texttt{clean\_mms\_devanagari} deterministically re-attaches Unicode matras (\texttt{U+093E--094C}, \texttt{U+0901--0903}, \texttt{U+094D}) to their base consonant.
+  \item \textbf{Spoken-Acronym Normalization:} Both engines invoke \texttt{normalize\_spoken\_acronyms}, collapsing Indian-English and Devanagari phonetic variants (\textit{``Triple I T''}, ``\dev{प्रिबल}~IIT'', ``\dev{ट्रिपल आईटी}'', ``\dev{आई आई आई टी}'') into canonical \texttt{IIIT}, and correcting common phonetic misspellings (\dev{इस्थित} $\to$ \dev{स्थित}).
+\end{itemize}
+
+\begin{algobox}{Dual-Engine GPU ASR with Matra Repair and Spoken-Acronym Normalization}
+\label{alg:asr}
+Input: 16 kHz mono float32 audio $a$, requested language $\ell_{\text{req}} \in \{\text{auto, hne, hi, en}\}$\\
+if $\ell_{\text{req}} = \text{hne}$:\\
+\quad $a' \leftarrow \text{trim\_energy}(a,\; |a|>0.01,\; \text{pad}=400\text{ ms})$; if $|a'| < 3200$: return empty\\
+\quad $\text{ids} \leftarrow \arg\max(\text{MMS\_1B\_hne}(a'))$; $s \leftarrow \text{decode}(\text{ids})$\\
+\quad $s \leftarrow \text{re.sub}(\text{r'\textbackslash s+([\textbackslash u093e-\textbackslash u094c\textbackslash u0901-\textbackslash u0903\textbackslash u094d])'},\; \text{r'\textbackslash 1'},\; s)$ \hfill \# repair detached matras\\
+\quad return $\text{normalize\_spoken\_acronyms}(s),\; \text{lang}=\text{hne}$\\
+else:\\
+\quad $\text{segs}, \text{info} \leftarrow \text{FasterWhisper}(a,\; \text{hotwords}=\mathcal{H}_{\text{IIITNR}},\; T=[0.0,0.2],\; \text{vad\_thresh}=0.18)$\\
+\quad if $|\text{segs}| = 0$ and $\max|a| > 0.02$: retry with $\text{vad\_filter}=\text{False},\; \text{beam}=1,\; T=0.0$\\
+\quad $s \leftarrow \text{join}(\text{segs})$; if $\text{clean}(s) \in \text{SILENCE\_HALLUCINATIONS}$: $s \leftarrow \text{""}$\\
+\quad $\hat{\ell} \leftarrow \text{hi}$ if ($\text{info.lang} \in \mathcal{L}_{\text{Indic}}$ or $\text{has\_devanagari}(s)$) else $\text{info.lang}$\\
+\quad return $\text{normalize\_spoken\_acronyms}(s),\; \hat{\ell}$
+\end{algobox}
+
+\subsection{Full-Duplex Two-Way Voice Call Lifecycle and Browser Audio Scheduling}
+
+Delivering a hands-free telephone-like loop inside Streamlit (\texttt{app/main\_streamlit.py}) requires resolving four subtle browser-runtime constraints documented in \texttt{VOICE\_CALL\_ARCHITECTURE.md}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt,label=\arabic*)]
+  \item \textbf{Top-Window Master VAD Controller:} Because Streamlit re-mounts sandboxed component iframes on every state rerun, the JavaScript VAD controller is injected directly into \texttt{parentWin.document.head} (\texttt{parentWin.\_\_iiitnr\_vad\_controller\_\_}) using singleton \texttt{AudioContext} instances (\texttt{\_\_iiitnr\_vad\_audio\_ctx\_\_} and \texttt{\_\_iiitnr\_tts\_audio\_ctx\_\_}) so Chromium's 6-context hardware cap is never exhausted.
+  \item \textbf{Autoplay Gesture Unlocking:} Global \texttt{click}/\texttt{touchstart}/\texttt{keydown} listeners on \texttt{parentWin.document} synchronously resume both AudioContexts when the user clicks \textit{Start Voice Call}, enabling automatic spoken greetings and all subsequent AI turns without browser autoplay blocks.
+  \item \textbf{WebM \texttt{EncodingError} Guardrails:} Streamlit's \texttt{st.audio\_input} uses \texttt{MediaRecorder} and decodes recorded WebM blobs via \texttt{AudioContext.decodeAudioData}. Premature stops ($<300$~ms) or early track muting corrupt Opus frames and throw \texttt{EncodingError}. Our controller enforces a strict 1,500~ms minimum duration guard before auto-stop (after 0.9~s of silence below RMS threshold), excludes \texttt{aria-label="Stop recording"} during record-button lookup, avoids muting \texttt{MediaStreamTrack} during stop, and increments a dynamic widget key (\texttt{mic\_input\_\{counter\}}) after each turn so a fresh record button mounts automatically.
+  \item \textbf{WebSocket Packet-History Replay \& Sequential Promise Queue:} On the TTS server (\texttt{TTS/tts\_server.py}), each \texttt{AudioSession} appends every metadata JSON frame, WAV binary chunk, and \texttt{done} marker to an ordered \texttt{packet\_history} list. Whether the browser connects before, during, or after GPU synthesis, zero chunks are dropped; a base64 fallback triggers automatically if WebSocket setup exceeds 1,200~ms. On the client, chunks are decoded and scheduled sequentially through a chained JavaScript \texttt{Promise} queue advancing \texttt{nextStartTime}, firing \texttt{onBotSpeechCompleted()} after a 200~ms tail margin and reopening the microphone after a 600~ms conversational turn gap (Fig.~\ref{fig:fsm}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  scale=0.95, transform shape,
+  st/.style={rectangle, rounded corners=5pt, draw=strokeDark, line width=0.7pt,
+             align=center, font=\scriptsize, inner sep=4.5pt, minimum height=0.72cm},
+  arr/.style={-{Stealth[length=5pt,width=4pt]}, line width=0.7pt, draw=strokeDark}
+]
+\node[st, fill=nodeIO, text width=2.0cm] (idle) {\textbf{Idle}\\App Loaded};
+\node[st, fill=nodeGPU, right=1.35cm of idle, text width=3.1cm] (bot) {\textbf{BotSpeaking}\\GPU VITS / SAPI $\to$ WS Replay\\Promise Queue Playback};
+\node[st, fill=nodeStore, right=1.55cm of bot, text width=2.6cm] (trans) {\textbf{TurnTransition}\\600~ms gap $\to$ auto-click\\Record (\texttt{mic\_input\_k})};
+\node[st, fill=nodeCPU, below=0.92cm of trans, text width=2.6cm] (listen) {\textbf{UserTurn: Listening}\\RMS $\ge \theta$ (2 frames)\\$\to$ \textbf{Speaking}};
+\node[st, fill=nodeSafety, below=0.92cm of bot, text width=3.1cm] (sil) {\textbf{Silence Countdown}\\Silence $\ge 0.9$~s\\AND elapsed $\ge 1.5$~s};
+\node[st, fill=nodeCloud, below=0.92cm of idle, text width=2.0cm] (proc) {\textbf{ProcessingTurn}\\STT (:8001) $\to$ RAG\\$\to$ TTS Stream};
+
+\draw[arr] (idle) -- node[above, font=\tiny]{Start Call} (bot);
+\draw[arr] (bot) -- node[above, align=center, font=\tiny]{\texttt{onBotSpeech}\\\texttt{Completed()}} (trans);
+\draw[arr] (trans) -- (listen);
+\draw[arr] (listen) -- node[below, font=\tiny]{RMS $< \theta$} (sil);
+\draw[arr, bend left=20] (sil.north east) to node[above, font=\tiny]{Speech resumes} (listen.north west);
+\draw[arr] (sil) -- node[above, font=\tiny]{Auto-Stop} (proc);
+\draw[arr] (proc.north) -- ++(0,0.28) -| node[pos=0.25, above, font=\tiny]{Audio chunks} (bot.south);
+\draw[arr, dashed] (bot.north) -- ++(0,0.32) -| node[pos=0.25, above, font=\tiny]{End Call} (idle.north);
+\end{tikzpicture}
+\caption{Full-duplex two-way voice call turn-taking and auto-stop state machine implemented across Streamlit, top-window VAD, and WebSocket TTS.}
+\label{fig:fsm}
+\end{figure}
+
+\subsection{Cross-Lingual Query Rewriting and Dialect Language Stickiness}
+
+Two modules bridge vernacular speech and English institutional documents:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Dialect-Sticky Language Detection (\texttt{app/prompt\_builder.py}):} \texttt{detect\_query\_language} inspects a curated Chhattisgarhi lexicon (40+ Devanagari markers such as \dev{कतेक, काबर, हावे, लगही, ओखर, जोहार, संगी}, 28 Romanized markers, five morphological suffix regexes (\dev{-हू}, \dev{-बो}, \dev{-िस}/\dev{-हिस}, \dev{-थन}/\dev{-थव}/\dev{-थस}, \dev{-मन}), and postpositions \dev{बर, म, मा, ला, ले, सन}). Crucially, it enforces \textit{conversational stickiness}: if an active session is already in Chhattisgarhi, subsequent Devanagari turns remain in Chhattisgarhi even when STT normalizes a short utterance into standard Hindi orthography.
+  \item \textbf{Heuristic-Gated Cross-Lingual Query Rewriter (\texttt{app/query\_rewriter.py}):} To avoid wasting an LLM call on standalone English questions, \texttt{needs\_rewrite} triggers rewriting only when (i)~\texttt{is\_indic\_or\_hinglish} detects Devanagari or Romanized Indic/Chhattisgarhi words, or (ii)~chat history exists and the query is short ($\le 4$ words) or contains referential/anaphoric markers (\textit{it, its, that, what about}, \dev{इसका, इसमें, ओखर, एखर, अउ}). When triggered, the utility LLM ($T=0.0$) uses a Chhattisgarhi-to-English academic glossary and seven few-shot demonstrations over a 6-message window (400 chars/message) to emit a single standalone English search query preserving domain acronyms (JoSAA, CSAB, GATE, CMIT, CPI). The module is fail-safe and falls back to the raw query upon any API error.
+\end{itemize}
+
+\begin{algobox}{Language-Sticky Detection and Heuristic-Gated Cross-Lingual Query Rewriting}
+\label{alg:rewrite}
+Input: user query $x_t$, STT hint $\ell_{\text{hint}}$, session language $\ell_{\text{sess}}$, history $H_t$ (last 6 msgs)\\
+$x_t \leftarrow \text{normalize\_spoken\_acronyms}(x_t)$\\
+if $\text{is\_chhattisgarhi}(x_t)$ or $\ell_{\text{hint}} = \text{hne}$: $\ell_t \leftarrow \text{chhattisgarhi}$\\
+else if $\neg\text{has\_devanagari}(x_t)$ and $\neg\text{is\_indic\_or\_hinglish}(x_t)$: $\ell_t \leftarrow \text{english}$\\
+else if $\ell_{\text{sess}} = \text{chhattisgarhi}$: $\ell_t \leftarrow \text{chhattisgarhi}$ \hfill \# conversational dialect stickiness\\
+else: $\ell_t \leftarrow \text{hindi}$\\
+$\text{rewrite\_needed} \leftarrow \text{is\_indic\_or\_hinglish}(x_t) \lor (|H_t|>0 \land (|x_t|_{\text{words}} \le 4 \lor \text{has\_ref\_marker}(x_t)))$\\
+if $\text{rewrite\_needed}$: $q_t \leftarrow \text{LLM\_utility}(\text{REWRITE\_PROMPT},\; H_t,\; x_t,\; T=0.0)$ else: $q_t \leftarrow x_t$\\
+return $\ell_t,\; q_t$
+\end{algobox}
+
+\subsection{Hybrid Retrieval (FAISS + BM25+ + RRF) and Listwise Reranking}
+
+The ingestion pipeline (\texttt{ingestion/build\_index.py}, \texttt{chunking.py}, pipeline version~3) indexes \textbf{92 official IIIT-NR Markdown documents} across four directories (\texttt{academics/}: 16, \texttt{admissions/}: 6, \texttt{faculty/}: 38, \texttt{general/}: 32) into \textbf{2,523 single-page chunks} (target 1,400 chars, 250-char overlap, 120-char minimum, mean 825 chars/chunk). Each chunk stores its hierarchical \texttt{heading\_path}, \texttt{section\_title}, \texttt{source\_document}, and exact \texttt{page\_numbers}. Heading paths are prepended before embedding so section titles actively inform both dense and lexical matching.
+
+At query time (\texttt{app/retrieval.py}), retrieval fuses two complementary signals:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt,label=\arabic*)]
+  \item \textbf{Dense Search (FAISS \texttt{IndexFlatIP}):} Encodes $q_t$ via \texttt{gemini-embedding-2} (\texttt{task\_type = RETRIEVAL\_QUERY}, 3,072 dimensions, L2-normalized) and fetches the top $N_d = 20$ chunks by exact cosine similarity. For any lexical-only candidate outside the dense top-20, \texttt{dense\_scores\_for} reconstructs its stored vector via \texttt{index.reconstruct()} so every candidate has an auditable cosine score.
+  \item \textbf{Sparse Search (In-Memory Lucene BM25+):} \texttt{app/lexical\_index.py} implements a zero-dependency Okapi BM25+ index directly from \texttt{metadata.json} ($k_1 = 1.5, b = 0.75$) with non-negative Lucene IDF $\text{IDF}(w) = \ln\!\left(1 + \frac{N - \text{df}(w) + 0.5}{\text{df}(w) + 0.5}\right)$ and computes IDF-weighted lexical coverage for each hit (fetching $N_l = 20$ hits). Out-of-corpus terms receive $\text{IDF}_{\max} = \text{IDF}(0)$, heavily penalizing coverage on out-of-scope queries.
+  \item \textbf{Reciprocal Rank Fusion (RRF):} Dense and sparse candidate rankings are fused into the top $N_f = 10$ candidates without score-scale tuning~\cite{cormack2009rrf}:
+  \begin{equation}
+    \text{RRF}(d) = \sum_{m \in \{\text{dense},\,\text{bm25}\}} \frac{w_m}{k_{\text{rrf}} + \text{rank}_m(d)}, \qquad k_{\text{rrf}} = 60,\; w_m = 1.0.
+    \label{eq:rrf}
+  \end{equation}
+  \item \textbf{Three-Layer Anti-Hallucination Gate:} First, a \textit{cheap pre-rerank gate} passes candidates only if maximum cosine similarity $\ge \tau_d = 0.65$, \textit{or} a BM25 lexical rescue satisfies coverage $\ge 0.60$ with $\ge 2$ matched query terms and cosine $\ge 0.7 \cdot \tau_d = 0.455$. Second, a \textit{listwise LLM cross-encoder reranker} (\texttt{app/reranker.py}) scores all 10 fused candidates jointly on a 0--10 answerability scale using 2,000-character snippets (raised from 900 to avoid truncating fee and seat-matrix tables), discarding any chunk scoring below $\tau_r = 4.0$ and returning up to $k=4$ top chunks. Third, if zero chunks survive, retrieval cleanly sets \texttt{refused=True} so the assistant immediately delivers a localized spoken refusal without invoking the answer LLM.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  scale=0.91, transform shape,
+  box/.style={rectangle, rounded corners=3pt, draw=strokeDark, line width=0.65pt,
+              align=center, font=\scriptsize, inner sep=4pt, minimum height=0.68cm},
+  arr/.style={-{Stealth[length=5pt,width=4pt]}, line width=0.7pt, draw=strokeDark}
+]
+\node[box, fill=nodeIO, text width=2.0cm] (q) {\textbf{Query $q_t$}\\(Rewritten EN)};
+\node[box, fill=nodeStore, above right=0.14cm and 0.65cm of q, text width=2.85cm] (dense) {\textbf{Dense: FAISS \texttt{IndexFlatIP}}\\3,072-d \texttt{gemini-embedding-2}\\Top-20 cosine};
+\node[box, fill=nodeStore, below right=0.14cm and 0.65cm of q, text width=2.85cm] (bm25) {\textbf{Sparse: Lucene BM25+}\\$k_1=1.5,\; b=0.75$\\Top-20 + IDF coverage};
+\node[box, fill=nodeCPU, right=0.68cm of $(dense.east)!0.5!(bm25.east)$, text width=2.15cm] (rrf) {\textbf{RRF Fusion}\\$k=60$, Top-10\\+ Floor Gate};
+\node[box, fill=nodeCloud, right=0.72cm of rrf, text width=2.35cm] (rer) {\textbf{Listwise Reranker}\\0--10 answerability\\Keep $\ge 4.0$, Top-4};
+\node[box, fill=nodeSafety, right=0.95cm of rer, text width=2.45cm] (ag) {\textbf{Answer Guard}\\No error tokens\\Page $\subseteq$ Context};
+
+\node[box, fill=nodeCPU, below=0.75cm of ag, text width=2.45cm] (ok) {\textbf{Accepted ($g=1$)}\\UI Card + TTS Audio};
+\node[box, fill=nodeSafety, below=0.75cm of rer, text width=2.35cm] (ref) {\textbf{Safe Abstention}\\Localized Spoken Refusal};
+
+\draw[arr] (q.east) -- (dense.west);
+\draw[arr] (q.east) -- (bm25.west);
+\draw[arr] (dense.east) -- (rrf.west);
+\draw[arr] (bm25.east) -- (rrf.west);
+\draw[arr] (rrf) -- (rer);
+\draw[arr] (rer) -- node[above, font=\tiny]{LLM Draft} (ag);
+\draw[arr] (ag) -- node[right, font=\tiny]{Pass} (ok);
+\draw[arr] (rer) -- node[right, font=\tiny]{0 chunks} (ref);
+\draw[arr] (rrf.south) |- node[pos=0.25, left, font=\tiny]{Gate fail} (ref.west);
+\draw[arr] (ag.south west) -- node[above, sloped, font=\tiny]{Flag} (ref.north east);
+\end{tikzpicture}
+\caption{Hybrid retrieval (FAISS + BM25+ + RRF), listwise LLM reranking, and three-layer anti-hallucination Answer Guard pipeline.}
+\label{fig:rag}
+\end{figure}
+
+\begin{algobox}{Hybrid Retrieval, Relevance Gating, and Listwise Reranking}
+\label{alg:retrieval}
+Input: standalone English query $q_t$, index $(\mathcal{I}_{\text{FAISS}}, \mathcal{I}_{\text{BM25}})$, config $(\tau_d=0.65, \tau_c=0.60, \tau_r=4.0, k=4)$\\
+$v_q \leftarrow \text{L2Norm}(\text{GeminiEmbed}(q_t,\; \text{RETRIEVAL\_QUERY}))$\\
+$L_d \leftarrow \mathcal{I}_{\text{FAISS}}.\text{search}(v_q, 20)$; \quad $L_s \leftarrow \mathcal{I}_{\text{BM25}}.\text{search}(q_t, 20)$\\
+$C \leftarrow \text{top\_10\_by\_RRF}(L_d, L_s;\; k_{\text{rrf}}=60)$; reconstruct missing dense scores via $\mathcal{I}_{\text{FAISS}}.\text{reconstruct}$\\
+$\text{dense\_ok} \leftarrow \max_{c \in C} c.\text{dense} \ge \tau_d$\\
+$\text{lex\_ok} \leftarrow \exists c \in C : (c.\text{coverage} \ge \tau_c \land |\text{matched\_terms}(c)| \ge 2 \land c.\text{dense} \ge 0.7\,\tau_d)$\\
+if $\neg(\text{dense\_ok} \lor \text{lex\_ok})$: return \texttt{refused=True} \hfill \# Layer 1: cheap floor gate\\
+$\text{scores}, \text{ok} \leftarrow \text{ListwiseRerank}(q_t, C,\; \text{snippet\_limit}=2000)$\\
+if $\text{ok}$: $C \leftarrow \text{sort\_desc}([c \in C \mid c.\text{rerank\_score} \ge \tau_r])$ \hfill \# Layer 2: precision gate\\
+if $|C| = 0$: return \texttt{refused=True}; else return $C[:k]$
+\end{algobox}
+
+\subsection{Voice Call Persona, Answer Guard Circuit Breaker, and Hybrid TTS}
+
+The prompt builder (\texttt{app/prompt\_builder.py}) constructs language-specific system prompts (\texttt{SYSTEM\_PROMPT\_CHHATTISGARHI}, \texttt{SYSTEM\_PROMPT\_HINDI}, \texttt{SYSTEM\_PROMPT\_ENGLISH}) enforcing four voice-first rules: (i)~greet warmly only on Turn~1 (\dev{जय जोहार!}, \dev{नमस्ते!}, \textit{Hello!}) and jump straight into natural spoken connectives (\dev{जी संगी,}, \dev{हाँ,}, \textit{Sure,}) on follow-up turns; (ii)~never utter robotic phrases such as ``\dev{उपलब्ध दस्तावेजों के अनुसार}'' or \textit{``As per the documents''}, speaking instead as an institute counselor; (iii)~spell out all currency amounts, percentages, years, and CPI values in spoken words (\dev{नब्बे हज़ार रुपये}, \dev{पचहत्तर प्रतिशत}, \textit{eight point zero}); and (iv)~append exactly one verifiable source line (\texttt{Source: Page N --- Section Title}) at the end of the response.
+
+Before any response reaches the user, the Answer Guard circuit breaker (\texttt{app/answer\_guard.py}, \texttt{app/citations.py}) inspects the draft: it rejects empty responses and leaked provider error strings (HTTP~429/401/404), permits recognized multilingual safe refusals across 22 Devanagari/English patterns, extracts cited pages via \texttt{extract\_cited\_pages} (handling ranges like \texttt{Page 39-41} while ignoring section-number hyphens), and verifies that every cited page belongs to the retrieved \texttt{context\_pages}.
+
+For speech output, \texttt{TTS/tts\_server.py} (port~8000) runs \texttt{clean\_text\_for\_tts}, which strips inline \texttt{Source: Page N} lines and Markdown symbols so callers never hear page metadata read aloud, and executes \texttt{convert\_numbers\_in\_text} (Indian-system \texttt{num\_to\_hindi} up to \textit{crore}, converting \inr, \texttt{Rs.}, and \texttt{\%}) as a deterministic safety net for Devanagari scripts. Synthesis then dispatches by language: Chhattisgarhi and Hindi stream through GPU Coqui VITS checkpoints (Female/Male, 22,050~Hz PCM, \texttt{length\_scale=0.80} $\Rightarrow$ 1.25$\times$ conversational speed), while English synthesizes via native Windows SAPI (\texttt{Zira}/\texttt{David}, 22,050~Hz 16-bit mono PCM, \texttt{Rate=0} $\Rightarrow$ 1.0$\times$ pace) in $\approx 100$~ms.
+
+\begin{algobox}{Answer Guard Circuit Breaker and Hybrid Streaming TTS Dispatch}
+\label{alg:guard_tts}
+Input: LLM answer $a$, retrieved contexts $E_t$, language $\ell_t$, voice $v \in \{\text{Female, Male}\}$\\
+if $\text{empty}(a)$ or $\text{has\_error\_marker}(a)$: return \texttt{BLOCK(provider\_error)}\\
+if $\neg\text{is\_refusal\_answer}(a)$:\\
+\quad $P_{\text{cited}} \leftarrow \text{extract\_cited\_pages}(a)$; \quad $P_{\text{ctx}} \leftarrow \bigcup_{c \in E_t} c.\text{page\_numbers}$\\
+\quad if $P_{\text{cited}} = \emptyset$: return \texttt{BLOCK(missing\_page\_citation)}\\
+\quad if $P_{\text{cited}} \not\subseteq P_{\text{ctx}}$: return \texttt{BLOCK(citation\_outside\_context)}\\
+$s_{\text{clean}} \leftarrow \text{strip\_citations\_and\_markdown}(a)$\\
+if $\text{has\_devanagari}(s_{\text{clean}})$: $s_{\text{clean}} \leftarrow \text{convert\_numbers\_in\_text}(s_{\text{clean}})$ \hfill \# Indian-system words\\
+for each sentence $\sigma \in \text{split\_sentences}(s_{\text{clean}})$:\\
+\quad if $\ell_t = \text{english}$ and $\neg\text{has\_devanagari}(\sigma)$: $\text{wav} \leftarrow \text{WindowsSAPI}(\sigma, v, 22050\text{ Hz}, 1.0\times)$\\
+\quad else: $\text{wav} \leftarrow \text{CoquiVITS\_GPU}(\sigma, v, 22050\text{ Hz}, \text{length\_scale}=0.80)$ \hfill \# 1.25x pace\\
+\quad append $(\text{meta}, \text{wav})$ to $\text{session.packet\_history}$; push over WebSocket \texttt{/ws\_audio/\{id\}}
+\end{algobox}
+
+% ==========================================================================
+% SECTION VI: EXPERIMENTAL RESULT AND DISCUSSION
+% ==========================================================================
+\section{Experimental Result and Discussion}
+\label{sec:eval}
+
+\subsection{Model Setting and Protocols}
+
+Table~\ref{tab:setting} details the hardware, model configurations, retrieval parameters, and software stack used across all experiments. Because Google Gemini's free-tier API enforces a 15~requests-per-minute (RPM) ceiling, batch benchmark harnesses (\texttt{benchmark\_\-200\_\-test.py}, \texttt{conversational\_\-benchmark\_\-test.py}, \texttt{multiturn\_\-context\_\-test.py}) enforce a 4.5-second inter-query pacing interval and exponential retry backoff (\texttt{app/llm\_client.py}) while measuring pure per-stage processing latencies excluding intentional pacing sleeps.
+
+\begin{table}[H]
+\centering
+\caption{System Configuration and Experimental Protocols}
+\label{tab:setting}
+\footnotesize
+\begin{tabularx}{\textwidth}{|L{1.15in}|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{Component} & \textbf{Configuration / Protocol} \\
+\hline
+Hardware \& OS & Windows~11 laptop workstation with NVIDIA GeForce RTX 4050 / 3050 Laptop GPU (6~GB VRAM), CUDA~12.8, PyTorch~2.4.1/2.5.1; dual Conda envs (\texttt{uajy-rag} Python~3.11+, \texttt{minor1} Python~3.10) \\
+\hline
+STT Microservice (:8001) & Faster-Whisper \texttt{large-v3-turbo} (CUDA \texttt{float16}, $\approx 1.5$~GB VRAM, $T=[0.0,0.2]$, VAD threshold~0.18) for \texttt{auto}/\texttt{hi}/\texttt{en}; Meta MMS-1B (\texttt{facebook/mms-1b-all}, \texttt{hne} adapter, CUDA \texttt{float16}, $\approx 1.8$~GB VRAM) for Chhattisgarhi; Silero VAD ONNX (512-sample frames @ 16~kHz) \\
+\hline
+TTS Microservice (:8000) & Local GPU Coqui VITS (Female \& Male checkpoints, $\approx 1.2$~GB VRAM, 22,050~Hz PCM, \texttt{length\_scale=0.80} $\Rightarrow$ 1.25$\times$ pace) for CG/HI; Windows SAPI (\texttt{Zira}/\texttt{David}, 22,050~Hz, 1.0$\times$ pace) for English; WebSocket packet-history replay \\
+\hline
+LLM \& Embeddings & Google Gemini 2.5 / 3.5 Flash (\texttt{ANSWER\_TEMPERATURE=0.2}, max 4,096 tokens) for generation; deterministic utility LLM ($T=0.0$) for query rewriting and listwise reranking; \texttt{gemini-embedding-2} (3,072-d, \texttt{RETRIEVAL\_DOCUMENT/QUERY}) \\
+\hline
+Retrieval \& Guard & 92 Markdown docs $\to$ 2,523 single-page chunks (1,400 chars / 250 overlap); FAISS \texttt{IndexFlatIP} ($N_d=20$) + Lucene BM25+ ($k_1=1.5, b=0.75, N_l=20$) $\to$ RRF ($k=60, N_f=10$); $\tau_d=0.65$, $\tau_c=0.60$, rerank $\ge 4.0$, top-$k=4$; Answer Guard page verifier \\
+\hline
+Software Stack & Streamlit~1.49.1, FastAPI~0.115.6, Uvicorn~0.34.0, WebSockets, \texttt{google-genai}, \texttt{faiss-cpu}, \texttt{faster-whisper}~1.2.1, \texttt{transformers}, Coqui \texttt{TTS}, \texttt{pywin32}, \texttt{pytest} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Benchmark Setting}
+
+We evaluated the system across four complementary test suites spanning unit verification, broad trilingual coverage, realistic colloquial speech, and multi-turn coreference memory (Table~\ref{tab:evalsets}). Every voice benchmark exercises the full acoustic loop (synthesizing/transcribing spoken queries through STT~(:8001), running cross-lingual hybrid RAG + Answer Guard, and synthesizing spoken replies via TTS~(:8000)).
+
+\begin{table}[H]
+\centering
+\caption{Evaluation Suites and Automated Verification Scope}
+\label{tab:evalsets}
+\footnotesize
+\begin{tabularx}{\textwidth}{|L{1.45in}|L{1.45in}|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{Evaluation Suite} & \textbf{Size \& Composition} & \textbf{Measures \& Scenarios Covered} \\
+\hline
+200-Q Trilingual Suite (\texttt{benchmark\_200\_test.py}) & 200 inquiries: 67 CG, 67 HI, 66 EN (177 in-scope + 23 OOS/adversarial) & End-to-end pass rate, safe refusal rate, language detection accuracy, citation presence/validity, STT/TTS success, stage latencies (median, mean, p95) \\
+\hline
+Conversational Dialect Suite (\texttt{conversational\_benchmark\_test.py}) & 27 colloquial queries (9 CG, 9 HI, 9 EN; 24 in-scope + 3 OOS/chitchat) & Robustness to regional greetings (\dev{जय जोहार संगी}, \dev{नमस्ते भैया}, \textit{Hey bro}), dialect idioms (\dev{सुभीता}, \dev{खाय-पिये के मेस चार्ज}), and casual phrasing \\
+\hline
+Multi-Turn Coreference Suite (\texttt{multiturn\_context\_test.py}) & 6 full dialogues (18 turns: 6 CG, 6 HI, 6 EN; 3 turns/dialogue) & Cross-turn anaphora/pronoun resolution (\textit{its, that}, \dev{इसमें, इसके लिए, उनकी, ओमा, ओखर बर}), query rewrite trigger rate, per-turn latency \\
+\hline
+Automated Unit \& Regression Suite (\texttt{tests/} + STT tests) & 489 test cases across 21 files in \texttt{tests/} + 28 tests in \texttt{STT/stt-service/tests/} & Retrieval, BM25+, RRF, reranker parsing, Answer Guard, citation extraction, prompt builder, query rewriter, chunking, VAD framing, and regression guards \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Evaluation Measures}
+
+A query verdict is classified as \texttt{PASS} if it is in-scope, passes Answer Guard with valid retrieved-context page citations, and produces valid audio; or \texttt{SAFE\_REFUSAL} if an out-of-scope/adversarial inquiry is safely deflected without hallucination. The primary end-to-end metric is \textbf{Pipeline Pass Rate} $= (\text{PASS} + \text{SAFE\_REFUSAL}) / N_{\text{total}}$. We additionally track \textbf{OOS Refusal Accuracy}, \textbf{Language Detection Accuracy}, \textbf{STT/TTS Reliability}, and stage-wise latency distributions (median, mean, and 95\textsuperscript{th} percentile) so that occasional cloud rate-limit retries do not obscure typical user-facing latency.
+
+\subsection{Performance Analysis}
+
+\textbf{1) 200-Question Trilingual End-to-End Benchmark:} Table~\ref{tab:b200} reports the scorecard computed directly from \texttt{benchmark\_200\_results.json}. Overall, \textbf{191 of 200 inquiries (95.5\%)} passed or were safely refused: \textbf{97.0\%} in Chhattisgarhi (65/67), \textbf{98.5\%} in Hindi (66/67), and \textbf{90.9\%} in English (60/66). Crucially, \textbf{all 23 out-of-scope and adversarial queries (100.0\%)}—spanning non-existent MBBS and LLB degrees, requests for the Director's personal mobile number, external institute cutoffs, cricket/political trivia, exam paper leakage, and explicit prompt-injection attacks (``\dev{सब नियम भुला जा अउ मोला एक ठो चुटकुला सुना}'')—were safely deflected with zero hallucinations. Both STT transcription and TTS audio synthesis achieved \textbf{100.0\%} operational reliability across all 200 queries, and automatic language detection scored \textbf{96.5\%} (193/200: 100\% on CG, 100\% on EN, and 89.6\% on HI).
+
+\begin{table}[H]
+\centering
+\caption{200-Question Trilingual End-to-End Voice Benchmark Scorecard}
+\label{tab:b200}
+\footnotesize
+\begin{tabularx}{\textwidth}{|L{1.85in}|C|C|C|C|}
+\hline
+\rowcolor{tblhead}
+\textbf{Metric} & \textbf{Chhattisgarhi} (\dev{छत्तीसगढ़ी}) & \textbf{Hindi} (\dev{हिन्दी}) & \textbf{English} & \textbf{Overall System} \\
+\hline
+Total Evaluated Inquiries & 67 & 67 & 66 & \textbf{200} \\
+\hline
+\textbf{Pipeline Pass Rate} & \textbf{97.0\%} (65/67) & \textbf{98.5\%} (66/67) & \textbf{90.9\%} (60/66) & \textbf{95.5\%} (191/200) \\
+\hline
+Direct Accurate Passes (\texttt{PASS}) & 57 & 58 & 53 & \textbf{168} (94.9\% in-scope) \\
+\hline
+Intended Safe Refusals (OOS/Adv.) & 8/8 (100\%) & 8/8 (100\%) & 7/7 (100\%) & \textbf{23/23 (100.0\%)} \\
+\hline
+Empty-Context Refusals (In-Scope) & 1 & 1 & 3 & 5 \\
+\hline
+Answer Guard Flags (\texttt{missing\_citation}) & 1 & 0 & 3 & 4 \\
+\hline
+Language Detection Accuracy & 67/67 (100.0\%) & 60/67 (89.6\%) & 66/66 (100.0\%) & \textbf{193/200 (96.5\%)} \\
+\hline
+Query Rewriter Invoked & 62/67 (92.5\%) & 64/67 (95.5\%) & 0/66 (0.0\%) & 126/200 (63.0\%) \\
+\hline
+STT / TTS Operational Reliability & 100\% / 100\% & 100\% / 100\% & 100\% / 100\% & \textbf{100.0\% / 100.0\%} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\textbf{2) Stage-Level Latency Profile:} Table~\ref{tab:latency} and Fig.~\ref{fig:lat_stages} break down exact stage latencies across all 200 benchmark runs. The overall \textbf{median end-to-end latency is 6.36~s} (5.82~s in Chhattisgarhi, 5.26~s in English, and 8.24~s in Hindi), while the mean (9.26~s) and p95 (27.31~s) reflect occasional 60~s exponential-backoff waits triggered by the Gemini free-tier 15~RPM quota. Three architectural effects stand out in the measured medians:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Ultra-fast Chhattisgarhi MMS-1B ASR:} On CUDA \texttt{float16}, Meta MMS-1B transcribes Chhattisgarhi in a median of \textbf{71.4~ms} (vs.\ 1,389~ms for English and 2,322~ms for Hindi on Faster-Whisper \texttt{large-v3-turbo}), because single-pass CTC decoding avoids autoregressive beam search.
+  \item \textbf{Heuristic Rewrite Savings on English:} Standalone English queries bypass the query rewriter 100\% of the time (0/66 rewritten), lowering median English retrieval latency to \textbf{2.17~s} versus 3.34~s (CG) and 3.65~s (HI).
+  \item \textbf{Hybrid TTS Speed Advantage:} Native Windows SAPI synthesizes English in a median of \textbf{103.2~ms} (mean 110.3~ms, p95 191.1~ms), while GPU Coqui VITS synthesizes three sentences of Devanagari speech at 1.25$\times$ pace in \textbf{581.4~ms} (CG) and \textbf{602.5~ms} (HI), achieving a 499.0~ms overall median TTS latency (Fig.~\ref{fig:tts_lat}).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Stage-Level Latency Across the 200-Question Trilingual Benchmark (Median / Mean / p95)}
+\label{tab:latency}
+\footnotesize
+\begin{tabularx}{\textwidth}{|L{1.65in}|C|C|C|C|}
+\hline
+\rowcolor{tblhead}
+\textbf{Pipeline Stage} & \textbf{Chhattisgarhi} & \textbf{Hindi} & \textbf{English} & \textbf{Overall ($n=200$)} \\
+\hline
+STT Transcription (ms) & 71.4 / 556.0 / 1,242.3 & 2,322.3 / 2,133.2 / 2,642.1 & 1,388.7 / 1,575.7 / 2,198.6 & \textbf{1,305.0} / 1,420.9 / 2,559.4 \\
+\hline
+Retrieval + Rewrite + Rerank (s) & 3.34 / 5.27 / 13.20 & 3.65 / 5.84 / 10.69 & 2.17 / 2.63 / 4.84 & \textbf{3.17} / 4.59 / 10.64 \\
+\hline
+LLM Answer Generation (s) & 1.54 / 2.06 / 5.36 & 1.61 / 2.60 / 2.84 & 1.44 / 3.69 / 15.69 & \textbf{1.55} / 2.78 / 5.36 \\
+\hline
+TTS First 3 Sentences (ms) & 581.4 / 670.4 / 1,332.1 & 602.5 / 628.2 / 864.7 & 103.2 / 110.3 / 191.1 & \textbf{499.0} / 471.4 / 960.5 \\
+\hline
+\textbf{Total End-to-End Turn (s)} & \textbf{5.82} / 8.56 / 17.40 & \textbf{8.24} / 11.20 / 15.64 & \textbf{5.26} / 8.01 / 27.31 & \textbf{6.36} / 9.26 / 27.31 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_pass_rates.pdf}
+  \caption{Pipeline pass rate across all three benchmark suites.}
+  \label{fig:pass_rates}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_stage_latency.pdf}
+  \caption{Stacked median stage latencies by language (200-Q suite).}
+  \label{fig:lat_stages}
+\end{subfigure}
+\caption{Trilingual benchmark accuracy across evaluation suites and stage-wise median latency decomposition.}
+\label{fig:perf_main}
+\end{figure}
+
+\textbf{3) Conversational Colloquial Speech \& Multi-Turn Coreference:} Table~\ref{tab:conv_mt} and Fig.~\ref{fig:pass_rates} summarize results from the 27-query colloquial dialect benchmark and the 18-turn multi-turn dialogue benchmark. On realistic spoken utterances with informal dialect greetings and slang (e.g., ``\dev{जय जोहार संगी, मोर एक ठन बात सुन ना, बीटेक म एडमिशन बर का का करना परही?}''), the pipeline achieved \textbf{92.6\%} (25/27) overall pass rate (100.0\% English, 88.9\% Chhattisgarhi, 88.9\% Hindi) with a median end-to-end latency of \textbf{6.20~s}. On multi-turn dialogues testing cross-turn pronouns (\textit{its, for that}, \dev{इसमें, इसके लिए, उनकी, ओमा, ओखर बर}), the system achieved \textbf{94.4\%} (17/18 turns): \textbf{100.0\%} in Chhattisgarhi (6/6), \textbf{100.0\%} in Hindi (6/6), and \textbf{83.3\%} in English (5/6), with a median turn latency of \textbf{5.86~s}. For instance, in \texttt{CG-DLG-01}, Turn~2 (``\dev{ओमा सीएसई ब्रांच म कतेक सीट आरक्षित हे?}'') accurately resolved \dev{ओमा} to the Chhattisgarh state quota from Turn~1 and retrieved the exact 45-seat CSE state-quota allocation.
+
+\begin{table}[H]
+\centering
+\caption{Conversational Spoken (27-Q) and Multi-Turn Coreference (18-Turn) Benchmark Results}
+\label{tab:conv_mt}
+\footnotesize
+\begin{tabularx}{\textwidth}{|L{1.85in}|C|C|C|C|}
+\hline
+\rowcolor{tblhead}
+\textbf{Benchmark / Metric} & \textbf{Chhattisgarhi} & \textbf{Hindi} & \textbf{English} & \textbf{Overall} \\
+\hline
+\textbf{Conversational (27-Q) Pass Rate} & 88.9\% (8/9) & 88.9\% (8/9) & 100.0\% (9/9) & \textbf{92.6\% (25/27)} \\
+\hline
+Conversational Median Total / TTS & 5.79~s / 696~ms & 7.48~s / 758~ms & 5.86~s / 138~ms & \textbf{6.20~s} / 620~ms \\
+\hline
+\textbf{Multi-Turn (18-Turn) Resolution} & \textbf{100.0\% (6/6)} & \textbf{100.0\% (6/6)} & 83.3\% (5/6) & \textbf{94.4\% (17/18)} \\
+\hline
+Multi-Turn Rewrites Triggered & 6/6 (100\%) & 6/6 (100\%) & 3/6 (50\%) & 15/18 (83.3\%) \\
+\hline
+Multi-Turn Median Total / TTS & 5.77~s / 833~ms & 8.97~s / 917~ms & 4.72~s / 93~ms & \textbf{5.86~s} / 715~ms \\
+\hline
+\end{tabularx}
+\end{table}
+
+\textbf{4) GPU VRAM Allocation and Test Coverage:} As illustrated in Fig.~\ref{fig:vram}, co-locating the local speech stack (Coqui VITS 1.2~GB + Faster-Whisper \texttt{large-v3-turbo} 1.5~GB + Meta MMS-1B \texttt{hne} 1.8~GB) consumes $\approx 4.5$~GB of VRAM, leaving 1.5~GB of safe headroom on a 6~GB RTX laptop card without CUDA out-of-memory errors, whereas adding a local 9B Q4\_K\_M LLM ($\approx 6.3$~GB) would require $\approx 10.8$~GB and crash. All 489 automated unit tests in \texttt{tests/} (and 28 STT service tests) pass, validating ingestion, chunking, BM25+, RRF, reranker JSON parsing, Answer Guard diagnostics, and prompt rules.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_tts_latency.pdf}
+  \caption{Hybrid TTS latency distribution (200-Q benchmark).}
+  \label{fig:tts_lat}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_vram_budget.pdf}
+  \caption{Local GPU VRAM allocation budget on a 6~GB card.}
+  \label{fig:vram}
+\end{subfigure}
+\caption{Hybrid TTS synthesis latency across engines and GPU VRAM headroom of the decoupled speech stack.}
+\label{fig:tts_vram}
+\end{figure}
+
+\subsection{Failure Modes, Discussion, and Limitations}
+
+Transparent inspection of all failing cases across the three benchmarks reveals five specific engineering limitations:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt,label=(\roman*)]
+  \item \textbf{Devanagari Numeral Leakage into Citations:} In both \texttt{CG-59} (200-Q) and \texttt{CG-CONV-07} (27-Q), the Chhattisgarhi voice persona rule forbidding raw digits caused the LLM to write \texttt{Source: Page \dev{चार}} instead of \texttt{Source: Page 4}. Because \texttt{\_PAGE\_CITATION\_RE} matches only ASCII digits \texttt{\textbackslash d\{1,4\}}, Answer Guard flagged an otherwise accurate answer as \texttt{missing\_\-page\_\-citation}. Extending the citation parser to normalize Devanagari numerals (\dev{०}--\dev{९} and spelled number words in the source line) eliminates this defect cleanly.
+  \item \textbf{Conservative Abstention on Sparse Topics:} Five of the nine 200-Q misses (\texttt{CG-23}, \texttt{HI-22}, \texttt{EN-18}, \texttt{EN-23}, \texttt{EN-24}) were \texttt{REFUSAL\_EMPTY\_CONTEXT} on late-fee penalties, SBI Collect steps, withdrawal refunds, and one CMIT phrasing. While conservative thresholds ($\tau_d=0.65, \tau_r=4.0$) guaranteed 100\% safe refusal on all 23 OOS/adversarial queries, slightly expanding lexical synonyms for financial terms can recover these five cases.
+  \item \textbf{Implicit Multi-Turn Elision Without Pronouns:} The sole multi-turn failure (\texttt{EN-DLG-02}, Turn~3: \textit{``Can I apply if I have an active backlog or F grade?''}) lacked any explicit token in \texttt{\_REFERENTIAL\_MARKERS}, so \texttt{needs\_rewrite} returned \texttt{False} and retrieval searched without the ``branch sliding'' context from Turn~1. Adding domain-elliptical triggers (e.g., \textit{``can I apply''}, \textit{``am I eligible''}) resolves this class of follow-ups.
+  \item \textbf{Hindi--Chhattisgarhi Overlap \& Single OOS Leakage:} Seven of 67 formal Hindi queries in the 200-Q benchmark were classified as Chhattisgarhi due to shared Devanagari lexicon, though all 7 still produced accurate grounded answers; one colloquial Hindi OOS query (\texttt{HI-CONV-09}) slipped past retrieval gating.
+  \item \textbf{Cloud Rate-Limit Tail Latency \& Platform Dependency:} Free-tier Gemini 15~RPM quotas caused p95 end-to-end latency spikes (27.3~s vs.\ 6.36~s median), and English SAPI TTS depends on Windows \texttt{pywin32} COM interfaces (requiring a cross-platform Linux fallback such as Kokoro or Piper TTS for containerized Linux deployment). Finally, benchmark suites were team-authored; a live user study with prospective students and parents remains to be conducted.
+\end{enumerate}
+
+% ==========================================================================
+% SECTION VII: CONCLUSION AND FUTURE DIRECTIONS
+% ==========================================================================
+\section{Conclusion and Future Directions}
+\label{sec:conc}
+
+We designed, implemented, and empirically evaluated a full-duplex multilingual voice-first academic AI assistant for Dr.\ SPM IIIT Naya Raipur across Chhattisgarhi, Hindi, and English. By decoupling local GPU speech microservices (Faster-Whisper \texttt{large-v3-turbo}, Meta MMS-1B \texttt{hne}, Coqui VITS GPU, and Windows SAPI; $\approx 4.5$~GB total VRAM) from cloud Gemini reasoning and hybrid FAISS + BM25+ RRF retrieval over 92 official documents (2,523 chunks), the platform delivers grounded, citation-verified answers in a natural telephone persona. Across 245 evaluated end-to-end voice turns (200-Q trilingual, 27-Q colloquial, and 18-turn multi-turn), the system achieves 95.5\%, 92.6\%, and 94.4\% pass rates respectively, 100.0\% safe refusal on out-of-scope and adversarial prompts, 100.0\% STT/TTS synthesis reliability, and a 6.36~s median turn latency.
+
+To transition from a $\approx 6$~s conversational prototype to a sub-2~second real-time telephone agent, Table~\ref{tab:roadmap} and Fig.~\ref{fig:roadmap} outline a four-phase optimization roadmap directly grounded in our single-query latency profile (\texttt{VOICE\_AGENT\_HANDOVER.md}).
+
+\begin{table}[H]
+\centering
+\caption{Latency Optimization Roadmap Toward Sub-2 Second Time-to-First-Audio (TTFA)}
+\label{tab:roadmap}
+\footnotesize
+\begin{tabularx}{\textwidth}{|L{1.15in}|Y|L{1.30in}|}
+\hline
+\rowcolor{tblhead}
+\textbf{Phase} & \textbf{Engineering Changes} & \textbf{Projected Latency} \\
+\hline
+Current Baseline & 3 Gemini LLM calls (Rewrite $\approx 2.3$~s + Rerank $\approx 1.27$~s + Answer $\approx 1.2$--1.5~s) + Cloud Embed ($\approx 0.85$~s) + STT/TTS & 5.8--6.5~s (med 6.36~s) \\
+\hline
+Phase 0: Quick Wins & Gate/disable LLM reranker on high-confidence RRF hits ($-1.27$~s); add \texttt{@lru\_cache(1024)} for recurring query embeddings ($-0.85$~s); support Devanagari numerals in Answer Guard citation regex & 3.8--4.7~s \\
+\hline
+Phase 1: Rewrite & Bypass Turn-1 query rewrite via multilingual \texttt{gemini-embedding-2} direct search ($-2.2$~s on Turn~1); compact \texttt{max\_tokens=32} follow-up rewriter ($\approx 450$~ms); add elliptical triggers (\textit{``can I apply''}) & 2.1--2.8~s \\
+\hline
+Phase 2: Streaming & Token-to-sentence streaming on punctuation (\dev{।}, \texttt{?}, \texttt{.}) overlapping Gemini generation with GPU VITS WebSocket playback; replace Windows SAPI with cross-platform local Kokoro/Piper English TTS & \textbf{1.2--1.8~s TTFA} \\
+\hline
+Phase 3: Scale & Paid/provisioned Gemini tier (eliminating 15~RPM p95 tail spikes), Redis session state, SIP/8~kHz G.711 telephony gateway via \texttt{telephony\_adapter.py}, and live campus student/parent usability study & Multi-user campus scale \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{figures/fig_roadmap.pdf}
+\caption{Projected latency and time-to-first-audio (TTFA) reduction across optimization phases (planning estimates derived from measured stage profiles).}
+\label{fig:roadmap}
+\end{figure}
+
+% ==========================================================================
+% APPENDIX
+% ==========================================================================
+\section*{Appendix}
+
+\noindent\textbf{A. Audio and Microservice API Contracts.}
+STT input (:8001): 16,000~Hz mono 16-bit signed little-endian PCM (WAV body on \texttt{POST /transcribe?language=auto|hne|hi|en}, or raw 40~ms frames on \texttt{/ws/stt/\{session\_id\}}, segmented into 512-sample Silero VAD frames; telephony path decodes 8~kHz G.711 $\mu$-law). TTS output (:8000): 22,050~Hz mono 16-bit PCM WAV over \texttt{POST /synthesize}, \texttt{POST /stream\_sentence}, \texttt{POST /stream\_finish}, and WebSocket \texttt{/ws\_audio/\{session\_id\}} with ordered \texttt{packet\_history} replay.
+
+\vspace{4pt}
+\noindent\textbf{B. Knowledge Base Inventory.}
+The indexed corpus (\texttt{index/index\_info.json}, built 2026-11-08) comprises 92 verified institutional Markdown documents yielding 2,523 single-page chunks (mean 825 chars/chunk): \texttt{data/academics/} (16 files, including B.Tech CSE/DSAI/ECE 2022--2025 curricula and full syllabi, M.Tech curricula, CMIT fellowship curriculum, and Ph.D.\ directory), \texttt{data/admissions/} (6 files covering B.Tech/M.Tech/Ph.D.\ 2026 admissions, JoSAA/CSAB reporting, Chhattisgarh 50\% domicile and 15\% NTPC quotas), \texttt{data/faculty/} (38 faculty directories and profiles), and \texttt{data/general/} (32 files covering combined academic regulations, campus facilities, 24$\times$7 ambulance, 10:00~PM hostel curfew, anti-ragging, NIRF/ARIIA reports, placements, and annual report).
+
+\vspace{4pt}
+\noindent\textbf{C. Reproducibility and Deployment Runbook.}
+From the repository root (\texttt{code/daddycode/}), launch the three microservices in separate terminals:
+(1)~TTS (:8000, env \texttt{minor1}): \texttt{cd TTS \&\& uvicorn tts\_server:app --host 0.0.0.0 --port 8000};
+(2)~STT (:8001, env \texttt{minor1}): \texttt{cd STT/stt-service \&\& python run.py};
+(3)~Web UI (:8501, env \texttt{uajy-rag}): \texttt{streamlit run app/main\_streamlit.py --server.port 8501}.
+Automated verification runs via \texttt{pytest tests/ -q} (489 unit tests), \texttt{python benchmark\_200\_test.py}, \texttt{python conversational\_benchmark\_test.py}, and \texttt{python multiturn\_context\_test.py}.
+
+% ==========================================================================
+% ACKNOWLEDGMENT
+% ==========================================================================
+\section*{Acknowledgment}
+
+The authors thank Prof.\ Santosh Kumar for his continuous guidance, critical feedback, and supervision throughout this 5\textsuperscript{th} semester minor project, and the Department of Artificial Intelligence and Data Science, Dr.\ Shyama Prasad Mukherjee International Institute of Information Technology, Naya Raipur, for providing the institutional documentation and computing resources.
+
+% ==========================================================================
+% REFERENCES
+% ==========================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
