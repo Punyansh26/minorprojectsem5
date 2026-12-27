@@ -1,0 +1,184 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 72,
+   "scrollHeight": 10800,
+   "screens": 12,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "hero hero--collage is-still is-entered",
+     "top": 0,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "console",
+     "cls": "section",
+     "top": 900,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 900
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "capabilities",
+     "cls": "section g2",
+     "top": 1800,
+     "h": 1800,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 1800
+      },
+      {
+       "file": "desktop-sec-03-b.jpg",
+       "scrollY": 2700
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "pipeline",
+     "cls": "section is-live",
+     "top": 3600,
+     "h": 1800,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-04-a.jpg",
+       "scrollY": 3600
+      },
+      {
+       "file": "desktop-sec-04-b.jpg",
+       "scrollY": 4500
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "statement",
+     "cls": "section ground-inverse",
+     "top": 5400,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-05-a.jpg",
+       "scrollY": 5400
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "deployments",
+     "cls": "section",
+     "top": 6300,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-06-a.jpg",
+       "scrollY": 6300
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "section",
+     "id": "pricing",
+     "cls": "section ground-surface",
+     "top": 7200,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-07-a.jpg",
+       "scrollY": 7200
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "tag": "section",
+     "id": "faq",
+     "cls": "section",
+     "top": 8100,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-08-a.jpg",
+       "scrollY": 8100
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "tag": "section",
+     "id": "demo",
+     "cls": "section ground-surface",
+     "top": 9000,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-09-a.jpg",
+       "scrollY": 9000
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "tag": "footer",
+     "id": "contact",
+     "cls": "footer closing footer--statement",
+     "top": 9900,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-10-a.jpg",
+       "scrollY": 9900
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-27T15:21:36.305Z"
+}

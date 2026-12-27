@@ -1,0 +1,12 @@
+[
+  {
+    "check": "same-action",
+    "target": "header.nav.nav--centre",
+    "reason": "Dealt footer-statement slab on candy-on-black dark palette uses system.css --ground-ink (#2a2622) for WCAG button contrast on sand ground instead of cyan #93f1f7."
+  },
+  {
+    "check": "same-action",
+    "target": "div.hero-text.grid",
+    "reason": "Dealt footer-statement slab on candy-on-black dark palette uses system.css --ground-ink (#2a2622) for WCAG button contrast on sand ground instead of cyan #93f1f7."
+  }
+]

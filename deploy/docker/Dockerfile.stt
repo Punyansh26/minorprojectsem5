@@ -1,0 +1,23 @@
+# CUDA STT + Local CPU INT8 BGE-M3 Embedder Service (:8001)
+FROM nvidia/cuda:12.1.1-cudnn8-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.11 python3.11-venv python3-pip ffmpeg libsndfile1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && ln -sf /usr/bin/python3.11 /usr/bin/python
+
+WORKDIR /srv/stt
+
+COPY STT/stt-service/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121 \
+    && pip install --no-cache-dir -r requirements.txt sentence-transformers
+
+COPY STT/stt-service/src ./src
+COPY STT/stt-service/run.py ./run.py
+
+EXPOSE 8001
+CMD ["python", "run.py"]

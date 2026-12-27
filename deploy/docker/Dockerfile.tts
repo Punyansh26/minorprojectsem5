@@ -1,0 +1,24 @@
+# CUDA Coqui VITS Streaming TTS Service (:8000)
+# Note: Chhattisgarhi & Hindi run on CUDA Coqui VITS; English falls back cleanly
+# to browser Web Speech API on Linux containers when Windows SAPI is absent.
+FROM nvidia/cuda:12.1.1-cudnn8-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.11 python3.11-venv python3-pip ffmpeg libsndfile1 espeak-ng \
+    && rm -rf /var/lib/apt/lists/* \
+    && ln -sf /usr/bin/python3.11 /usr/bin/python
+
+WORKDIR /srv/tts
+
+COPY TTS/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121 \
+    && pip install --no-cache-dir -r requirements.txt
+
+COPY TTS ./
+
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "tts_server:app", "--host", "0.0.0.0", "--port", "8000"]

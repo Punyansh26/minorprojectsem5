@@ -1,0 +1,25 @@
+{
+ "palettes": [
+  "candy-on-black"
+ ],
+ "types": [
+  "instrument"
+ ],
+ "dealt": [
+  "instrument",
+  "gabarito",
+  "funnel"
+ ],
+ "moments": [
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-27T14:37:19.412Z",
+   "seed": "d4a0301f"
+  },
+  {
+   "id": "liquid-type",
+   "at": "2026-12-27T14:37:19.412Z",
+   "seed": "d4a0301f"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+# Unified reverse proxy for SwarRelay / IIIT-NR Voice Agent (code/daddycode/)
+# Unifies Streamlit UI (:8501), Streaming TTS (:8000), and STT + BGE-M3 (:8001)
+# behind a single HTTPS/WSS origin so browser mic and WebSocket audio work cleanly.
+#
+# Local usage (behind Cloudflare Tunnel):
+#   caddy run --config deploy/proxy/Caddyfile
+#   cloudflared tunnel --url http://127.0.0.1:8080
+#
+# Production VM with custom domain:
+#   Replace :8080 with demo.yourdomain.com (Caddy auto-provisions Let's Encrypt TLS).
+
+:8080 {
+    # Streaming TTS microservice (HTTP + WebSocket /ws_audio/{session_id})
+    handle_path /tts/* {
+        reverse_proxy {$TTS_UPSTREAM:127.0.0.1:8000} {
+            flush_interval -1
+        }
+    }
+
+    # Multilingual STT + local BGE-M3 embedder (HTTP + WebSocket /ws/stt/{session_id})
+    handle_path /stt/* {
+        reverse_proxy {$STT_UPSTREAM:127.0.0.1:8001} {
+            flush_interval -1
+        }
+    }
+
+    # Streamlit Web UI (including /_stcore/stream WebSockets)
+    handle {
+        reverse_proxy {$APP_UPSTREAM:127.0.0.1:8501} {
+            flush_interval -1
+        }
+    }
+}

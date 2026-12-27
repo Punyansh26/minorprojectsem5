@@ -1,0 +1,9 @@
+# Cloudflare Pages configuration for SwarRelay commercial site (site/)
+# Account rule: Authenticate Wrangler ONLY with RTX or Punyansh Cloudflare accounts.
+# Verify before deploying: npx wrangler whoami
+# Deploy command (from repo root):
+#   npx wrangler pages deploy site --project-name swarrelay-site
+
+name = "swarrelay-site"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "../../site"

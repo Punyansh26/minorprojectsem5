@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "voice-to-voice AI agents",
+ "primary": "Book a live demo",
+ "rounds": 3,
+ "start": "2026-12-27T14:36:49.100Z",
+ "by": "gate.mjs --start"
+}

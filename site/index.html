@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SwarRelay: multilingual voice-to-voice AI agents for phone and web</title>
+<meta name="description" content="Full-duplex voice agents that answer callers in Chhattisgarhi, Hindi, and English from your own documents in 2.06 seconds on a 6 GB GPU.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SwarRelay: multilingual voice-to-voice AI agents for phone and web">
+<meta property="og:description" content="Full-duplex Chhattisgarhi, Hindi, and English voice agents grounded in your own documents with page-level citation verification.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<!-- <link rel="canonical" href="https://swarrelay.example/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #000000; --p-surface: #0d0d0d; --p-ink: #ffffff; --p-muted: #999999;
+  --p-accent: #93f1f7; --p-accent-ink: #000000; --p-action: #93f1f7; --p-action-ink: #000000;
+  --p-inv-bg: #9ae187; --p-inv-surface: #8bcc7a; --p-inv-ink: #000000; --p-inv-muted: #24391e;
+  --p-inv-accent: #000000; --p-inv-accent-ink: #9ae187; --p-inv-action: #000000; --p-inv-action-ink: #9ae187;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/voice/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<style>
+  /* Hero collage window & live step card inside .hero__art */
+  .hero__art { background: var(--ground-bg); --action: #121417; }
+  .hero__art .loop-pause:focus-visible { outline: 2px solid #121417; outline-offset: 2px; }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+  .hero__proof { font-size: var(--t-small); color: var(--muted); }
+  .sr-win { background: #ffffff; color: #16181a; border-radius: 12px; overflow: hidden; font: 400 13px/1.4 var(--font-text); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 24px 60px -28px rgb(0 0 0 / .45); text-align: left; }
+  .sr-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(0 0 0 / .08); font-size: 13px; color: #4d5257; }
+  .sr-win__dots { display: flex; gap: 6px; }
+  .sr-win__dots i { width: 9px; height: 9px; border-radius: 50%; background: #d4d7db; }
+  .sr-win__body { display: grid; grid-template-columns: 148px 1fr; min-height: 440px; }
+  .sr-side { padding: 12px 10px; border-right: 1px solid rgb(0 0 0 / .08); display: grid; align-content: start; gap: 2px; font-size: 13px; color: #4d5257; }
+  .sr-side > span { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 6px; }
+  .sr-side > span.is-on { background: rgb(0 0 0 / .06); color: #121417; font-weight: 500; }
+  .sr-side > span i { width: 10px; height: 10px; border-radius: 3px; background: currentColor; opacity: .3; flex: none; }
+  .sr-side .sr-side__label { font-size: 12px; color: #6c7278; height: 24px; margin-top: 8px; }
+  .sr-main { padding: 16px 18px; padding-right: var(--ly-cut-room); display: grid; align-content: start; gap: 12px; min-width: 0; }
+  .sr-main__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sr-main__head h4 { font: 500 15px/1.2 var(--font-text); letter-spacing: -0.01em; margin: 0; color: #121417; }
+  .sr-btn { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 6px; background: #16181a; color: #ffffff; font-size: 12px; font-weight: 500; }
+  .sr-tabs { display: flex; gap: 4px; font-size: 12px; }
+  .sr-tabs span { padding: 4px 10px; border-radius: 99px; color: #5b6066; }
+  .sr-tabs span.is-on { background: rgb(0 0 0 / .07); color: #121417; font-weight: 500; }
+  .sr-rows { display: grid; border-top: 1px solid rgb(0 0 0 / .08); }
+  .sr-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) 64px 96px; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid rgb(0 0 0 / .07); font-size: 13px; }
+  .sr-lang { width: 36px; height: 32px; border-radius: 7px; display: grid; place-items: center; font: 500 12px/1 var(--font-mono); background: #ece8df; color: #26221c; }
+  .sr-row b { display: block; font-weight: 500; color: #121417; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sr-row small { color: #60656b; font-size: 12px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sr-row .num { text-align: right; font: 400 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; color: #3d4247; }
+  .sr-chip { justify-self: end; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 500; background: #e5f3eb; color: #155c37; white-space: nowrap; }
+  .sr-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .sr-chip--cache { background: #e4f1f5; color: #145364; }
+  .sr-chip--oos { background: #fbe6e3; color: #9c2419; }
+  .sr-card { background: #ffffff; color: #16181a; border-radius: 12px; padding: 14px 16px; font: 400 13px/1.4 var(--font-text); text-align: left; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 18px 44px -20px rgb(0 0 0 / .45); }
+  .sr-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .sr-card h5 { margin: 0; font: 500 14px/1.3 var(--font-text); color: #121417; }
+  .sr-step-line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .07); }
+  .sr-step-line:first-of-type { border-top: 0; }
+  .sr-step-line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e5f3eb; color: #155c37; font-style: normal; font-size: 12px; font-weight: 500; }
+  .sr-step-line b { font-weight: 500; color: #121417; }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 268px; } }
+  @media (max-width: 639px) {
+    .hero__art > .ly-piece--main { left: 16px; right: 16px; width: auto; }
+    .sr-win__body { grid-template-columns: 1fr; min-height: 0; }
+    .sr-side, .sr-tabs { display: none; }
+    .sr-main { padding: 10px 12px; gap: 8px; }
+    .sr-row { grid-template-columns: 36px minmax(0, 1fr) 88px; padding: 6px 2px; }
+    .sr-row .num { display: none; }
+    .sr-row:nth-of-type(n+3) { display: none; }
+  }
+  @media (max-width: 389px) {
+    .nav__bar { --gut: 16px; gap: 6px; }
+    .nav__logo { font-size: 15px; gap: 5px; }
+    .nav__logo .mark:not(.mark--initial) { width: 17px; height: 17px; }
+    .nav:not(.is-open) .nav__actions .btn { padding-inline: 10px; font-size: 13px; gap: 4px; }
+    .nav:not(.is-open) .nav__actions .btn .m-arrow { width: 10px; height: 10px; }
+  }
+
+  /* App-frame recipe (sections-library.md) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* Feature cards panel heights */
+  #capabilities .panel { --p-h: 320px; }
+  #capabilities .panel--lit { background: var(--ground-bg); }
+  #capabilities .panel--dark { background: #141619; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #capabilities .panel { --p-h: 236px; } }
+  @media (max-width: 1023px) { #capabilities .panel { --p-h: 224px; } }
+  @media (max-width: 639px) {
+    #capabilities .card { --c-pad: 18px; }
+    #capabilities .panel { --p-h: 136px; }
+    #capabilities .stage { --fade-h: 32px; }
+  }
+
+  /* Pinned-chapters alignment & live dark telemetry cards */
+  main #pipeline.is-live > .mo-pc__grid { align-content: start; padding-top: var(--padt); }
+  .pc-card { width: 100%; max-width: 440px; background: #16181a; color: #ffffff; border: 1px solid rgb(255 255 255 / .12); border-radius: 12px; padding: 20px; box-shadow: 0 20px 44px -24px rgb(0 0 0 / .6); display: grid; gap: 12px; font: 400 14px/1.45 var(--font-text); }
+  .pc-card__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgb(255 255 255 / .1); }
+  .pc-card__head strong { font-weight: 500; color: #ffffff; font-size: 15px; }
+  .pc-card__tag { font: 500 12px/1 var(--font-mono); padding: 4px 8px; border-radius: 99px; background: #262a30; color: #93f1f7; flex: none; }
+  .pc-kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; font-size: 13px; margin: 0; }
+  .pc-kv dt { color: #d4d8de; }
+  .pc-kv dd { margin: 0; font-family: var(--font-mono); color: #ffffff; text-align: right; }
+  .pc-quote { padding: 10px 12px; border-radius: 8px; background: #23272d; color: #ffffff; font-size: 13px; line-height: 1.5; }
+  @media (max-width: 639px) {
+    #pipeline:not(.is-live) { min-height: 200lvh; }
+    .pc-card { padding: 14px; gap: 8px; }
+    .pc-kv { grid-template-columns: 1fr; gap: 2px; }
+    .pc-kv dd { text-align: left; margin-bottom: 6px; }
+  }
+
+  /* Statement section with liquid-type moment on inverse band */
+  .stmt-wrap { display: grid; gap: var(--s-8); align-content: space-between; }
+  .stmt-type { font: var(--display-weight) clamp(40px, 6.2vw, 88px)/1.02 var(--font-display); letter-spacing: var(--display-tracking-xl); max-width: 16ch; margin: 0; }
+  .stmt-rows { margin: 0; }
+  .stmt-rows > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: var(--s-4); align-items: baseline; padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+  .stmt-rows dt { font-weight: 500; color: var(--ink); font-size: var(--t-lead); }
+  .stmt-rows dd { margin: 0; color: var(--ink); font-size: var(--t-body); }
+  .stmt-rows .stmt-num { font-family: var(--font-mono); font-size: var(--t-lead); text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 767px) {
+    .stmt-wrap { gap: var(--s-5); }
+    .stmt-rows > div { grid-template-columns: 1fr; gap: var(--s-1); padding: var(--s-3) 0; }
+    .stmt-rows .stmt-num { text-align: left; }
+  }
+
+  /* Hub diagram split height */
+  #deployments .frame--split { min-height: 460px; background: var(--surface); border: 1px solid var(--line); }
+  #deployments .frame--split > .dg { width: 100%; height: 100%; min-height: 460px; }
+  @media (max-width: 639px) {
+    #deployments .frame--split, #deployments .frame--split > .dg { min-height: 220px; height: 220px; }
+  }
+
+  /* Pricing cards breathing room & stat visual */
+  @media (min-width: 640px) { #pricing .card--plan { padding: var(--s-6); } }
+  @media (min-width: 640px) and (max-width: 1023px) { #pricing { --h: 2; } }
+  @media (max-width: 639px) { #pricing .card--plan { padding: var(--s-4); gap: var(--s-3); } #pricing .card--plan ul { gap: 4px; } }
+  .pricing-stat { margin-top: var(--s-4); border-radius: var(--r-md); overflow: hidden; }
+  .pricing-stat .ui-stat { width: 100%; }
+
+  /* Demo request form surface & status panel */
+  .demo-form-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-7); }
+  .demo-form-box .form { grid-template-columns: 1fr; }
+  @media (max-width: 639px) { .demo-form-box { padding: var(--s-5); } }
+  .demo-stack-ui { width: 100%; min-height: 268px; background: #16181a; border: 1px solid rgb(255 255 255 / .12); border-radius: var(--r-md); padding: 20px; display: grid; align-content: space-between; gap: 10px; font-size: 13px; color: #ffffff; }
+  .demo-stack-ui__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgb(255 255 255 / .1); font-weight: 500; font-size: 14px; }
+  .demo-stack-ui__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid rgb(255 255 255 / .08); }
+  .demo-stack-ui__mono { font-family: var(--font-mono); color: #93f1f7; font-size: 12px; }
+
+  /* Close wordmark ascender clearance & footer legal alignment */
+  .close__word { line-height: 1.04; overflow: visible; }
+  .footer__legal-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero collage, nav nav-centre, close close-word, footer footer-statement, rhythm dark-band, buttons arrow, mark stack, ground sand, palette candy-on-black, type instrument, hero effect gradient-mesh, card ground painterly-landscape (1 panel)
+     moments: pinned-chapters (#pipeline), liquid-type (#statement) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>SwarRelay</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#console">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label">Voice stack</p>
+              <a href="#console">Live call console<span>Web Audio and phone turns</span></a>
+              <a href="#capabilities">Dialect speech engines<span>Faster-Whisper, Meta MMS, VITS</span></a>
+              <a href="#pipeline">Three-stage turn loop<span>Listen, search, stream voice</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">Deployment</p>
+              <a href="#deployments">Open stack and testbeds<span>Campus helpdesk and agri-commerce</span></a>
+              <a href="#pricing">Edge and cloud pricing<span>Self-hosted GPU or managed VM</span></a>
+              <a href="#faq">Common questions<span>Hardware, languages, and citations</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#capabilities">Capabilities</a></div>
+      <div class="nav__item"><a class="nav__link" href="#deployments">Architecture</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#demo">Book a live demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. HERO (collage, 1 screen) -->
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <h1 id="hero-h">Multilingual voice agents for phone and web</h1>
+          <p class="hero__lead">SwarRelay answers callers in Chhattisgarhi, Hindi, and English from your own documents. First audio starts in 2.06 seconds on a single 6 GB GPU.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#demo">Book a live demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#pricing">Compare GPU options</a>
+          </div>
+          <p class="hero__proof">95.5% pass rate across 200 trilingual test queries and 34 live phone calls.</p>
+        </div>
+        <div class="hero__art span-6 start-7" data-fx="gradient-mesh" data-fx-seed="42" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}' role="img" aria-label="SwarRelay live call monitor listing Chhattisgarhi, Hindi, and English phone turns with citation checks and sub-two-second response latency">
+          <div class="ly-piece ly-piece--main sr-win" aria-hidden="true">
+            <div class="sr-win__bar"><span class="sr-win__dots"><i></i><i></i><i></i></span><span>SwarRelay · Campus Phone Bridge</span></div>
+            <div class="sr-win__body">
+              <div class="sr-side">
+                <span class="is-on"><i></i>Live calls</span>
+                <span><i></i>FAQ cache</span>
+                <span><i></i>Documents</span>
+                <span><i></i>Escalations</span>
+                <span class="sr-side__label">Channels</span>
+                <span><i></i>Phone HFP</span>
+                <span><i></i>Web Audio</span>
+              </div>
+              <div class="sr-main">
+                <div class="sr-main__head"><h4>Active turns</h4><span class="sr-btn">4.5 GB VRAM</span></div>
+                <div class="sr-tabs"><span class="is-on">All 119</span><span>FAQ hits</span><span>Escalated 2</span></div>
+                <div class="sr-rows">
+                  <div class="sr-row"><span class="sr-lang">HNE</span><div><b>Hostel aau mess charge</b><small>Meta MMS 1B · Page 15 cited</small></div><span class="num">1.91 s</span><span class="sr-chip">Verified</span></div>
+                  <div class="sr-row"><span class="sr-lang">HI</span><div><b>B.Tech CSE semester fees</b><small>Semantic FAQ cache · 61 phrases</small></div><span class="num">34 ms</span><span class="sr-chip sr-chip--cache">Cache hit</span></div>
+                  <div class="sr-row"><span class="sr-lang">EN</span><div><b>Branch sliding CPI floor</b><small>BGE-M3 + BM25 · Page 6 cited</small></div><span class="num">1.41 s</span><span class="sr-chip">Verified</span></div>
+                  <div class="sr-row"><span class="sr-lang">HNE</span><div><b>Dhaan beej 2 packet order</b><small>FastMCP · IGKV seed rule</small></div><span class="num">1.78 s</span><span class="sr-chip">Tool run</span></div>
+                  <div class="sr-row"><span class="sr-lang">EN</span><div><b>MBBS admission eligibility</b><small>Answer Guard · Out of scope</small></div><span class="num">801 ms</span><span class="sr-chip sr-chip--oos">Refused</span></div>
+                  <div class="sr-row"><span class="sr-lang">HI</span><div><b>Attendance relaxation limit</b><small>Page 3 · 75% / 65% medical</small></div><span class="num">2.04 s</span><span class="sr-chip">Verified</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ly-piece ly-piece--note sr-card" aria-hidden="true" data-ly-steps="700">
+            <div class="sr-card__row"><h5>Call #034 · Chhattisgarhi</h5><span class="sr-chip" data-step data-step-at="4">Speaking</span></div>
+            <div class="sr-step-line" data-step><i>1</i><span><b>MMS-1B</b> repaired vowel signs (71 ms)</span></div>
+            <div class="sr-step-line" data-step><i>2</i><span><b>Page 15</b> verified via BGE-M3 + BM25</span></div>
+            <div class="sr-step-line" data-step><i>3</i><span><b>VITS GPU</b> streaming audio at 1.91 s</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. APP-FRAME (1 screen) -->
+  <section class="section" id="console" aria-labelledby="console-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="console-h">SwarRelay live call console</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>Inspect live browser and telephone turns beside the retrieved policy page, spoken number expansion, and operator escalation status.</p>
+          <a class="link" href="#pipeline">Follow a turn stage by stage<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="SwarRelay call log beside an open Hindi admissions conversation citing page 15 of the fee schedule" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Active" data-work="Checking" data-done="Cited">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">SwarRelay <i>/</i> <b>Voice log</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>All calls<em>34</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>FAQ hits<em>18</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Verified<em>95%</em></span>
+                <span class="ui-win__label">Testbeds</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Campus</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Kisan</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Caller</span><span>Topic</span><span>Guard</span><span>TTFA</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">HI</span><span class="ui-win__who">Call #034</span><span class="ui-win__sub">Hostel and mess fee · Page 15</span><span class="ui-win__st is-done" data-st>Cited</span><span class="ui-win__age">1.9s</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">CG</span><span class="ui-win__who">Call #033</span><span class="ui-win__sub">Chhattisgarh 50% domicile quota</span><span class="ui-win__st is-done" data-st>Cited</span><span class="ui-win__age">1.9s</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">EN</span><span class="ui-win__who">Call #032</span><span class="ui-win__sub">Branch change 8.0 CPI rule</span><span class="ui-win__st is-done" data-st>Cited</span><span class="ui-win__age">1.4s</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">HI</span><span class="ui-win__who">Call #031</span><span class="ui-win__sub">MBBS seat query · Out of scope</span><span class="ui-win__st is-you" data-st>Refused</span><span class="ui-win__age">0.8s</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CG</span><span class="ui-win__who">Call #030</span><span class="ui-win__sub">Dhaan seed 2 packs · ₹900 cart</span><span class="ui-win__st is-done" data-st>Tool</span><span class="ui-win__age">1.8s</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">HI</span><span class="ui-win__who">Call #029</span><span class="ui-win__sub">Attendance 75% + 10% medical</span><span class="ui-win__st is-done" data-st>Cited</span><span class="ui-win__age">2.0s</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">EN</span><span class="ui-win__who">Call #028</span><span class="ui-win__sub">CMIT fellowship ₹15k–₹25k</span><span class="ui-win__st is-done" data-st>Cited</span><span class="ui-win__age">1.5s</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CG</span><span class="ui-win__who">Call #027</span><span class="ui-win__sub">Pesticide dosage · KVK referral</span><span class="ui-win__st is-you" data-st>Blocked</span><span class="ui-win__age">0.1s</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">HI</span><span class="ui-win__who">Call #026</span><span class="ui-win__sub">Hostel curfew 10:00 PM rule</span><span class="ui-win__st is-done" data-st>Cache</span><span class="ui-win__age">34ms</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-chat" data-ui="chat">
+            <div class="ui-head">
+              <span class="ui-agent" aria-hidden="true"></span>
+              <div class="ui-title">Call #034 · Admissions Helpdesk</div>
+              <span class="ui-chat__online">22,050 Hz VITS</span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-chat__body">
+              <div class="ui-chat__day">Phone Bridge · Turn 2 (Follow-up resolved)</div>
+              <div class="ui-msg ui-msg--me" data-chat-q>
+                <span class="ui-msg__text">What are the hostel fee and mess advance per semester?</span>
+              </div>
+              <div class="ui-msg ui-msg--bot" data-chat-a>
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-chat__answer">The hostel fee is <b>fifteen thousand rupees</b> and the mess advance is <b>twenty-five thousand rupees</b> per semester. Spoken digits expand to Devanagari words before synthesis.</span>
+                  <span class="ui-chat__srcs">
+                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Page 15 — Fee Structure</span>
+                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Citation stripped from TTS</span>
+                  </span>
+                </span>
+              </div>
+              <div class="ui-msg ui-msg--me">
+                <span class="ui-msg__text">And what is the minimum CPI for branch change?</span>
+              </div>
+              <div class="ui-msg ui-msg--bot">
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__answer">Students need a minimum CPI of <b>eight point zero</b> at the end of the second semester.</span>
+                  <span class="ui-chat__srcs">
+                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Page 6 — Branch Sliding</span>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="ui-chat__input">
+              <span class="ui-chat__ph">Caller barge-in armed · Silero VAD 512 samples</span>
+              <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CAPABILITIES (features-2x2, 2 screens .g2) -->
+  <section class="section g2" id="capabilities" aria-labelledby="cap-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="cap-h">SwarRelay voice features and safety rules</h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6">
+            <h3>3 languages: Chhattisgarhi, Hindi, and English</h3>
+            <p>Meta MMS-1B runs at 13.6x real-time for Chhattisgarhi while Faster-Whisper handles Hindi and English.</p>
+            <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="21" data-fx-palette='{"bg":"#a3b0b6","accent":"#c49a6c"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"drift":0}'>
+              <div class="stage stage--fade-b">
+                <div class="at-rise fit to-edge" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:28px;--ay-sm:16px" data-ui-loop>
+                  <div class="ui ui-panel ui-voice" data-ui="voice">
+                    <div class="ui-voice__top">
+                      <span class="ui-chip ui-chip--ink">Live phone call</span>
+                      <span class="ui-spacer"></span>
+                      <span class="ui-voice__time" data-voice-time>01:42</span>
+                    </div>
+                    <div class="ui-voice__orb" data-voice-orb></div>
+                    <div class="ui-voice__who"><span class="ui-voice__name">SwarRelay VITS</span><span class="ui-voice__with">Chhattisgarhi 1.25x</span></div>
+                    <div class="ui-voice__cap" data-voice-cap>Chhatrawas fees pandrah hazar rupiya prati semester he.</div>
+                    <div class="ui-voice__bar">
+                      <span class="ui-voice__btn" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/></svg></span>
+                      <span class="ui-voice__wave" aria-hidden="true"><i style="--h:4"></i><i style="--h:8"></i><i style="--h:14"></i><i style="--h:10"></i><i style="--h:18"></i><i style="--h:11"></i><i style="--h:20"></i><i style="--h:13"></i><i style="--h:9"></i><i style="--h:17"></i><i style="--h:12"></i><i style="--h:6"></i><i style="--h:10"></i><i style="--h:16"></i><i style="--h:13"></i><i style="--h:7"></i><i style="--h:14"></i><i style="--h:9"></i><i style="--h:5"></i><i style="--h:11"></i></span>
+                      <span class="ui-voice__btn ui-voice__end" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.2 9.6c3.4-2.6 8.2-2.6 11.6 0l-1.1 1.9-2.5-.9V8.9a7.5 7.5 0 0 0-4.4 0v1.7l-2.5.9z"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="card card--row span-6">
+            <h3>34 ms FAQ cache and local search</h3>
+            <p>Common questions return in 34 ms from the FAQ cache; open queries search local BGE-M3 and BM25.</p>
+            <div class="panel panel--flush panel--lit">
+              <div class="stage stage--fade-b">
+                <div class="at-rise fit to-edge" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:36px;--ay-sm:16px">
+                  <div class="ui ui-panel ui-search" data-ui="search">
+                    <div class="ui-search__field">
+                      <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                      <span class="ui-search__q"><span data-search-q>hostel mess fee</span><i class="ui-search__caret"></i></span>
+                      <kbd class="ui-search__kbd">0.19 ms</kbd>
+                    </div>
+                    <div class="ui-search__group">2,523 indexed pages · BGE-M3 + BM25</div>
+                    <ul class="ui-search__list" data-search-list>
+                      <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Hostel</b> &amp; <b>mess fee</b> — Page 15</span><span class="ui-search__m">34 ms FAQ</span></li>
+                      <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Branch sliding 8.0 CPI — Page 6</span><span class="ui-search__m">FAISS 0.91</span></li>
+                      <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">CG 50% domicile quota — Page 5</span><span class="ui-search__m">BM25 RRF</span></li>
+                    </ul>
+                    <div class="ui-search__foot"><span>CPU INT8 · 0 GB VRAM</span><span>Answer Guard ON</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6">
+          <h3>Page-level citation guardrails</h3>
+          <p>Every factual reply verifies its cited page against retrieved chunks, blocking fabricated policies.</p>
+          <div class="panel panel--flush panel--lit">
+            <div class="stage stage--fade-b">
+              <div class="at-right to-edge" style="--ax:28px;--ay:32px;--ay-sm:16px">
+                <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div class="ui-head">
+                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                    <div class="ui-title">Answer Guard policy</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-tg-count>4 of 5 on</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Verify cited page in context</span><span class="ui-tg__sub">0 fabricated citations in 200 queries</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Verify cited page in context"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Refuse out-of-scope prompts</span><span class="ui-tg__sub">23 of 23 off-topic attacks blocked</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Refuse out-of-scope prompts"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Expand Indian currency words</span><span class="ui-tg__sub">Converts rupees and decimals for VITS</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Expand Indian currency words"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Cancel TTS on caller barge-in</span><span class="ui-tg__sub">Stops mid-sentence on speech start</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Cancel TTS on caller barge-in"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Allow ungrounded general chat</span><span class="ui-tg__sub">Disabled for institutional helplines</span></span>
+                      <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Allow ungrounded general chat"><i></i></button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row span-6">
+          <h3>Audio noise drop and escalation logs</h3>
+          <p>Low-confidence narrowband audio drops safely, and unanswered questions open an escalation record.</p>
+          <div class="panel panel--flush panel--lit">
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:calc(100% - 210px);--ay-sm:calc(100% - 156px)">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Out-of-scope query refused<time>now</time></span><span class="ui-note__body">MBBS eligibility deflected in 801 ms</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Ticket</span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">KVK</span><span class="ui-note__text"><span class="ui-note__title">Pesticide dosage intercepted<time>3m</time></span><span class="ui-note__body">Referred caller to local KVK desk</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Noisy HFP frame dropped<time>9m</time></span><span class="ui-note__body">Confidence below threshold, asked repeat</span></span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PIPELINE WALKTHROUGH (dealt moment 1: pinned-chapters, 2 screens live) -->
+  <section class="section" id="pipeline" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="pipe-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="pipe-h">How a SwarRelay voice turn runs in 2 seconds</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Step 1: Listen and repair Devanagari script</h3>
+            <p>Client VAD trims silence, cutting Whisper latency by 34.1%. Meta MMS transcribes Chhattisgarhi at 71 ms median and repairs split Devanagari vowel signs.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="pc-card">
+                <div class="pc-card__head"><strong>Stage 1 · Speech-to-Text (:8001)</strong><span class="pc-card__tag">CUDA FP16</span></div>
+                <div class="pc-quote">Input: &ldquo;बीटेक सीएसई के फीस कतेक हे?&rdquo; &rarr; Matra repair applied</div>
+                <dl class="pc-kv">
+                  <dt>Chhattisgarhi MMS-1B</dt><dd>71 ms median (13.6x RT)</dd>
+                  <dt>Whisper large-v3-turbo</dt><dd>875 ms with client VAD</dd>
+                  <dt>200-Q STT success</dt><dd>199 / 200 (99.5%)</dd>
+                </dl>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Step 2: Search 2,523 pages locally</h3>
+            <p>CPU INT8 BAAI/bge-m3 searches 2,523 pages in 0.186 ms with zero GPU VRAM. Answer Guard confirms every cited page exists in retrieved context.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="pc-card">
+                <div class="pc-card__head"><strong>Stage 2 · Local Hybrid RAG</strong><span class="pc-card__tag">CPU INT8</span></div>
+                <div class="pc-quote">FAISS IndexFlatIP (9.86 MB) + BM25 Okapi &rarr; RRF threshold 0.52</div>
+                <dl class="pc-kv">
+                  <dt>Semantic FAQ hit</dt><dd>34 ms (61 phrases)</dd>
+                  <dt>Live retrieval median</dt><dd>595 ms (184 ms CG)</dd>
+                  <dt>Multi-turn memory</dt><dd>94.4% (100% CG &amp; HI)</dd>
+                </dl>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Step 3: Stream 22 kHz VITS audio with barge-in</h3>
+            <p>Numbers expand into spoken Indian words, bracketed citations stay in the UI, and Coqui VITS streams the first audio chunk in 326 ms median.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="pc-card">
+                <div class="pc-card__head"><strong>Stage 3 · Streaming TTS (:8000)</strong><span class="pc-card__tag">22,050 Hz</span></div>
+                <div class="pc-quote">WebSocket /ws_audio/ pushes sentence 1 while sentence 2 generates.</div>
+                <dl class="pc-kv">
+                  <dt>Live phone TTFA</dt><dd>2.06 s median (1.41 s EN)</dd>
+                  <dt>First-chunk delta</dt><dd>326 ms after token</dd>
+                  <dt>Barge-in interrupts</dt><dd>20 / 119 turns cancelled</dd>
+                </dl>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- 5. STATEMENT MOMENT (dealt moment 2: liquid-type on .ground-inverse — dealt dark-band contrast) -->
+  <section class="section ground-inverse" id="statement" aria-labelledby="stmt-h">
+    <div class="wrap stmt-wrap">
+      <div data-moment="liquid-type" data-moment-opts='{"strength": 0.9, "radius": 0.3}'>
+        <h2 id="stmt-h" class="stmt-type">Verified SwarRelay answers on a 6 GB GPU</h2>
+      </div>
+      <dl class="stmt-rows">
+        <div>
+          <dt>Trilingual benchmark</dt>
+          <dd>200 test questions across Chhattisgarhi (97.0%), Hindi (98.5%), and English (90.9%) with zero fabricated citations.</dd>
+          <dd class="stmt-num">95.5%</dd>
+        </div>
+        <div>
+          <dt>Out-of-scope refusal</dt>
+          <dd>Every adversarial and off-topic query blocked aloud before reaching the caller, with escalation logged.</dd>
+          <dd class="stmt-num">23 / 23</dd>
+        </div>
+        <div>
+          <dt>Single-GPU footprint</dt>
+          <dd>Faster-Whisper, Meta MMS-1B, and Coqui VITS co-hosted in VRAM while BGE-M3 runs quantized on CPU.</dd>
+          <dd class="stmt-num">4.5 GB</dd>
+        </div>
+        <div>
+          <dt>Multi-turn memory</dt>
+          <dd>18 follow-up turns across Chhattisgarhi, Hindi, and English resolved with 100% accuracy in Indic dialects.</dd>
+          <dd class="stmt-num">94.4%</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 6. ARCHITECTURE & TESTBEDS (split-text-left + hub diagram, 1 screen) -->
+  <section class="section" id="deployments" aria-labelledby="dep-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="dep-h">SwarRelay architecture and 2 live testbeds</h2>
+          <p class="t-lead">Three FastAPI and Python services run on a campus workstation or a single cloud GPU.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Campus Voice Helpdesk</span><span class="rows__value">92 docs · 2,523 pages</span></li>
+            <li><span class="rows__name">Kisan Saathi Commerce</span><span class="rows__value">12 FastMCP tools</span></li>
+            <li><span class="rows__name">Automated test suite</span><span class="rows__value">489 passing tests</span></li>
+          </ul>
+          <a class="link" href="#pricing">Compare GPU pricing options<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="dg" data-diagram><script type="application/json">
+            {
+              "layout": "hub",
+              "alt": "SwarRelay connects Python, PyTorch, FastAPI, Gemini, Docker, and Cloudflare into one deployable voice agent stack.",
+              "center": { "label": "SwarRelay", "icon": "ui:mic" },
+              "spokes": [
+                { "label": "Python", "icon": "python" },
+                { "label": "PyTorch", "icon": "pytorch" },
+                { "label": "FastAPI", "icon": "fastapi" },
+                { "label": "Gemini", "icon": "gemini" },
+                { "label": "Docker", "icon": "docker" },
+                { "label": "Cloudflare", "icon": "cloudflare" }
+              ]
+            }
+          </script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PRICING & DEPLOYMENT OPTIONS (pricing-two recipe, 1 screen — calm) -->
+  <section class="section ground-surface" id="pricing" style="--hm: 2" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <h2 id="pricing-h">Pricing for edge and cloud GPUs</h2>
+          <p>Both tracks run the same trilingual speech stack, hybrid local search, and Answer Guard verification.</p>
+          <div class="frame pricing-stat" role="img" aria-label="200-question trilingual benchmark pass rate rising from 56.0 percent baseline to 95.5 percent">
+            <div class="ui ui-panel ui-stat" data-ui="stat" data-from="56" data-to="95" data-suffix="%">
+              <div class="ui-stat__head">
+                <div class="ui-stat__top">
+                  <span class="ui-stat__label">200-Q trilingual pass rate</span>
+                  <span class="ui-stat__range">Verified</span>
+                </div>
+                <div class="ui-stat__line">
+                  <span class="ui-stat__num" data-stat-num>95.5%</span>
+                  <span class="ui-chip ui-chip--plain ui-stat__delta">+39.5 pts</span>
+                  <span class="ui-stat__sub">vs 56.0% pilot</span>
+                </div>
+              </div>
+              <div class="ui-stat__chart">
+                <svg class="ui-stat__svg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="ui-stat__grid" d="M0 25H400M0 50H400M0 75H400"/>
+                  <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                  <g class="ui-stat__bars"><rect rx="3" x="12" y="44" width="44" height="56"/><rect rx="3" x="76" y="34" width="44" height="66"/><rect rx="3" x="140" y="24" width="44" height="76"/><rect rx="3" x="204" y="14" width="44" height="86"/><rect rx="3" x="268" y="8" width="44" height="92"/><rect rx="3" x="332" y="4" width="44" height="96"/></g>
+                </svg>
+                <div class="ui-stat__axis" aria-hidden="true"><span>25-Q pilot</span><span>Colloq. 92.6%</span><span>200-Q 95.5%</span></div>
+              </div>
+            </div>
+          </div>
+          <a class="link" href="#faq">Read hardware questions<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <article class="card card--plan span-4 start-5">
+          <h3>Self-hosted 6 GB edge GPU</h3>
+          <p>Run on your own RTX workstation or campus server behind Cloudflare Tunnel.</p>
+          <p class="price">Price on request</p>
+          <ul>
+            <li>Chhattisgarhi, Hindi, and English stack</li>
+            <li>2.06 s median live TTFA, 34 ms FAQ cache</li>
+            <li>~4.5 GB VRAM + CPU INT8 BGE-M3</li>
+            <li>Browser Web Audio + Bluetooth Phone Bridge</li>
+            <li>FAISS + BM25 + Answer Guard verification</li>
+            <li>Zero cloud speech API spend</li>
+            <li>489 automated unit tests included</li>
+          </ul>
+          <a class="btn btn--secondary" href="#demo">Request edge scoping</a>
+        </article>
+        <article class="card card--plan is-featured span-4 start-9">
+          <h3>Managed cloud GPU cluster</h3>
+          <p>Dedicated Docker GPU containers behind Caddy HTTPS/WSS edge routing.</p>
+          <p class="price">Price on request</p>
+          <ul>
+            <li>Everything in self-hosted edge GPU</li>
+            <li>Isolated Docker containers per service</li>
+            <li>Sub-2.0 s target on NVIDIA L4 / T4 GPU</li>
+            <li>HTTPS/WSS browser client + Twilio adapter</li>
+            <li>Custom PDF ingestion and FAQ tuning</li>
+            <li>Escalation log review and SLA setup</li>
+            <li>Dedicated corpus migration support</li>
+          </ul>
+          <a class="btn btn--secondary" href="#demo">Request cloud scoping</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ (1 screen — calm) -->
+  <section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions about SwarRelay</h2>
+          <p>How SwarRelay handles hardware, dialects, document updates, and its current platform limits.</p>
+          <a class="link" href="#demo">Request a walkthrough<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item">
+            <h3>What GPU hardware runs SwarRelay?</h3>
+            <p>One NVIDIA GPU with 6 GB VRAM runs Faster-Whisper, Meta MMS-1B, and Coqui VITS (~4.5 GB total) while BAAI/bge-m3 embeddings run quantized on CPU RAM.</p>
+          </div>
+          <div class="faq__item">
+            <h3>Does SwarRelay run on Linux and Windows?</h3>
+            <p>Yes. Chhattisgarhi and Hindi VITS run on CUDA on both systems. English TTS uses Windows SAPI on Windows and falls back to browser Web Speech on Linux until Piper/Kokoro packaging lands.</p>
+          </div>
+          <div class="faq__item">
+            <h3>How does SwarRelay handle off-topic calls?</h3>
+            <p>Answer Guard blocks ungrounded replies before synthesis, speaks a polite refusal in the caller's language, and writes an escalation ticket for your staff.</p>
+          </div>
+          <div class="faq__item">
+            <h3>How fast do 2,523 indexed pages update?</h3>
+            <p>Drop updated PDFs or Markdown files into the ingestion folder and rebuild the FAISS and BM25 index. The 2,523-chunk campus index stays under 10 MB on disk.</p>
+          </div>
+          <div class="faq__item">
+            <h3>Can SwarRelay call FastMCP tools besides PDFs?</h3>
+            <p>Yes. Our Kisan Saathi reference build runs 12 FastMCP stdio tools for live stock lookup, cart management, and deterministic quantity formulas with file-locked state.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. DEMO BOOKING FORM (1 screen — calm) -->
+  <section class="section ground-surface" id="demo" style="--hm: 2" aria-labelledby="demo-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="demo-h">Book a SwarRelay live demo</h2>
+          <p class="t-lead">Test SwarRelay over a browser microphone or live phone bridge against your own sample documents in Chhattisgarhi, Hindi, or English.</p>
+          <div class="frame demo-stack-ui" role="img" aria-label="Live SwarRelay microservice health endpoints: TTS on port 8000, STT and BGE-M3 on port 8001, Web UI on port 8501, and Caddy HTTPS proxy on port 8080">
+            <div class="demo-stack-ui__head"><span>Live Demo Stack Telemetry</span><span class="demo-stack-ui__mono">4.5 GB VRAM</span></div>
+            <div class="demo-stack-ui__row"><span>Streaming TTS (Coqui VITS GPU)</span><span class="demo-stack-ui__mono">:8000 /health</span></div>
+            <div class="demo-stack-ui__row"><span>Multilingual STT + BGE-M3 CPU</span><span class="demo-stack-ui__mono">:8001 /health</span></div>
+            <div class="demo-stack-ui__row"><span>Voice Console + Hybrid RAG</span><span class="demo-stack-ui__mono">:8501 /live</span></div>
+            <div class="demo-stack-ui__row"><span>Bluetooth Phone Bridge (HFP)</span><span class="demo-stack-ui__mono">2.06 s TTFA</span></div>
+            <div class="demo-stack-ui__row"><span>Caddy HTTPS / WSS Tunnel</span><span class="demo-stack-ui__mono">:8080 /tts /stt</span></div>
+          </div>
+          <p>Built by Punyansh Thakur, Harsh Dadsena, and Aakash Sen in Naya Raipur, Chhattisgarh.</p>
+        </div>
+        <div class="demo-form-box span-6 start-7">
+          <form class="form" action="mailto:demo@swarrelay.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your live demo request is in. We reply with available walkthrough slots." novalidate>
+            <div class="field">
+              <label for="f-name">Full name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Write your name so we know who to address.</p>
+            </div>
+            <div class="field">
+              <label for="f-email">Work email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Write an email address with an @ symbol.</p>
+            </div>
+            <div class="field">
+              <label for="f-org">Organization</label>
+              <input id="f-org" name="organization" type="text" autocomplete="organization" required aria-describedby="f-org-err">
+              <p class="field__error" id="f-org-err" hidden>Write your university, clinic, or company name.</p>
+            </div>
+            <div class="field">
+              <label for="f-lang">Target languages and channel</label>
+              <input id="f-lang" name="languages" type="text" autocomplete="off" required aria-describedby="f-lang-err">
+              <p class="field__error" id="f-lang-err" hidden>List the languages and whether you need web, phone, or both.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Book a live demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+            </div>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="t-small">Send a sample PDF ahead of the call to test live retrieval on your own rules.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER.CLOSING (dealt footer-statement + close-word, 1 screen) -->
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Test SwarRelay on your documents in 2 seconds</h2>
+          <p class="t-lead">Chhattisgarhi, Hindi, and English voice agents ready for web and phone deployment.</p>
+        </div>
+        <a class="btn btn--primary" href="#demo">Book a live demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">SwarRelay</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>SwarRelay</a>
+          <p class="footer__lede">Multilingual voice-to-voice AI agents, Naya Raipur.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="#console">Live console</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#pipeline">Turn loop</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Architecture</h3><ul><li><a href="#deployments">Open stack</a></li><li><a href="#statement">Verified results</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Pricing</h3><ul><li><a href="#pricing">Edge vs cloud</a></li><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Demo</h3><ul><li><a href="#demo">Live walkthrough</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <div class="footer__legal-meta">
+          <span>&copy; 2026 SwarRelay</span>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+        <div class="socials"></div>
+        <span class="credits">Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>

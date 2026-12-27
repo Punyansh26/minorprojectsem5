@@ -1,0 +1,21 @@
+# Named Cloudflare Tunnel configuration template
+# Account rule: Authenticate cloudflared ONLY with RTX or Punyansh Cloudflare account.
+#
+# Setup:
+#   cloudflared tunnel login
+#   cloudflared tunnel create swarrelay-demo
+#   cloudflared tunnel route dns swarrelay-demo demo.yourdomain.com
+#   cp deploy/cloudflared/config.example.yml ~/.cloudflared/config.yml
+#   cloudflared tunnel run swarrelay-demo
+
+tunnel: REPLACE_WITH_YOUR_TUNNEL_UUID
+credentials-file: /home/rtx/.cloudflared/REPLACE_WITH_YOUR_TUNNEL_UUID.json
+
+ingress:
+  # Single unified origin via Caddy (routes /, /tts/*, /stt/* with full WebSocket support)
+  - hostname: demo.yourdomain.com
+    service: http://127.0.0.1:8080
+  # Optional direct Demo 1 (Kisan Saathi) subdomain
+  - hostname: kisan.yourdomain.com
+    service: http://127.0.0.1:8502
+  - service: http_status:404

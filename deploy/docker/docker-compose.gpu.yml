@@ -1,0 +1,96 @@
+# GPU Docker Compose stack for SwarRelay / IIIT-NR Voice Agent (code/daddycode/)
+# Requires: Docker Engine + NVIDIA Container Toolkit (nvidia-smi working in container)
+# Run from deploy/docker/:
+#   cp .env.example .env  # set GEMINI_API_KEY
+#   docker compose -f docker-compose.gpu.yml --env-file .env up -d --build
+
+services:
+  stt:
+    build:
+      context: ../../code/daddycode
+      dockerfile: ../../deploy/docker/Dockerfile.stt
+    restart: unless-stopped
+    environment:
+      STT_HOST: "0.0.0.0"
+      STT_PORT: "8001"
+      STT_DEVICE: "${STT_DEVICE:-cuda}"
+      STT_COMPUTE_TYPE: "${STT_COMPUTE_TYPE:-int8_float16}"
+      STT_MMS_DTYPE: "${STT_MMS_DTYPE:-float16}"
+      STT_PRELOAD_MMS: "${STT_PRELOAD_MMS:-true}"
+      STT_LOCAL_FILES_ONLY: "${STT_LOCAL_FILES_ONLY:-false}"
+      STT_MMS_LOCAL_FILES_ONLY: "${STT_MMS_LOCAL_FILES_ONLY:-false}"
+      STT_EMBED_DEVICE: "${STT_EMBED_DEVICE:-cpu}"
+      STT_EMBED_CPU_INT8: "${STT_EMBED_CPU_INT8:-true}"
+      STT_EMBED_LOCAL_FILES_ONLY: "${STT_EMBED_LOCAL_FILES_ONLY:-false}"
+      STT_EOS_SILENCE_MS: "${STT_EOS_SILENCE_MS:-800}"
+      STT_EOU_MIN_SILENCE_MS: "${STT_EOU_MIN_SILENCE_MS:-450}"
+      STT_API_KEY: "${STT_API_KEY:-}"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    ports:
+      - "127.0.0.1:8001:8001"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  tts:
+    build:
+      context: ../../code/daddycode
+      dockerfile: ../../deploy/docker/Dockerfile.tts
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  app:
+    build:
+      context: ../../code/daddycode
+      dockerfile: ../../deploy/docker/Dockerfile.app
+    restart: unless-stopped
+    depends_on:
+      - stt
+      - tts
+    environment:
+      GEMINI_API_KEY: "${GEMINI_API_KEY}"
+      LLM_MODEL: "${LLM_MODEL:-gemini-3.5-flash-lite}"
+      UTILITY_MODEL: "${UTILITY_MODEL:-gemini-3.5-flash-lite}"
+      APP_MODE: "${APP_MODE:-public}"
+      EMBEDDING_PROVIDER: "local"
+      LOCAL_EMBEDDING_URL: "http://stt:8001/embed"
+      STT_SERVICE_URL: "http://stt:8001"
+      TTS_SERVICE_URL: "http://tts:8000"
+    ports:
+      - "127.0.0.1:8501:8501"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+      - stt
+      - tts
+    environment:
+      APP_UPSTREAM: "app:8501"
+      TTS_UPSTREAM: "tts:8000"
+      STT_UPSTREAM: "stt:8001"
+    volumes:
+      - ../proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports:
+      - "8080:8080"
+
+volumes:
+  hf_cache:
+  caddy_data:
+  caddy_config:

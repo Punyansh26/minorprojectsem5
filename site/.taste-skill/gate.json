@@ -1,0 +1,490 @@
+{
+ "start": "2026-12-27T14:36:49.100Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-27T15:03:44.429Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 24,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-27T15:13:08.453Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 12,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-27T15:19:44.834Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 2,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "voice-to-voice AI agents",
+  "primary": "Book a live demo",
+  "rounds": 3,
+  "start": "2026-12-27T14:36:49.100Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "ec907d42bd1648a2:beffb72d",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "ec907d42bd1648a2",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "same-action",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Book a live demo\"",
+    "msg": "\"Book a live demo\" appears 4 times in different looks: soft, fill #93f1f7 and soft, fill #2a2622",
+    "fix": "draw one action the same way everywhere (only the nav copy may be one size smaller)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "same-action"
+    ],
+    "wheres": [
+     "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Book a live demo\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#capabilities / section#pipeline",
+    "msg": "238px between these sections, +68% against the median 142px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#capabilities / section#pipeline"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#deployments / section#pricing",
+    "msg": "142px between these sections, -64% against the median 397px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#deployments / section#pricing"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "caption",
+    "where": "div.wrap > div.grid > div.span-5.stack-5 > p:nth-of-type(2) \"Built by Punyansh Thakur, Harsh Dadsena,\"",
+    "msg": "a line of words sits right under a picture, like \"Built by Punyansh Thakur, Harsh Dadsena,\": the section's text says it, or the picture speaks for itself",
+    "fix": "no line under a picture: never how it was made, what it shows, what is missing or what will follow (credits: one footer line)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.sr-rows > div.sr-row:nth-of-type(1) > div > small \"Meta MMS 1B · Page 15 cited\"",
+    "msg": "shortened with an ellipsis (and 7 more like it: \"B.Tech CSE semester fees\", \"Semantic FAQ cache · 61 \", \"BGE-M3 + BM25 · Page 6 c\", \"Dhaan beej 2 packet orde\", ...)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#pipeline \"How a SwarRelay voice turn runs in 2 sec\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#pipeline > div.wrap.mo-pc__grid \"How a SwarRelay voice turn runs in 2 sec\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#demo \"Book a SwarRelay live demo\"",
+    "msg": "pictures, effects and mocks cover 17% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"Questions about SwarRelay\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#pipeline \"How a SwarRelay voice turn runs in 2 sec\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Page-level citation guardrails\"",
+    "msg": "the card title \"Page-level citation guardrails\" names no product, part, place or section (3 card titles like it) (and 2 more like it: \"Audio noise drop and esc\", \"Managed cloud GPU cluste\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ui.ui-notify > ul.ui-notify__list > li.ui-note:nth-of-type(2) > span.ui-avatar.ui-note__av \"KVK\"",
+    "msg": "11 lines of text in drawn mocks read under 4.5:1 (3 colour pairs), the worst \"KVK\" in #a18d62 on #4c4434 at 2.98:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#deployments / section#pricing",
+    "msg": "uneven space at the edge of a band: 258px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#pricing / section#faq",
+    "msg": "uneven space at the edge of a band: 116px outside its edge, 186px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(2) > a \"Contact\"",
+    "msg": "\"Contact\" goes to #contact, the block it already sits in",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"SwarRelay\"",
+    "msg": "\"SwarRelay\" opens a section headed \"Multilingual voice agents for phone and web\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Product\"",
+    "msg": "\"Product\" opens a section headed \"SwarRelay live call console\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(1) > a:nth-of-type(2) \"Dialect speech enginesFaster-Whisper, Me\"",
+    "msg": "\"Dialect speech enginesFaster-Whisper, Me\" opens a section headed \"SwarRelay voice features and safety rules\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Capabilities\"",
+    "msg": "\"Capabilities\" opens a section headed \"SwarRelay voice features and safety rules\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(9) > span.ui-win__sub \"Hostel curfew 10:00 PM rule\"",
+    "msg": "2 lines of div.ui.ui-panel fade out under its edge (\"Hostel curfew 10:00 PM\", \"Cache\"): drawn at a fraction of #999999 on #000000, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Questions about SwarRelay\"",
+    "msg": "3 sections over 90 words a screen outside the UI mocks (\"Questions about SwarRela\" 182, \"Pricing for edge and clo\" 148, \"How a SwarRelay voice tu\" 109); 82 words a screen across the page (903 words in 11 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "section#statement \"Verified SwarRelay answers on a 6 GB GPU\"",
+    "msg": "4 flat grounds across the page (#000000 section x6, #9ae187 section, #0d0d0d section x2, #d9ccb7 footer): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.ui.ui-panel > div.ui-stat__chart > div.ui-stat__axis > span:nth-of-type(1) \"25-Q pilot\"",
+    "msg": "a muted 13px line of 1 row sits 8px under the drawing (svg): it reads as a caption: \"25-Q pilot\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "loop-cycle",
+    "where": "section#console > div.wrap > div.ui.app > div.app__pane.app__pane--open",
+    "msg": "a fragment loop of 0.9 s: under the 2.5-4 s cycle, it reads as blinking",
+    "fix": "set the loop's cycle to 2.5-4 s (--m-cycle) with every keyframe on it, repeating",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"book a live demo\"",
+    "msg": "\"book a live demo\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-send",
+    "where": "div.wrap > div.grid > div.demo-form-box.span-6:nth-of-type(2) > form.form \"mailto:demo@swarrelay.example\"",
+    "msg": "the form opens a mail to demo@swarrelay.example: a stand-in until the client gives its form address; list it in the report",
+    "fix": "send the form to the client's address (data-endpoint) and show the confirmation only after it answers; list a mailto stand-in in the report",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Step 1: Listen and repair Devanagari scr\"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Step 2: Search 2,523 pages local\", \"Step 3: Stream 22 kHz VITS audio\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.sr-rows > div.sr-row:nth-of-type(1) > div > b \"Hostel aau mess charge\"",
+    "msg": "shortened with an ellipsis (and 4 more like it: \"Meta MMS 1B · Page 15 ci\", \"B.Tech CSE semester fees\", \"Semantic FAQ cache · 61 \", \"Hostel & mess fee — Page\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "ul.ui-notify__list > li.ui-note:nth-of-type(1) > span.ui-note__text > span.ui-note__title \"Out-of-scope query refused\"",
+    "msg": "cut 5px at the top by the overflow of div.wrap > div.grid > article.card.card--row:nth-of-type(2) > div.panel.panel--flush: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "figure.mo-pc__visual.mo-pc__visual--lit > div.pc-card > div.pc-card__head > strong \"Stage 1 · Speech-to-Text (:8001)\"",
+    "msg": "cut 16px at the top by the overflow of div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual.mo-pc__visual--lit (inside a held section or scroll scene, whose motion --quick does not check) (and 5 more like it: \"CUDA FP16\", \"Stage 2 · Local Hybrid R\", \"CPU INT8\", \"Stage 3 · Streaming TTS \", ...)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "figure.mo-pc__visual.mo-pc__visual--lit > div.pc-card > dl.pc-kv > dd:nth-of-type(3) \"199 / 200 (99.5%)\"",
+    "msg": "cut 9px at the bottom by the overflow of div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual.mo-pc__visual--lit (inside a held section or scroll scene, whose motion --quick does not check) (and 1 more like it: \"94.4% (100% CG & HI)\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / section#demo",
+    "msg": "541px between these sections, +36% against the median 397px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#demo / footer#contact",
+    "msg": "551px between these sections, +39% against the median 397px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 163,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "section-gaps",
+   "where": "section#capabilities / section#pipeline",
+   "msg": "238px between these sections, +68% against the median 142px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#capabilities / section#pipeline"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#deployments / section#pricing",
+   "msg": "142px between these sections, -64% against the median 397px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#deployments / section#pricing"
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "same-action",
+   "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Book a live demo\"",
+   "msg": "\"Book a live demo\" appears 4 times in different looks: soft, fill #93f1f7 and soft, fill #2a2622",
+   "fix": "draw one action the same way everywhere (only the nav copy may be one size smaller)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "same-action"
+   ],
+   "wheres": [
+    "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Book a live demo\""
+   ],
+   "reason": "Dealt footer-statement slab on candy-on-black dark palette uses system.css --ground-ink (#2a2622) for WCAG button contrast on sand ground instead of cyan #93f1f7."
+  }
+ ],
+ "warnCount": 31,
+ "at": "2026-12-27T15:19:44.834Z",
+ "openTold": true
+}

@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion="" class="m-enter mo-js m-enter-done mo-safe" data-mode="dark" style="--g-kl: 1.000; --g-k: 1.000; --g-kp: 1.000; --g-kd: 1.000;" data-tone="dark" data-moments-ready="2" data-ready="1"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SwarRelay: multilingual voice-to-voice AI agents for phone and web</title>
+<meta name="description" content="Full-duplex voice agents that answer callers in Chhattisgarhi, Hindi, and English from your own documents in 2.06 seconds on a 6 GB GPU.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SwarRelay: multilingual voice-to-voice AI agents for phone and web">
+<meta property="og:description" content="Full-duplex Chhattisgarhi, Hindi, and English voice agents grounded in your own documents with page-level citation verification.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<!-- <link rel="canonical" href="https://swarrelay.example/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #000000; --p-surface: #0d0d0d; --p-ink: #ffffff; --p-muted: #999999;
+  --p-accent: #93f1f7; --p-accent-ink: #000000; --p-action: #93f1f7; --p-action-ink: #000000;
+  --p-inv-bg: #9ae187; --p-inv-surface: #8bcc7a; --p-inv-ink: #000000; --p-inv-muted: #24391e;
+  --p-inv-accent: #000000; --p-inv-accent-ink: #9ae187; --p-inv-action: #000000; --p-inv-action-ink: #9ae187;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/voice/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<style>
+  /* Hero collage window & live step card inside .hero__art */
+  .hero__art { background: var(--ground-bg); }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+  .hero__proof { font-size: var(--t-small); color: var(--muted); }
+  .sr-win { background: #ffffff; color: #16181a; border-radius: 12px; overflow: hidden; font: 400 13px/1.4 var(--font-text); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 24px 60px -28px rgb(0 0 0 / .45); text-align: left; }
+  .sr-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(0 0 0 / .08); font-size: 13px; color: #4d5257; }
+  .sr-win__dots { display: flex; gap: 6px; }
+  .sr-win__dots i { width: 9px; height: 9px; border-radius: 50%; background: #d4d7db; }
+  .sr-win__body { display: grid; grid-template-columns: 148px 1fr; min-height: 440px; }
+  .sr-side { padding: 12px 10px; border-right: 1px solid rgb(0 0 0 / .08); display: grid; align-content: start; gap: 2px; font-size: 13px; color: #4d5257; }
+  .sr-side > span { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 6px; }
+  .sr-side > span.is-on { background: rgb(0 0 0 / .06); color: #121417; font-weight: 500; }
+  .sr-side > span i { width: 10px; height: 10px; border-radius: 3px; background: currentColor; opacity: .3; flex: none; }
+  .sr-side .sr-side__label { font-size: 12px; color: #6c7278; height: 24px; margin-top: 8px; }
+  .sr-main { padding: 16px 18px; padding-right: var(--ly-cut-room); display: grid; align-content: start; gap: 12px; min-width: 0; }
+  .sr-main__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sr-main__head h4 { font: 500 15px/1.2 var(--font-text); letter-spacing: -0.01em; margin: 0; color: #121417; }
+  .sr-btn { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 6px; background: #16181a; color: #ffffff; font-size: 12px; font-weight: 500; }
+  .sr-tabs { display: flex; gap: 4px; font-size: 12px; }
+  .sr-tabs span { padding: 4px 10px; border-radius: 99px; color: #5b6066; }
+  .sr-tabs span.is-on { background: rgb(0 0 0 / .07); color: #121417; font-weight: 500; }
+  .sr-rows { display: grid; border-top: 1px solid rgb(0 0 0 / .08); }
+  .sr-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) 64px 96px; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid rgb(0 0 0 / .07); font-size: 13px; }
+  .sr-lang { width: 36px; height: 32px; border-radius: 7px; display: grid; place-items: center; font: 500 12px/1 var(--font-mono); background: #ece8df; color: #26221c; }
+  .sr-row b { display: block; font-weight: 500; color: #121417; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sr-row small { color: #60656b; font-size: 12px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sr-row .num { text-align: right; font: 400 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; color: #3d4247; }
+  .sr-chip { justify-self: end; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 500; background: #e5f3eb; color: #155c37; white-space: nowrap; }
+  .sr-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .sr-chip--cache { background: #e4f1f5; color: #145364; }
+  .sr-chip--oos { background: #fbe6e3; color: #9c2419; }
+  .sr-card { background: #ffffff; color: #16181a; border-radius: 12px; padding: 14px 16px; font: 400 13px/1.4 var(--font-text); text-align: left; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 18px 44px -20px rgb(0 0 0 / .45); }
+  .sr-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .sr-card h5 { margin: 0; font: 500 14px/1.3 var(--font-text); color: #121417; }
+  .sr-step-line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .07); }
+  .sr-step-line:first-of-type { border-top: 0; }
+  .sr-step-line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e5f3eb; color: #155c37; font-style: normal; font-size: 12px; font-weight: 500; }
+  .sr-step-line b { font-weight: 500; color: #121417; }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 268px; } }
+  @media (max-width: 639px) {
+    .sr-win__body { grid-template-columns: 1fr; }
+    .sr-side { display: none; }
+    .sr-row { grid-template-columns: 36px minmax(0, 1fr) 92px; }
+    .sr-row .num { display: none; }
+  }
+
+  /* App-frame recipe (sections-library.md) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* Feature cards panel heights */
+  #capabilities .panel { --p-h: 312px; }
+  #capabilities .panel--lit { background: var(--ground-bg); }
+  @media (max-width: 1023px) { #capabilities .panel { --p-h: 240px; } }
+  @media (max-width: 639px) { #capabilities .panel { --p-h: 210px; } #capabilities .stage { --fade-h: 40px; } }
+
+  /* Pinned-chapters live UI cards inside .mo-pc__visual--lit */
+  .pc-card { width: 100%; max-width: 440px; background: #ffffff; color: #16181a; border-radius: 12px; padding: 20px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 18px 40px -24px rgb(0 0 0 / .35); display: grid; gap: 12px; font: 400 14px/1.45 var(--font-text); }
+  .pc-card__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgb(0 0 0 / .08); }
+  .pc-card__head strong { font-weight: 500; color: #121417; font-size: 15px; }
+  .pc-card__tag { font: 500 12px/1 var(--font-mono); padding: 4px 8px; border-radius: 99px; background: #ece8df; color: #2b261f; }
+  .pc-kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; font-size: 13px; color: #3d4247; }
+  .pc-kv dt { color: #5b6066; }
+  .pc-kv dd { margin: 0; font-family: var(--font-mono); color: #121417; text-align: right; }
+  .pc-quote { margin: 0; padding: 10px 12px; border-radius: 8px; background: #f4f2ec; color: #121417; font-size: 13px; line-height: 1.5; }
+
+  /* Statement section with liquid-type moment on inverse band */
+  .stmt-wrap { display: grid; gap: var(--s-8); align-content: space-between; }
+  .stmt-type { font: var(--display-weight) clamp(40px, 6.2vw, 88px)/1.02 var(--font-display); letter-spacing: var(--display-tracking-xl); max-width: 16ch; margin: 0; }
+  .stmt-rows { border-top: 1px solid var(--line); }
+  .stmt-rows > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: var(--s-4); align-items: baseline; padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+  .stmt-rows dt { font-weight: 500; color: var(--ink); font-size: var(--t-lead); }
+  .stmt-rows dd { margin: 0; color: var(--ink); font-size: var(--t-body); }
+  .stmt-rows .stmt-num { font-family: var(--font-mono); font-size: var(--t-lead); text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 767px) { .stmt-rows > div { grid-template-columns: 1fr; gap: var(--s-2); } .stmt-rows .stmt-num { text-align: left; } }
+
+  /* Hub diagram split height */
+  #deployments .frame--split { min-height: 480px; background: var(--surface); border: 1px solid var(--line); }
+  #deployments .frame--split > .dg { width: 100%; height: 100%; min-height: 480px; }
+  @media (max-width: 639px) { #deployments .frame--split, #deployments .frame--split > .dg { min-height: 320px; } }
+
+  /* Comparison table */
+  .cmp { display: grid; border-top: 1px solid var(--line); margin-top: var(--s-7); }
+  .cmp__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: var(--gutter); align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .cmp__row--head { padding: var(--s-5) 0; border-bottom-color: var(--line-strong); align-items: end; }
+  .cmp__head-title { font: 500 var(--t-card)/1.25 var(--font-display); margin: 0; color: var(--ink); }
+  .cmp__head-sub { margin: var(--s-1) 0 0; color: var(--muted); font-size: var(--t-small); }
+  .cmp__label { color: var(--muted); font-size: var(--t-body); }
+  .cmp__val { color: var(--ink); font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+  @media (max-width: 767px) {
+    .cmp__row--head { display: none; }
+    .cmp__row { grid-template-columns: 1fr; gap: var(--s-2); padding: var(--s-4) 0; }
+    .cmp__val::before { content: attr(data-col) " — "; color: var(--muted); font-size: var(--t-small); }
+  }
+
+  /* Demo request form surface */
+  .demo-form-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-7); }
+  @media (max-width: 639px) { .demo-form-box { padding: var(--s-5); } }
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:5200/assets/moments/pinned-chapters/moment.css"><link rel="stylesheet" href="http://127.0.0.1:5200/assets/moments/liquid-type/moment.css"></head>
+<body>
+<!-- type: software
+     deal: hero collage, nav nav-centre, close close-word, footer footer-statement, rhythm dark-band, buttons arrow, mark stack, ground sand, palette candy-on-black, type instrument, hero effect gradient-mesh, card ground painterly-landscape (1 panel)
+     moments: pinned-chapters (#pipeline), liquid-type (#statement) -->
+
+<header class="nav nav--centre" data-m-nav="1">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>SwarRelay</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#console">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><button class="nav__expand" type="button" aria-label="Show Product links" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label">Voice stack</p>
+              <a href="#console">Live call console<span>Web Audio and phone turns</span></a>
+              <a href="#capabilities">Dialect speech engines<span>Faster-Whisper, Meta MMS, VITS</span></a>
+              <a href="#pipeline">Five-stage turn loop<span>Listen, search, verify, speak</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">Deployment</p>
+              <a href="#deployments">Open stack and testbeds<span>Campus helpdesk and agri-commerce</span></a>
+              <a href="#benchmarks">Edge and cloud specs<span>Latency, VRAM, and pricing terms</span></a>
+              <a href="#faq">Common questions<span>Hardware, languages, and citations</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#capabilities">Capabilities</a></div>
+      <div class="nav__item"><a class="nav__link" href="#deployments">Architecture</a></div>
+      <div class="nav__item"><a class="nav__link" href="#benchmarks">Benchmarks</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#demo">Book a live demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. HERO (collage, 1 screen) -->
+  <section class="hero hero--collage is-still is-entered" data-enter="" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <h1 id="hero-h">Multilingual voice agents for phone and web</h1>
+          <p class="hero__lead">SwarRelay answers callers in Chhattisgarhi, Hindi, and English from your own documents. First audio starts in 2.06 seconds on a single 6 GB GPU.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#demo">Book a live demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+            <a class="btn btn--secondary" href="#benchmarks">See live benchmarks</a>
+          </div>
+          <p class="hero__proof">95.5% pass rate across 200 trilingual test queries and 34 live phone calls.</p>
+        </div>
+        <div class="hero__art span-6 start-7" data-fx="gradient-mesh" data-fx-seed="42" data-fx-palette="{&quot;bg&quot;:&quot;#d9ccb7&quot;,&quot;surface&quot;:&quot;#e9e0d2&quot;,&quot;ink&quot;:&quot;#2a2622&quot;,&quot;accent&quot;:&quot;#a8794a&quot;}" role="img" aria-label="SwarRelay live call monitor listing Chhattisgarhi, Hindi, and English phone turns with citation checks and sub-two-second response latency" style="isolation: isolate; padding-bottom: calc(44px);" data-fx-mounted="gradient-mesh" data-ui-pause-room=""><canvas class="fx-canvas" aria-hidden="true" style="position: absolute; inset: 0px; width: 100%; height: 100%; display: block; z-index: -1; pointer-events: none; opacity: 1; transition: opacity 0.5s; border-radius: inherit; image-rendering: auto;" width="628" height="716"></canvas>
+          <div class="ly-piece ly-piece--main sr-win" aria-hidden="true">
+            <div class="sr-win__bar"><span class="sr-win__dots"><i></i><i></i><i></i></span><span>SwarRelay · Campus Phone Bridge</span></div>
+            <div class="sr-win__body">
+              <div class="sr-side">
+                <span class="is-on"><i></i>Live calls</span>
+                <span><i></i>FAQ cache</span>
+                <span><i></i>Documents</span>
+                <span><i></i>Escalations</span>
+                <span class="sr-side__label">Channels</span>
+                <span><i></i>Phone HFP</span>
+                <span><i></i>Web Audio</span>
+              </div>
+              <div class="sr-main">
+                <div class="sr-main__head"><h4>Active turns</h4><span class="sr-btn">4.5 GB VRAM</span></div>
+                <div class="sr-tabs"><span class="is-on">All 119</span><span>FAQ hits</span><span>Escalated 2</span></div>
+                <div class="sr-rows">
+                  <div class="sr-row"><span class="sr-lang">HNE</span><div><b>Hostel aau mess charge</b><small>Meta MMS 1B · Page 15 cited</small></div><span class="num">1.91 s</span><span class="sr-chip">Verified</span></div>
+                  <div class="sr-row"><span class="sr-lang">HI</span><div><b>B.Tech CSE semester fees</b><small>Semantic FAQ cache · 61 phrases</small></div><span class="num">34 ms</span><span class="sr-chip sr-chip--cache">Cache hit</span></div>
+                  <div class="sr-row"><span class="sr-lang">EN</span><div><b>Branch sliding CPI floor</b><small>BGE-M3 + BM25 · Page 6 cited</small></div><span class="num">1.41 s</span><span class="sr-chip">Verified</span></div>
+                  <div class="sr-row"><span class="sr-lang">HNE</span><div><b>Dhaan beej 2 packet order</b><small>FastMCP · IGKV seed rule</small></div><span class="num">1.78 s</span><span class="sr-chip">Tool run</span></div>
+                  <div class="sr-row"><span class="sr-lang">EN</span><div><b>MBBS admission eligibility</b><small>Answer Guard · Out of scope</small></div><span class="num">801 ms</span><span class="sr-chip sr-chip--oos">Refused</span></div>
+                  <div class="sr-row"><span class="sr-lang">HI</span><div><b>Attendance relaxation limit</b><small>Page 3 · 75% / 65% medical</small></div><span class="num">2.04 s</span><span class="sr-chip">Verified</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ly-piece ly-piece--note sr-card" aria-hidden="true" data-ly-steps="700">
+            <div class="sr-card__row"><h5>Call #034 · Chhattisgarhi</h5><span class="sr-chip" data-step="" data-step-at="4" aria-hidden="true" data-ui-ah="">Speaking</span></div>
+            <div class="sr-step-line" data-step=""><i>1</i><span><b>MMS-1B</b> repaired vowel signs (71 ms)</span></div>
+            <div class="sr-step-line" data-step="" aria-hidden="true" data-ui-ah=""><i>2</i><span><b>Page 15</b> verified via BGE-M3 + BM25</span></div>
+            <div class="sr-step-line" data-step="" aria-hidden="true" data-ui-ah=""><i>3</i><span><b>VITS GPU</b> streaming audio at 1.91 s</span></div>
+          </div>
+        <button type="button" class="ui-pause loop-pause ui-pause--below" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"></rect><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"></rect></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. APP-FRAME (1 screen) -->
+  <section class="section" id="console" aria-labelledby="console-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="console-h">Every spoken call, cited in one console</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="muted">Inspect live browser and telephone turns beside the retrieved policy page, spoken number expansion, and operator escalation status.</p>
+          <a class="link" href="#pipeline">Follow a turn stage by stage<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="SwarRelay call log beside an open Hindi admissions conversation citing page 15 of the fee schedule" data-ui-pause-host="" style="position: relative;">
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Active" data-work="Checking" data-done="Cited" data-ui-still="">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">SwarRelay <i>/</i> <b>Voice log</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg><span class="ui-win__ph">Filter calls</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"></path><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"></path></svg>All calls<em>34</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"></circle><path d="M8 5v3l2 1.5"></path></svg>FAQ hits<em>18</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"></path></svg>Verified<em>95%</em></span>
+                <span class="ui-win__label">Testbeds</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Campus</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Kisan</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Caller</span><span>Topic</span><span>Guard</span><span>TTFA</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row=""><span class="ui-avatar" data-tone="1">HI</span><span class="ui-win__who">Call #034</span><span class="ui-win__sub">Hostel and mess fee · Page 15</span><span class="ui-win__st is-done" data-st="">Cited</span><span class="ui-win__age">1.9s</span></li>
+                  <li class="ui-win__row" data-row=""><span class="ui-avatar" data-tone="3">CG</span><span class="ui-win__who">Call #033</span><span class="ui-win__sub">Chhattisgarh 50% domicile quota</span><span class="ui-win__st is-done" data-st="">Cited</span><span class="ui-win__age">1.9s</span></li>
+                  <li class="ui-win__row" data-row=""><span class="ui-avatar" data-tone="4">EN</span><span class="ui-win__who">Call #032</span><span class="ui-win__sub">Branch change 8.0 CPI rule</span><span class="ui-win__st is-done" data-st="">Cited</span><span class="ui-win__age">1.4s</span></li>
+                  <li class="ui-win__row" data-row=""><span class="ui-avatar" data-tone="2">HI</span><span class="ui-win__who">Call #031</span><span class="ui-win__sub">MBBS seat query · Out of scope</span><span class="ui-win__st is-you" data-st="">Refused</span><span class="ui-win__age">0.8s</span></li>
+                  <li class="ui-win__row" data-row=""><span class="ui-avatar" data-tone="5">CG</span><span class="ui-win__who">Call #030</span><span class="ui-win__sub">Dhaan seed 2 packs · ₹900 cart</span><span class="ui-win__st is-done" data-st="">Tool</span><span class="ui-win__age">1.8s</span></li>
+                  <li class="ui-win__row" data-row=""><span class="ui-avatar" data-tone="1">HI</span><span class="ui-win__who">Call #029</span><span class="ui-win__sub">Attendance 75% + 10% medical</span><span class="ui-win__st is-done" data-st="">Cited</span><span class="ui-win__age">2.0s</span></li>
+                  <li class="ui-win__row" data-row=""><span class="ui-avatar" data-tone="3">EN</span><span class="ui-win__who">Call #028</span><span class="ui-win__sub">CMIT fellowship ₹15k–₹25k</span><span class="ui-win__st is-done" data-st="">Cited</span><span class="ui-win__age">1.5s</span></li>
+                  <li class="ui-win__row" data-row=""><span class="ui-avatar" data-tone="4">CG</span><span class="ui-win__who">Call #027</span><span class="ui-win__sub">Pesticide dosage · KVK referral</span><span class="ui-win__st is-you" data-st="">Blocked</span><span class="ui-win__age">0.1s</span></li>
+                  <li class="ui-win__row" data-row=""><span class="ui-avatar" data-tone="5">HI</span><span class="ui-win__who">Call #026</span><span class="ui-win__sub">Hostel curfew 10:00 PM rule</span><span class="ui-win__st is-done" data-st="">Cache</span><span class="ui-win__age">34ms</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop="">
+          <div class="ui ui-panel ui-chat" data-ui="chat">
+            <div class="ui-head">
+              <span class="ui-agent" aria-hidden="true"></span>
+              <div class="ui-title">Call #034 · Admissions Helpdesk</div>
+              <span class="ui-chat__online">22,050 Hz VITS</span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-chat__body">
+              <div class="ui-chat__day">Phone Bridge · Turn 2 (Follow-up resolved)</div>
+              <div class="ui-msg ui-msg--me" data-chat-q="">
+                <span class="ui-msg__text">What are the hostel fee and mess advance per semester?</span>
+              </div>
+              <div class="ui-msg ui-msg--bot" data-chat-a="">
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-chat__answer"><span class="ui-chat__w">The</span> <span class="ui-chat__w">hostel</span> <span class="ui-chat__w">fee</span> <span class="ui-chat__w">is</span> <b><span class="ui-chat__w">fifteen</span> <span class="ui-chat__w">thousand</span> <span class="ui-chat__w">rupees</span></b> <span class="ui-chat__w">and</span> <span class="ui-chat__w">the</span> <span class="ui-chat__w">mess</span> <span class="ui-chat__w">advance</span> <span class="ui-chat__w">is</span> <b><span class="ui-chat__w">twenty-five</span> <span class="ui-chat__w">thousand</span> <span class="ui-chat__w">rupees</span></b> <span class="ui-chat__w">per</span> <span class="ui-chat__w">semester.</span> <span class="ui-chat__w">Spoken</span> <span class="ui-chat__w">digits</span> <span class="ui-chat__w">expand</span> <span class="ui-chat__w">to</span> <span class="ui-chat__w">Devanagari</span> <span class="ui-chat__w">words</span> <span class="ui-chat__w">before</span> <span class="ui-chat__w">synthesis.</span></span>
+                  <span class="ui-chat__srcs">
+                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"></path><path d="M9 2.5v3h3"></path></svg>Page 15 — Fee Structure</span>
+                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"></path></svg>Citation stripped from TTS</span>
+                  </span>
+                </span>
+              </div>
+              <div class="ui-msg ui-msg--me">
+                <span class="ui-msg__text">And what is the minimum CPI for branch change?</span>
+              </div>
+              <div class="ui-msg ui-msg--bot">
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__answer">Students need a minimum CPI of <b>eight point zero</b> at the end of the second semester.</span>
+                  <span class="ui-chat__srcs">
+                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"></path><path d="M9 2.5v3h3"></path></svg>Page 6 — Branch Sliding</span>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="ui-chat__input">
+              <span class="ui-chat__ph">Caller barge-in armed · Silero VAD 512 samples</span>
+              <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            </div>
+          </div>
+        </div>
+      <button type="button" class="ui-pause loop-pause" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"></rect><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"></rect></svg></button></div>
+    </div>
+  </section>
+
+  <!-- 3. CAPABILITIES (features-2x2, 2 screens .g2) -->
+  <section class="section g2" id="capabilities" aria-labelledby="cap-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="cap-h">Built for vernacular speech and strict policy rules</h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6">
+            <h3 class="ui-pause-beside">Speaks Chhattisgarhi, Hindi, and English</h3>
+            <p>Meta MMS-1B runs at 13.6x real-time for Chhattisgarhi while Faster-Whisper handles Hindi and English.</p>
+            <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="21" data-fx-palette="{&quot;bg&quot;:&quot;#a3b0b6&quot;,&quot;accent&quot;:&quot;#c49a6c&quot;}" data-fx-params="{&quot;blur&quot;:1,&quot;brush&quot;:0.35,&quot;slope&quot;:0,&quot;hillY&quot;:0.3,&quot;horizon&quot;:0.62,&quot;drift&quot;:0}" data-fx-mounted="painterly-landscape"><canvas width="377" height="244" class="fx-canvas is-baked" aria-hidden="true" style="position: absolute; inset: 0px; width: 100%; height: 100%; display: block; z-index: -1; pointer-events: none; border-radius: inherit;"></canvas>
+              <div class="stage stage--fade-b">
+                <div class="at-rise fit to-edge" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:28px;--ay-sm:16px" data-ui-loop="">
+                  <div class="ui ui-panel ui-voice" data-ui="voice">
+                    <div class="ui-voice__top">
+                      <span class="ui-chip ui-chip--ink">Live phone call</span>
+                      <span class="ui-spacer"></span>
+                      <span class="ui-voice__time" data-voice-time="">01:42</span>
+                    </div>
+                    <div class="ui-voice__orb has-fx" data-voice-orb="" data-fx-own-bg="1" data-fx-mounted="orb-sphere" style="background-color: rgb(8, 8, 8);"><canvas class="fx-canvas" aria-hidden="true" width="76" height="76" style="position: absolute; inset: 0px; width: 100%; height: 100%; display: block; z-index: -1; pointer-events: none; opacity: 1; transition: opacity 0.5s; border-radius: inherit; image-rendering: auto;"></canvas></div>
+                    <div class="ui-voice__who"><span class="ui-voice__name">SwarRelay VITS</span><span class="ui-voice__with">Chhattisgarhi 1.25x</span></div>
+                    <div class="ui-voice__cap" data-voice-cap=""><span>Chhatrawas</span> <span>fees</span> <span>pandrah</span> <span>hazar</span> <span>rupiya</span> <span>prati</span> <span>semester</span> <span>he.</span></div>
+                    <div class="ui-voice__bar">
+                      <span class="ui-voice__btn" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="8" rx="2"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"></path></svg></span>
+                      <span class="ui-voice__wave" aria-hidden="true"><i style="--h:4"></i><i style="--h:8"></i><i style="--h:14"></i><i style="--h:10"></i><i style="--h:18"></i><i style="--h:11"></i><i style="--h:20"></i><i style="--h:13"></i><i style="--h:9"></i><i style="--h:17"></i><i style="--h:12"></i><i style="--h:6"></i><i style="--h:10"></i><i style="--h:16"></i><i style="--h:13"></i><i style="--h:7"></i><i style="--h:14"></i><i style="--h:9"></i><i style="--h:5"></i><i style="--h:11"></i></span>
+                      <span class="ui-voice__btn ui-voice__end" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.2 9.6c3.4-2.6 8.2-2.6 11.6 0l-1.1 1.9-2.5-.9V8.9a7.5 7.5 0 0 0-4.4 0v1.7l-2.5.9z"></path></svg></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <button type="button" class="ui-pause loop-pause ui-pause--title" aria-label="Pause animation" title="Pause animation" style="top: 30px; right: 33px;"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"></rect><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"></rect></svg></button></article>
+          <article class="card card--row span-6">
+            <h3>Routes cache, search, and voice in parallel</h3>
+            <p>Common questions return in 34 ms from the Semantic FAQ Cache; open queries search local BGE-M3 and BM25.</p>
+            <div class="panel panel--flush">
+              <div class="dg is-still" data-dg-still="" data-diagram="" data-layout="lanes" role="img" aria-label="Caller speech enters SwarRelay and routes in parallel to the 34 ms FAQ cache, local BGE-M3 plus BM25 search, and streaming VITS audio." data-tier="l" data-orient="h" data-ground="dark" data-dg-ground="dots" style="--dg-cx: 285px; --dg-cy: 203.5px;"><svg class="dg-svg" width="628" height="407" viewBox="0 0 628 407" aria-hidden="true" focusable="false"><defs><radialGradient id="dgh44"><stop offset="0" class="dg-halo__in"></stop><stop offset="1" class="dg-halo__out"></stop></radialGradient><linearGradient id="dgc45" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="dg-c0"></stop><stop offset="0.55" class="dg-c1"></stop><stop offset="1" class="dg-c2"></stop></linearGradient><linearGradient id="dgc46" gradientUnits="userSpaceOnUse" x1="360" y1="176" x2="360" y2="113.6"><stop offset="0" class="dg-c0"></stop><stop offset="0.55" class="dg-c1"></stop><stop offset="1" class="dg-c2"></stop></linearGradient><linearGradient id="dgc47" gradientUnits="userSpaceOnUse" x1="375.4" y1="203.5" x2="389" y2="203.5"><stop offset="0" class="dg-c0"></stop><stop offset="0.55" class="dg-c1"></stop><stop offset="1" class="dg-c2"></stop></linearGradient><linearGradient id="dgc48" gradientUnits="userSpaceOnUse" x1="331" y1="203.5" x2="359.6" y2="211.6"><stop offset="0" class="dg-c0"></stop><stop offset="0.55" class="dg-c1"></stop><stop offset="1" class="dg-c2"></stop></linearGradient></defs><circle class="dg-halo" cx="285" cy="203.5" r="122.1" fill="url(#dgh44)"></circle><g class="dg-edges"><g class="dg-e"><path class="dg-line" d="M181 203.5L239 203.5"></path><path class="dg-lit" d="M181 203.5L239 203.5" stroke-dasharray="none" style="opacity: 0.139;"></path><path class="dg-glow" d="M181 203.5L239 203.5" stroke="url(#dgc45)" stroke-dasharray="16.5 158" stroke-dashoffset="158"></path><path class="dg-comet" d="M181 203.5L239 203.5" stroke="url(#dgc45)" stroke-dasharray="30 158" stroke-dashoffset="158"></path><circle class="dg-spark-halo" r="6" cx="-50" cy="-50"></circle><circle class="dg-spark" r="2.4" cx="-50" cy="-50"></circle></g><g class="dg-e is-run"><path class="dg-line" d="M331 203.5L348 203.5Q360 203.5 360 191.5L360 108.5Q360 96.5 372 96.5L389 96.5"></path><path class="dg-lit" d="M331 203.5L348 203.5Q360 203.5 360 191.5L360 108.5Q360 96.5 372 96.5L389 96.5" stroke-dasharray="114.4 158" style="opacity: 1;"></path><path class="dg-glow" d="M331 203.5L348 203.5Q360 203.5 360 191.5L360 108.5Q360 96.5 372 96.5L389 96.5" stroke="url(#dgc46)" stroke-dasharray="34.3 320.7" stroke-dashoffset="-80.1"></path><path class="dg-comet" d="M331 203.5L348 203.5Q360 203.5 360 191.5L360 108.5Q360 96.5 372 96.5L389 96.5" stroke="url(#dgc46)" stroke-dasharray="62.4 320.7" stroke-dashoffset="-52"></path><circle class="dg-spark-halo" r="6" cx="360" cy="113.6" style="opacity: 1;"></circle><circle class="dg-spark" r="2.4" cx="360" cy="113.6" style="opacity: 1;"></circle></g><g class="dg-e is-run"><path class="dg-line" d="M331 203.5L389 203.5"></path><path class="dg-lit" d="M331 203.5L389 203.5" stroke-dasharray="58 60" style="opacity: 1;"></path><path class="dg-glow" d="M331 203.5L389 203.5" stroke="url(#dgc47)" stroke-dasharray="16.5 158" stroke-dashoffset="-57.9"></path><path class="dg-comet" d="M331 203.5L389 203.5" stroke="url(#dgc47)" stroke-dasharray="30 158" stroke-dashoffset="-44.4"></path><circle class="dg-spark-halo" r="6" cx="389" cy="203.5" style="opacity: 0;"></circle><circle class="dg-spark" r="2.4" cx="389" cy="203.5" style="opacity: 0;"></circle></g><g class="dg-e is-run"><path class="dg-line" d="M331 203.5L348 203.5Q360 203.5 360 215.5L360 298.5Q360 310.5 372 310.5L389 310.5"></path><path class="dg-lit" d="M331 203.5L348 203.5Q360 203.5 360 215.5L360 298.5Q360 310.5 372 310.5L389 310.5" stroke-dasharray="32.5 158" style="opacity: 1;"></path><path class="dg-glow" d="M331 203.5L348 203.5Q360 203.5 360 215.5L360 298.5Q360 310.5 372 310.5L389 310.5" stroke="url(#dgc48)" stroke-dasharray="34.3 320.7" stroke-dashoffset="1.8"></path><path class="dg-comet" d="M331 203.5L348 203.5Q360 203.5 360 215.5L360 298.5Q360 310.5 372 310.5L389 310.5" stroke="url(#dgc48)" stroke-dasharray="62.4 320.7" stroke-dashoffset="29.9"></path><circle class="dg-spark-halo" r="6" cx="359.6" cy="211.6" style="opacity: 1;"></circle><circle class="dg-spark" r="2.4" cx="359.6" cy="211.6" style="opacity: 1;"></circle></g></g><g class="dg-ports"><circle class="dg-port" cx="181" cy="203.5" r="2"></circle><circle class="dg-port" cx="239" cy="203.5" r="2"></circle><circle class="dg-port" cx="331" cy="203.5" r="2"></circle><circle class="dg-port" cx="389" cy="96.5" r="2"></circle><circle class="dg-port" cx="331" cy="203.5" r="2"></circle><circle class="dg-port" cx="389" cy="203.5" r="2"></circle><circle class="dg-port" cx="331" cy="203.5" r="2"></circle><circle class="dg-port" cx="389" cy="310.5" r="2"></circle></g></svg><div class="dg-nodes" aria-hidden="true"><div class="dg-node dg-node--card" data-id="caller-audio" style="left: 40px; top: 178px;"><span class="dg-logo"><span class="dg-ic" data-icon="ui:mic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 19v3m7-12v2a7 7 0 0 1-14 0v-2"></path><rect width="6" height="13" x="9" y="2" rx="3"></rect></g></svg></span></span><span class="dg-txt"><span class="dg-label">Caller audio</span><span class="dg-sub">16 kHz PCM</span></span></div><div class="dg-node dg-node--core is-ink is-hit" data-id="swarrelay" style="left: 239px; top: 166px;"><span class="dg-ic" data-icon="ui:cpu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 20v2m0-20v2m5 16v2m0-20v2M2 12h2m-2 5h2M2 7h2m16 5h2m-2 5h2M20 7h2M7 20v2M7 2v2"></path><rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="8" height="8" x="8" y="8" rx="1"></rect></g></svg></span><span class="dg-cap dg-cap--in"><span class="dg-cap__l">SwarRelay</span></span></div><div class="dg-node dg-node--card" data-id="faq-cache" style="left: 389px; top: 71px;"><span class="dg-logo"><span class="dg-ic" data-icon="ui:zap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></span></span><span class="dg-txt"><span class="dg-label">FAQ cache</span><span class="dg-sub">34 ms hit</span></span><span class="dg-st"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6.2 5 8.2 9 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div><div class="dg-node dg-node--card is-hit is-done" data-id="bge-m3-bm25" style="left: 389px; top: 178px;"><span class="dg-logo"><span class="dg-ic" data-icon="pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#909090" d="m24.1 2.072l5.564 5.8v22.056H8.879V30h20.856V7.945z"></path><path fill="#f4f4f4" d="M24.031 2H8.808v27.928h20.856V7.873z"></path><path fill="#7a7b7c" d="M8.655 3.5h-6.39v6.827h20.1V3.5z"></path><path fill="#dd2025" d="M22.472 10.211H2.395V3.379h20.077z"></path><path fill="#464648" d="M9.052 4.534H7.745v4.8h1.028V7.715L9 7.728a2 2 0 0 0 .647-.117a1.4 1.4 0 0 0 .493-.291a1.2 1.2 0 0 0 .335-.454a2.1 2.1 0 0 0 .105-.908a2.2 2.2 0 0 0-.114-.644a1.17 1.17 0 0 0-.687-.65a2 2 0 0 0-.409-.104a2 2 0 0 0-.319-.026m-.189 2.294h-.089v-1.48h.193a.57.57 0 0 1 .459.181a.92.92 0 0 1 .183.558c0 .246 0 .469-.222.626a.94.94 0 0 1-.524.114m3.671-2.306c-.111 0-.219.008-.295.011L12 4.538h-.78v4.8h.918a2.7 2.7 0 0 0 1.028-.175a1.7 1.7 0 0 0 .68-.491a1.9 1.9 0 0 0 .373-.749a3.7 3.7 0 0 0 .114-.949a4.4 4.4 0 0 0-.087-1.127a1.8 1.8 0 0 0-.4-.733a1.6 1.6 0 0 0-.535-.4a2.4 2.4 0 0 0-.549-.178a1.3 1.3 0 0 0-.228-.017m-.182 3.937h-.1V5.392h.013a1.06 1.06 0 0 1 .6.107a1.2 1.2 0 0 1 .324.4a1.3 1.3 0 0 1 .142.526c.009.22 0 .4 0 .549a3 3 0 0 1-.033.513a1.8 1.8 0 0 1-.169.5a1.1 1.1 0 0 1-.363.36a.67.67 0 0 1-.416.106m5.08-3.915H15v4.8h1.028V7.434h1.3v-.892h-1.3V5.43h1.4v-.892"></path><path fill="#dd2025" d="M21.781 20.255s3.188-.578 3.188.511s-1.975.646-3.188-.511m-2.357.083a7.5 7.5 0 0 0-1.473.489l.4-.9c.4-.9.815-2.127.815-2.127a14 14 0 0 0 1.658 2.252a13 13 0 0 0-1.4.288Zm-1.262-6.5c0-.949.307-1.208.546-1.208s.508.115.517.939a10.8 10.8 0 0 1-.517 2.434a4.4 4.4 0 0 1-.547-2.162Zm-4.649 10.516c-.978-.585 2.051-2.386 2.6-2.444c-.003.001-1.576 3.056-2.6 2.444M25.9 20.895c-.01-.1-.1-1.207-2.07-1.16a14 14 0 0 0-2.453.173a12.5 12.5 0 0 1-2.012-2.655a11.8 11.8 0 0 0 .623-3.1c-.029-1.2-.316-1.888-1.236-1.878s-1.054.815-.933 2.013a9.3 9.3 0 0 0 .665 2.338s-.425 1.323-.987 2.639s-.946 2.006-.946 2.006a9.6 9.6 0 0 0-2.725 1.4c-.824.767-1.159 1.356-.725 1.945c.374.508 1.683.623 2.853-.91a23 23 0 0 0 1.7-2.492s1.784-.489 2.339-.623s1.226-.24 1.226-.24s1.629 1.639 3.2 1.581s1.495-.939 1.485-1.035"></path><path fill="#909090" d="M23.954 2.077V7.95h5.633z"></path><path fill="#f4f4f4" d="M24.031 2v5.873h5.633z"></path><path fill="#fff" d="M8.975 4.457H7.668v4.8H8.7V7.639l.228.013a2 2 0 0 0 .647-.117a1.4 1.4 0 0 0 .493-.291a1.2 1.2 0 0 0 .332-.454a2.1 2.1 0 0 0 .105-.908a2.2 2.2 0 0 0-.114-.644a1.17 1.17 0 0 0-.687-.65a2 2 0 0 0-.411-.105a2 2 0 0 0-.319-.026m-.189 2.294h-.089v-1.48h.194a.57.57 0 0 1 .459.181a.92.92 0 0 1 .183.558c0 .246 0 .469-.222.626a.94.94 0 0 1-.524.114m3.67-2.306c-.111 0-.219.008-.295.011l-.235.006h-.78v4.8h.918a2.7 2.7 0 0 0 1.028-.175a1.7 1.7 0 0 0 .68-.491a1.9 1.9 0 0 0 .373-.749a3.7 3.7 0 0 0 .114-.949a4.4 4.4 0 0 0-.087-1.127a1.8 1.8 0 0 0-.4-.733a1.6 1.6 0 0 0-.535-.4a2.4 2.4 0 0 0-.549-.178a1.3 1.3 0 0 0-.228-.017m-.182 3.937h-.1V5.315h.013a1.06 1.06 0 0 1 .6.107a1.2 1.2 0 0 1 .324.4a1.3 1.3 0 0 1 .142.526c.009.22 0 .4 0 .549a3 3 0 0 1-.033.513a1.8 1.8 0 0 1-.169.5a1.1 1.1 0 0 1-.363.36a.67.67 0 0 1-.416.106m5.077-3.915h-2.43v4.8h1.028V7.357h1.3v-.892h-1.3V5.353h1.4v-.892"></path></svg></span></span><span class="dg-txt"><span class="dg-label">BGE-M3 + BM25</span><span class="dg-sub">2,523 pages</span></span><span class="dg-st"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6.2 5 8.2 9 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div><div class="dg-node dg-node--card" data-id="vits-stream" style="left: 389px; top: 285px;"><span class="dg-logo"><span class="dg-ic" data-icon="ui:volume-2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6m3.364 3.364a9 9 0 0 0 0-12.728"></path></svg></span></span><span class="dg-txt"><span class="dg-label">VITS stream</span><span class="dg-sub">326 ms delta</span></span><span class="dg-st"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6.2 5 8.2 9 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6">
+          <h3>Enforces page-level safety boundaries</h3>
+          <p>Every factual reply verifies its cited page against retrieved chunks, blocking fabricated policies and dosages.</p>
+          <div class="panel panel--flush panel--lit">
+            <div class="stage stage--fade-b">
+              <div class="at-right to-edge" style="--ax:28px;--ay:32px;--ay-sm:16px">
+                <div class="ui ui-panel ui-toggles is-ui-held" data-ui="toggles" data-ui-still="">
+                  <div class="ui-head">
+                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"></path><path d="m5.8 8 1.6 1.6 3-3.2"></path></svg>
+                    <div class="ui-title">Answer Guard policy</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-tg-count="">4 of 5 on</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Verify cited page in context</span><span class="ui-tg__sub">0 fabricated citations in 200 queries</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Verify cited page in context"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Refuse out-of-scope prompts</span><span class="ui-tg__sub">23 of 23 off-topic attacks blocked</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Refuse out-of-scope prompts"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Expand Indian currency words</span><span class="ui-tg__sub">Converts rupees and decimals for VITS</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Expand Indian currency words"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Cancel TTS on caller barge-in</span><span class="ui-tg__sub">Stops mid-sentence on speech start</span></span>
+                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Cancel TTS on caller barge-in"><i></i></button>
+                    </li>
+                    <li class="ui-tg">
+                      <span class="ui-tg__text"><span class="ui-tg__label">Allow ungrounded general chat</span><span class="ui-tg__sub">Disabled for institutional helplines</span></span>
+                      <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Allow ungrounded general chat"><i></i></button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row span-6">
+          <h3>Logs noisy clips and escalations</h3>
+          <p>Low-confidence narrowband audio drops safely, and unanswered questions open an operator escalation record.</p>
+          <div class="panel panel--flush panel--lit">
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:calc(100% - 210px);--ay-sm:calc(100% - 180px)">
+                <div class="ui ui-notify is-ui-held" data-ui="notify" data-ui-still="">
+                  <ul class="ui-notify__list" data-notify-list="">
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Out-of-scope query refused<time>now</time></span><span class="ui-note__body">MBBS eligibility deflected in 801 ms</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Ticket</span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">KVK</span><span class="ui-note__text"><span class="ui-note__title">Pesticide dosage intercepted<time>3m</time></span><span class="ui-note__body">Referred caller to local KVK desk</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"></path></svg></span><span class="ui-note__text"><span class="ui-note__title">Noisy HFP frame dropped<time>9m</time></span><span class="ui-note__body">Confidence below threshold, asked repeat</span></span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PIPELINE WALKTHROUGH (dealt moment 1: pinned-chapters, 2 screens live) -->
+  <section class="section is-live" id="pipeline" style="--h: 2; --mo-hold: 1;" data-moment="pinned-chapters" aria-labelledby="pipe-h" data-moment-mounted="1">
+    <div class="wrap mo-pc__grid" data-edge-free="">
+      <div class="mo-pc__text">
+        <h2 id="pipe-h">How one voice turn runs in two seconds</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Listen and repair regional script</h3>
+            <p><span class="mo-pc__p-in">Client VAD trims silence, cutting Whisper latency by 34.1%. Meta MMS transcribes Chhattisgarhi at 71 ms median and repairs split Devanagari vowel signs.</span></p>
+            
+          </li>
+          <li class="mo-pc__step">
+            <h3>Search locally and check every citation</h3>
+            <p><span class="mo-pc__p-in">CPU INT8 BAAI/bge-m3 searches 2,523 pages in 0.186 ms with zero GPU VRAM. Answer Guard confirms every cited page exists in retrieved context.</span></p>
+            
+          </li>
+          <li class="mo-pc__step is-on">
+            <h3>Stream speech and honour barge-in</h3>
+            <p><span class="mo-pc__p-in">Numbers expand into spoken Indian words, bracketed citations stay in the UI, and Coqui VITS streams the first audio chunk in 326 ms median.</span></p>
+            
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"><figure class="mo-pc__visual mo-pc__visual--lit is-past">
+              <div class="pc-card">
+                <div class="pc-card__head"><strong>Stage 1 · Speech-to-Text (:8001)</strong><span class="pc-card__tag">CUDA FP16</span></div>
+                <p class="pc-quote">Input: “बीटेक सीएसई के फीस कतेक हे?” → Matra repair applied</p>
+                <dl class="pc-kv">
+                  <dt>Chhattisgarhi MMS-1B</dt><dd>71 ms median (13.6x RT)</dd>
+                  <dt>Whisper large-v3-turbo</dt><dd>875 ms with client VAD</dd>
+                  <dt>200-Q STT success</dt><dd>199 / 200 (99.5%)</dd>
+                </dl>
+              </div>
+            </figure><figure class="mo-pc__visual mo-pc__visual--lit is-past">
+              <div class="pc-card">
+                <div class="pc-card__head"><strong>Stage 2 · Local Hybrid RAG</strong><span class="pc-card__tag">CPU INT8</span></div>
+                <p class="pc-quote">FAISS IndexFlatIP (9.86 MB) + BM25 Okapi → RRF threshold 0.52</p>
+                <dl class="pc-kv">
+                  <dt>Semantic FAQ hit</dt><dd>34 ms (61 phrases)</dd>
+                  <dt>Live retrieval median</dt><dd>595 ms (184 ms CG)</dd>
+                  <dt>Multi-turn memory</dt><dd>94.4% (100% CG &amp; HI)</dd>
+                </dl>
+              </div>
+            </figure><figure class="mo-pc__visual mo-pc__visual--lit is-on">
+              <div class="pc-card">
+                <div class="pc-card__head"><strong>Stage 3 · Streaming TTS (:8000)</strong><span class="pc-card__tag">22,050 Hz</span></div>
+                <p class="pc-quote">WebSocket /ws_audio/ pushes sentence 1 while sentence 2 generates.</p>
+                <dl class="pc-kv">
+                  <dt>Live phone TTFA</dt><dd>2.06 s median (1.41 s EN)</dd>
+                  <dt>First-chunk delta</dt><dd>326 ms after token</dd>
+                  <dt>Barge-in interrupts</dt><dd>20 / 119 turns cancelled</dd>
+                </dl>
+              </div>
+            </figure></div>
+    </div>
+  </section>
+
+  <!-- 5. STATEMENT MOMENT (dealt moment 2: liquid-type on .ground-inverse — dealt dark-band contrast) -->
+  <section class="section ground-inverse" id="statement" aria-labelledby="stmt-h">
+    <div class="wrap stmt-wrap">
+      <div data-moment="liquid-type" data-moment-opts="{&quot;strength&quot;: 0.9, &quot;radius&quot;: 0.3}" class="mo-lt" data-moment-mounted="1">
+        <h2 id="stmt-h" class="stmt-type">Verified answers from your pages, on a 6 GB GPU</h2>
+      </div>
+      <dl class="stmt-rows">
+        <div>
+          <dt>Trilingual benchmark</dt>
+          <dd>200 test questions across Chhattisgarhi (97.0%), Hindi (98.5%), and English (90.9%) with zero fabricated citations.</dd>
+          <dd class="stmt-num">95.5%</dd>
+        </div>
+        <div>
+          <dt>Out-of-scope refusal</dt>
+          <dd>Every adversarial and off-topic query blocked aloud before reaching the caller, with escalation logged.</dd>
+          <dd class="stmt-num">23 / 23</dd>
+        </div>
+        <div>
+          <dt>Single-GPU footprint</dt>
+          <dd>Faster-Whisper, Meta MMS-1B, and Coqui VITS co-hosted in VRAM while BGE-M3 runs quantized on CPU.</dd>
+          <dd class="stmt-num">4.5 GB</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 6. ARCHITECTURE & TESTBEDS (split-text-left + hub diagram, 1 screen) -->
+  <section class="section" id="deployments" aria-labelledby="dep-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="dep-h">Open speech stack, proven on two domains</h2>
+          <p class="t-lead">SwarRelay separates STT, hybrid RAG, and streaming TTS into three FastAPI and Python services that deploy on a campus workstation or a single cloud GPU.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Campus Voice Helpdesk</span><span class="rows__value">92 docs · 2,523 pages</span></li>
+            <li><span class="rows__name">Kisan Saathi Commerce</span><span class="rows__value">12 FastMCP tools</span></li>
+            <li><span class="rows__name">Automated test suite</span><span class="rows__value">489 passing tests</span></li>
+          </ul>
+          <a class="link" href="#benchmarks">Compare edge and cloud setups<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="dg" data-diagram="" data-layout="hub" role="img" aria-label="SwarRelay connects Python, PyTorch, FastAPI, Gemini, Docker, and Cloudflare into one deployable voice agent stack." data-tier="n" data-orient="h" data-ground="dark" data-dg-ground="rings" style="--dg-cx: 313px; --dg-cy: 260px;"><svg class="dg-svg" width="626" height="520" viewBox="0 0 626 520" aria-hidden="true" focusable="false"><defs><radialGradient id="dgh49"><stop offset="0" class="dg-halo__in"></stop><stop offset="1" class="dg-halo__out"></stop></radialGradient><linearGradient id="dgc50" gradientUnits="userSpaceOnUse" x1="326.9" y1="236.5" x2="326.6" y2="237"><stop offset="0" class="dg-c0"></stop><stop offset="0.55" class="dg-c1"></stop><stop offset="1" class="dg-c2"></stop></linearGradient><linearGradient id="dgc51" gradientUnits="userSpaceOnUse" x1="379.9" y1="260" x2="378.5" y2="260"><stop offset="0" class="dg-c0"></stop><stop offset="0.55" class="dg-c1"></stop><stop offset="1" class="dg-c2"></stop></linearGradient><linearGradient id="dgc52" gradientUnits="userSpaceOnUse" x1="330.9" y1="290.3" x2="326.6" y2="283"><stop offset="0" class="dg-c0"></stop><stop offset="0.55" class="dg-c1"></stop><stop offset="1" class="dg-c2"></stop></linearGradient><linearGradient id="dgc53" gradientUnits="userSpaceOnUse" x1="210.9" y1="433.3" x2="210.2" y2="434.5"><stop offset="0" class="dg-c0"></stop><stop offset="0.55" class="dg-c1"></stop><stop offset="1" class="dg-c2"></stop></linearGradient><linearGradient id="dgc54" gradientUnits="userSpaceOnUse" x1="135.4" y1="260" x2="134" y2="260"><stop offset="0" class="dg-c0"></stop><stop offset="0.55" class="dg-c1"></stop><stop offset="1" class="dg-c2"></stop></linearGradient><linearGradient id="dgc55" gradientUnits="userSpaceOnUse" x1="299.4" y1="237" x2="293.4" y2="226.8"><stop offset="0" class="dg-c0"></stop><stop offset="0.55" class="dg-c1"></stop><stop offset="1" class="dg-c2"></stop></linearGradient></defs><g class="dg-rings"><circle cx="313" cy="260" r="98.8" stroke-opacity="0.878"></circle><circle cx="313" cy="260" r="197.6" stroke-opacity="0.573"></circle><circle cx="313" cy="260" r="296.4" stroke-opacity="0.268"></circle><circle cx="313" cy="260" r="395.2" stroke-opacity="0"></circle></g><circle class="dg-halo" cx="313" cy="260" r="156" fill="url(#dgh49)"></circle><g class="dg-edges"><g class="dg-e"><path class="dg-line" d="M326.6 237L415.8 85.5"></path><path class="dg-lit" d="M326.6 237L415.8 85.5" stroke-dasharray="none" style="opacity: 0.041;"></path><path class="dg-glow" d="M326.6 237L415.8 85.5" stroke="url(#dgc50)" stroke-dasharray="38.7 356.5" stroke-dashoffset="70.2"></path><path class="dg-comet" d="M326.6 237L415.8 85.5" stroke="url(#dgc50)" stroke-dasharray="70.3 356.5" stroke-dashoffset="70.2"></path><circle class="dg-spark-halo" r="6" cx="326.6" cy="237" style="opacity: 0;"></circle><circle class="dg-spark" r="2.1" cx="326.6" cy="237" style="opacity: 0;"></circle></g><g class="dg-e"><path class="dg-line" d="M378.5 260L489.5 260"></path><path class="dg-lit" d="M378.5 260L489.5 260" stroke-dasharray="none" style="opacity: 0.202;"></path><path class="dg-glow" d="M378.5 260L489.5 260" stroke="url(#dgc51)" stroke-dasharray="24.4 239.8" stroke-dashoffset="44.1"></path><path class="dg-comet" d="M378.5 260L489.5 260" stroke="url(#dgc51)" stroke-dasharray="44.4 239.8" stroke-dashoffset="44.1"></path><circle class="dg-spark-halo" r="6" cx="378.5" cy="260" style="opacity: 0;"></circle><circle class="dg-spark" r="2.1" cx="378.5" cy="260" style="opacity: 0;"></circle></g><g class="dg-e is-run"><path class="dg-line" d="M326.6 283L415.8 434.5"></path><path class="dg-lit" d="M326.6 283L415.8 434.5" stroke-dasharray="0 0 175.8 177.8" style="opacity: 1;"></path><path class="dg-glow" d="M326.6 283L415.8 434.5" stroke="url(#dgc52)" stroke-dasharray="38.7 356.5" stroke-dashoffset="61.9"></path><path class="dg-comet" d="M326.6 283L415.8 434.5" stroke="url(#dgc52)" stroke-dasharray="70.3 356.5" stroke-dashoffset="61.9"></path><circle class="dg-spark-halo" r="6" cx="326.6" cy="283" style="opacity: 0;"></circle><circle class="dg-spark" r="2.1" cx="326.6" cy="283" style="opacity: 0;"></circle></g><g class="dg-e is-run"><path class="dg-line" d="M299.4 283L210.2 434.5"></path><path class="dg-lit" d="M299.4 283L210.2 434.5" stroke-dasharray="175.8 177.8" style="opacity: 1;"></path><path class="dg-glow" d="M299.4 283L210.2 434.5" stroke="url(#dgc53)" stroke-dasharray="38.7 356.5" stroke-dashoffset="-207"></path><path class="dg-comet" d="M299.4 283L210.2 434.5" stroke="url(#dgc53)" stroke-dasharray="70.3 356.5" stroke-dashoffset="-175.4"></path><circle class="dg-spark-halo" r="6" cx="210.2" cy="434.5" style="opacity: 0;"></circle><circle class="dg-spark" r="2.1" cx="210.2" cy="434.5" style="opacity: 0;"></circle></g><g class="dg-e"><path class="dg-line" d="M247.5 260L134 260"></path><path class="dg-lit" d="M247.5 260L134 260" stroke-dasharray="none" style="opacity: 0.661;"></path><path class="dg-glow" d="M247.5 260L134 260" stroke="url(#dgc54)" stroke-dasharray="25 244.3" stroke-dashoffset="-133.6"></path><path class="dg-comet" d="M247.5 260L134 260" stroke="url(#dgc54)" stroke-dasharray="45.4 244.3" stroke-dashoffset="-113.2"></path><circle class="dg-spark-halo" r="6" cx="134" cy="260" style="opacity: 0;"></circle><circle class="dg-spark" r="2.1" cx="134" cy="260" style="opacity: 0;"></circle></g><g class="dg-e is-run"><path class="dg-line" d="M299.4 237L210.2 85.5"></path><path class="dg-lit" d="M299.4 237L210.2 85.5" stroke-dasharray="11.8 177.8" style="opacity: 1;"></path><path class="dg-glow" d="M299.4 237L210.2 85.5" stroke="url(#dgc55)" stroke-dasharray="38.7 356.5" stroke-dashoffset="26.9"></path><path class="dg-comet" d="M299.4 237L210.2 85.5" stroke="url(#dgc55)" stroke-dasharray="70.3 356.5" stroke-dashoffset="58.5"></path><circle class="dg-spark-halo" r="6" cx="293.4" cy="226.8" style="opacity: 1;"></circle><circle class="dg-spark" r="2.1" cx="293.4" cy="226.8" style="opacity: 1;"></circle></g></g><g class="dg-ports"><circle class="dg-port" cx="326.6" cy="237" r="2"></circle><circle class="dg-port" cx="415.8" cy="85.5" r="2"></circle><circle class="dg-port" cx="378.5" cy="260" r="2"></circle><circle class="dg-port" cx="489.5" cy="260" r="2"></circle><circle class="dg-port" cx="326.6" cy="283" r="2"></circle><circle class="dg-port" cx="415.8" cy="434.5" r="2"></circle><circle class="dg-port" cx="299.4" cy="283" r="2"></circle><circle class="dg-port" cx="210.2" cy="434.5" r="2"></circle><circle class="dg-port" cx="247.5" cy="260" r="2"></circle><circle class="dg-port" cx="134" cy="260" r="2"></circle><circle class="dg-port" cx="299.4" cy="237" r="2"></circle><circle class="dg-port" cx="210.2" cy="85.5" r="2"></circle></g></svg><div class="dg-nodes" aria-hidden="true"><div class="dg-node dg-node--core-pill is-ink is-hit" data-id="swarrelay" style="left: 250px; top: 239px;"><span class="dg-ic" data-icon="ui:mic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 19v3m7-12v2a7 7 0 0 1-14 0v-2"></path><rect width="6" height="13" x="9" y="2" rx="3"></rect></g></svg></span><span class="dg-label">SwarRelay</span></div><div class="dg-node dg-node--pill" data-id="python" style="left: 379px; top: 53px;"><span class="dg-ic" data-icon="python"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 255" aria-hidden="true" focusable="false"><defs>
+        <linearGradient x1="12.9593594%" y1="12.0393928%" x2="79.6388325%" y2="78.2008538%" id="linearGradient-1-dgi67">
+            <stop stop-color="#387EB8" offset="0%"></stop>
+            <stop stop-color="#366994" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="19.127525%" y1="20.5791813%" x2="90.7415328%" y2="88.4290372%" id="linearGradient-2-dgi67">
+            <stop stop-color="#FFE052" offset="0%"></stop>
+            <stop stop-color="#FFC331" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g>
+        <path d="M126.915866,0.0722755491 C62.0835831,0.0722801733 66.1321288,28.1874648 66.1321288,28.1874648 L66.2044043,57.3145115 L128.072276,57.3145115 L128.072276,66.0598532 L41.6307171,66.0598532 C41.6307171,66.0598532 0.144551098,61.3549438 0.144551098,126.771315 C0.144546474,192.187673 36.3546019,189.867871 36.3546019,189.867871 L57.9649915,189.867871 L57.9649915,159.51214 C57.9649915,159.51214 56.8001363,123.302089 93.5968379,123.302089 L154.95878,123.302089 C154.95878,123.302089 189.434218,123.859386 189.434218,89.9830604 L189.434218,33.9695088 C189.434218,33.9695041 194.668541,0.0722755491 126.915866,0.0722755491 L126.915866,0.0722755491 L126.915866,0.0722755491 Z M92.8018069,19.6589497 C98.9572068,19.6589452 103.932242,24.6339846 103.932242,30.7893845 C103.932246,36.9447844 98.9572068,41.9198193 92.8018069,41.9198193 C86.646407,41.9198239 81.6713721,36.9447844 81.6713721,30.7893845 C81.6713674,24.6339846 86.646407,19.6589497 92.8018069,19.6589497 L92.8018069,19.6589497 L92.8018069,19.6589497 Z" fill="url(#linearGradient-1-dgi67)"></path>
+        <path d="M128.757101,254.126271 C193.589403,254.126271 189.540839,226.011081 189.540839,226.011081 L189.468564,196.884035 L127.600692,196.884035 L127.600692,188.138693 L214.042251,188.138693 C214.042251,188.138693 255.528417,192.843589 255.528417,127.427208 C255.52844,62.0108566 219.318366,64.3306589 219.318366,64.3306589 L197.707976,64.3306589 L197.707976,94.6863832 C197.707976,94.6863832 198.87285,130.896434 162.07613,130.896434 L100.714182,130.896434 C100.714182,130.896434 66.238745,130.339138 66.238745,164.215486 L66.238745,220.229038 C66.238745,220.229038 61.0044225,254.126271 128.757101,254.126271 L128.757101,254.126271 L128.757101,254.126271 Z M162.87116,234.539597 C156.715759,234.539597 151.740726,229.564564 151.740726,223.409162 C151.740726,217.253759 156.715759,212.278727 162.87116,212.278727 C169.026563,212.278727 174.001595,217.253759 174.001595,223.409162 C174.001618,229.564564 169.026563,234.539597 162.87116,234.539597 L162.87116,234.539597 L162.87116,234.539597 Z" fill="url(#linearGradient-2-dgi67)"></path>
+    </g></svg></span><span class="dg-label">Python</span></div><div class="dg-node dg-node--pill" data-id="pytorch" style="left: 490px; top: 244px;"><span class="dg-ic" data-icon="pytorch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 310" aria-hidden="true" focusable="false"><g>
+        <path d="M127.825375,0 L127.825375,45.053206 L58.6014385,114.274581 C22.3724498,151.019279 22.3761466,210.127594 58.612529,247.538772 L59.7216917,248.665757 C96.7421555,286.38472 157.511596,286.38472 195.230559,248.665757 C232.572333,212.015498 232.945751,152.088867 196.350813,114.295327 L195.230559,113.156889 L218.281037,90.106412 C268.572988,140.398363 268.572988,221.075034 218.281037,271.716235 C169.036835,322.008186 88.0109141,322.008186 37.7189632,271.716235 C-12.0700682,221.927203 -12.5679585,142.015808 36.2252922,91.6243293 L37.7189632,90.106412 L127.825375,0 Z M173.227831,50.9904502 C182.486323,50.9904502 189.991814,58.4959413 189.991814,67.7544338 C189.991814,77.0129263 182.486323,84.5184175 173.227831,84.5184175 C163.969338,84.5184175 156.463847,77.0129263 156.463847,67.7544338 C156.463847,58.4959413 163.969338,50.9904502 173.227831,50.9904502 Z" fill="#EE4C2C"></path>
+    </g></svg></span><span class="dg-label">PyTorch</span></div><div class="dg-node dg-node--pill" data-id="fastapi" style="left: 378px; top: 435px;"><span class="dg-ic" data-icon="fastapi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><g>
+        <path d="M128.000174,7.10542736e-15 C57.3307104,7.10542736e-15 0,57.3306183 0,127.999964 C0,198.669366 57.3307104,256.000056 128.000174,256.000056 C198.669334,256.000056 256,198.669366 256,127.999964 C256,57.3306183 198.669334,7.10542736e-15 128.000174,7.10542736e-15 Z M121.330642,230.60518 L121.330642,150.31662 L76.6976362,150.31662 L140.825663,25.3948123 L140.825663,105.683328 L183.791664,105.683328 L121.330642,230.60518 Z" fill="#009688"></path>
+    </g></svg></span><span class="dg-label">FastAPI</span></div><div class="dg-node dg-node--pill is-hit" data-id="gemini" style="left: 155px; top: 435px;"><span class="dg-ic" data-icon="gemini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><defs>
+        <filter id="filter0_f_10859_4895-dgi70" x="-19.8236" y="13.1523" width="39.2739" height="43.2171" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="2.45965" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <filter id="filter1_f_10859_4895-dgi70" x="-15.001" y="-40.257" width="84.8677" height="85.6878" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="11.8911" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <filter id="filter2_f_10859_4895-dgi70" x="-20.7758" y="11.9273" width="79.454" height="90.9166" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="10.1086" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <filter id="filter3_f_10859_4895-dgi70" x="-20.7758" y="11.9273" width="79.454" height="90.9166" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="10.1086" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <filter id="filter4_f_10859_4895-dgi70" x="-19.8449" y="15.459" width="79.7306" height="81.5048" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="10.1086" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <filter id="filter5_f_10859_4895-dgi70" x="29.8324" y="-11.5524" width="75.1172" height="73.7582" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="9.60613" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <filter id="filter6_f_10859_4895-dgi70" x="-38.5827" y="-16.2526" width="78.1352" height="78.7578" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="8.70591" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <filter id="filter7_f_10859_4895-dgi70" x="8.1068" y="-5.96578" width="78.877" height="77.5394" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="7.77473" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <filter id="filter8_f_10859_4895-dgi70" x="13.5873" y="-18.4881" width="56.2718" height="51.8102" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="6.95694" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <filter id="filter9_f_10859_4895-dgi70" x="-15.5259" y="-31.297" width="70.8565" height="69.3059" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="5.87598" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <filter id="filter10_f_10859_4895-dgi70" x="-14.1676" y="20.9644" width="55.5015" height="51.5714" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+          <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+          <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+          <feGaussianBlur stdDeviation="7.27253" result="effect1_foregroundBlur_10859_4895"></feGaussianBlur>
+        </filter>
+        <linearGradient id="paint0_linear_10859_4895-dgi70" x1="18.4474" y1="43.4202" x2="52.1528" y2="15.0035" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#4893FC"></stop>
+          <stop offset="0.27" stop-color="#4893FC"></stop>
+          <stop offset="0.777" stop-color="#969DFF"></stop>
+          <stop offset="1" stop-color="#BD99FE"></stop>
+        </linearGradient>
+    </defs>
+    <g>
+        <path d="M 228.265 114.441 C 208.544 105.951 191.291 94.307 176.489 79.514 C 161.697 64.725 150.053 47.458 141.559 27.735 C 138.302 20.174 135.684 12.411 133.675 4.44 C 133.02 1.836 130.686 0 127.999 0 C 125.318 0 122.978 1.836 122.325 4.44 C 120.318 12.411 117.7 20.17 114.443 27.735 C 105.949 47.458 94.302 64.725 79.514 79.514 C 64.72 94.307 47.456 105.951 27.735 114.441 C 20.172 117.7 12.406 120.318 4.438 122.33 C 1.834 122.982 0 125.32 0 127.999 C 0 130.689 1.834 133.022 4.438 133.677 C 12.406 135.684 20.169 138.306 27.735 141.563 C 47.456 150.053 64.713 161.702 79.514 176.493 C 94.309 191.282 105.949 208.548 114.443 228.267 C 117.7 235.828 120.318 243.598 122.325 251.564 C 122.978 254.171 125.318 256 127.999 256 C 130.686 256 133.02 254.171 133.675 251.564 C 135.684 243.598 138.302 235.836 141.559 228.267 C 150.053 208.548 161.697 191.289 176.489 176.493 C 191.282 161.702 208.544 150.053 228.265 141.563 C 235.828 138.306 243.596 135.684 251.562 133.677 C 254.166 133.022 256 130.689 256 127.999 C 256 125.32 254.166 122.982 251.562 122.33 C 243.596 120.318 235.836 117.7 228.265 114.441 Z" fill="white" style=""></path>
+        <g filter="url(#filter0_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <ellipse cx="14.4072" cy="16.9504" rx="14.4072" ry="16.9504" transform="matrix(0.942341 0.334654 -0.334652 0.942342 -8.09058 13.9664)" fill="#FFE432"></ellipse>
+        </g>
+        <g filter="url(#filter1_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <ellipse cx="27.4329" cy="2.5869" rx="18.6516" ry="19.0617" fill="#FC413D"></ellipse>
+        </g>
+        <g filter="url(#filter2_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <ellipse cx="18.9512" cy="57.3856" rx="19.4934" ry="25.2529" transform="rotate(-2.79865 18.9512 57.3856)" fill="#00B95C"></ellipse>
+        </g>
+        <g filter="url(#filter3_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <ellipse cx="18.9512" cy="57.3856" rx="19.4934" ry="25.2529" transform="rotate(-2.79865 18.9512 57.3856)" fill="#00B95C"></ellipse>
+        </g>
+        <g filter="url(#filter4_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <ellipse cx="20.0204" cy="56.2114" rx="19.1065" ry="21.0345" transform="rotate(-31.3178 20.0204 56.2114)" fill="#00B95C"></ellipse>
+        </g>
+        <g filter="url(#filter5_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <ellipse cx="67.391" cy="25.3267" rx="18.3463" ry="17.6668" fill="#3186FF"></ellipse>
+        </g>
+        <g filter="url(#filter6_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <ellipse cx="21.222" cy="22.3842" rx="21.222" ry="22.3842" transform="matrix(0.795985 0.605316 -0.605314 0.795987 -2.85815 -7.53723)" fill="#FBBC04"></ellipse>
+        </g>
+        <g filter="url(#filter7_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <ellipse cx="24.4687" cy="22.6039" rx="24.4687" ry="22.6039" transform="matrix(0.824033 0.566542 -0.566539 0.824035 40.1882 0.315002)" fill="#3186FF"></ellipse>
+        </g>
+        <g filter="url(#filter8_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <path d="M54.9838 -2.33625C57.8168 1.51558 54.1765 9.00477 46.8529 14.3913C39.5293 19.7779 31.2957 21.022 28.4627 17.1702C25.6296 13.3184 29.27 5.82919 36.5935 0.442635C43.9171 -4.94392 52.1507 -6.18807 54.9838 -2.33625Z" fill="#749BFF"></path>
+        </g>
+        <g filter="url(#filter9_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <ellipse cx="19.9023" cy="3.35597" rx="27.9712" ry="17.3877" transform="rotate(-42.848 19.9023 3.35597)" fill="#FC413D"></ellipse>
+        </g>
+        <g filter="url(#filter10_f_10859_4895-dgi70)" transform="matrix(3.9436, 0, 0, 3.9436, -0.101332, -0.048709)" mask="url(#mask0_10859_4895-dgi70)">
+          <ellipse cx="13.5831" cy="46.7501" rx="14.9887" ry="8.71667" transform="rotate(35.592 13.5831 46.7501)" fill="#FFEE48"></ellipse>
+        </g>
+        <mask id="mask0_10859_4895-dgi70" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="65" height="65">
+          <path d="M32.4473 0C33.1278 0 33.7197 0.464783 33.8857 1.125C34.3947 3.14441 35.0586 5.11414 35.8848 7.03027C38.0369 12.0299 40.99 16.406 44.7393 20.1553C48.4903 23.9045 52.8647 26.8576 57.8643 29.0098C59.7821 29.8359 61.7502 30.4998 63.7695 31.0088C64.4297 31.1748 64.8944 31.7668 64.8945 32.4473C64.8945 33.1278 64.4298 33.7198 63.7695 33.8857C61.7502 34.3947 59.7803 35.0586 57.8643 35.8848C52.8646 38.037 48.4885 40.99 44.7393 44.7393C40.99 48.4904 38.037 52.8646 35.8848 57.8643C35.0586 59.7822 34.3947 61.7502 33.8857 63.7695C33.7198 64.4298 33.1278 64.8945 32.4473 64.8945C31.7668 64.8944 31.1748 64.4297 31.0088 63.7695C30.4998 61.7502 29.8359 59.7803 29.0098 57.8643C26.8576 52.8647 23.9063 48.4885 20.1553 44.7393C16.4041 40.99 12.0299 38.0369 7.03027 35.8848C5.1123 35.0586 3.14441 34.3947 1.125 33.8857C0.464783 33.7197 0 33.1278 0 32.4473C8.67651e-05 31.7668 0.464826 31.1748 1.125 31.0088C3.14442 30.4998 5.11413 29.836 7.03027 29.0098C12.03 26.8575 16.406 23.9046 20.1553 20.1553C23.9046 16.406 26.8575 12.03 29.0098 7.03027C29.836 5.11229 30.4998 3.14442 31.0088 1.125C31.1748 0.464826 31.7668 8.67651e-05 32.4473 0Z" fill="black"></path>
+          <path d="M32.4473 0C33.1278 0 33.7197 0.464783 33.8857 1.125C34.3947 3.14441 35.0586 5.11414 35.8848 7.03027C38.0369 12.0299 40.99 16.406 44.7393 20.1553C48.4903 23.9045 52.8647 26.8576 57.8643 29.0098C59.7821 29.8359 61.7502 30.4998 63.7695 31.0088C64.4297 31.1748 64.8944 31.7668 64.8945 32.4473C64.8945 33.1278 64.4298 33.7198 63.7695 33.8857C61.7502 34.3947 59.7803 35.0586 57.8643 35.8848C52.8646 38.037 48.4885 40.99 44.7393 44.7393C40.99 48.4904 38.037 52.8646 35.8848 57.8643C35.0586 59.7822 34.3947 61.7502 33.8857 63.7695C33.7198 64.4298 33.1278 64.8945 32.4473 64.8945C31.7668 64.8944 31.1748 64.4297 31.0088 63.7695C30.4998 61.7502 29.8359 59.7803 29.0098 57.8643C26.8576 52.8647 23.9063 48.4885 20.1553 44.7393C16.4041 40.99 12.0299 38.0369 7.03027 35.8848C5.1123 35.0586 3.14441 34.3947 1.125 33.8857C0.464783 33.7197 0 33.1278 0 32.4473C8.67651e-05 31.7668 0.464826 31.1748 1.125 31.0088C3.14442 30.4998 5.11413 29.836 7.03027 29.0098C12.03 26.8575 16.406 23.9046 20.1553 20.1553C23.9046 16.406 26.8575 12.03 29.0098 7.03027C29.836 5.11229 30.4998 3.14442 31.0088 1.125C31.1748 0.464826 31.7668 8.67651e-05 32.4473 0Z" fill="url(#paint0_linear_10859_4895-dgi70)"></path>
+        </mask>
+    </g></svg></span><span class="dg-label">Gemini</span></div><div class="dg-node dg-node--pill is-hit" data-id="docker" style="left: 43px; top: 244px;"><span class="dg-ic" data-icon="docker"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 185" aria-hidden="true" focusable="false"><g>
+        <path d="M250.715745,70.4971666 C244.951102,66.4973277 231.740464,64.997388 221.412146,66.9973071 C220.211179,56.9977092 214.68673,48.2480609 205.078993,40.4983724 L199.554544,36.4985331 L195.711449,42.248302 C190.90758,49.7480006 188.505646,60.2475786 189.226226,70.2471769 C189.46642,73.7470364 190.667387,79.9967847 194.270289,85.496564 C190.90758,87.4964838 183.941971,89.996383 174.814621,89.996383 L1.15476998,89.996383 L0.674383104,91.9963028 C-1.00697093,101.9959 -1.00697093,133.244645 18.6888904,157.243681 C33.5808831,175.492947 55.6786788,184.742575 84.7420842,184.742575 C147.672763,184.742575 194.270289,154.493791 216.127891,99.7459909 C224.774854,99.9959813 243.269748,99.7459909 252.637292,80.996745 C252.877486,80.4967649 253.357872,79.4968046 255.039227,75.7469554 L256,73.7470364 L250.715745,70.4971666 L250.715745,70.4971666 Z M139.986573,0 L113.565295,0 L113.565295,24.9989952 L139.986573,24.9989952 L139.986573,0 L139.986573,0 Z M139.986573,29.9987943 L113.565295,29.9987943 L113.565295,54.9977896 L139.986573,54.9977896 L139.986573,29.9987943 L139.986573,29.9987943 Z M108.761427,29.9987943 L82.3401495,29.9987943 L82.3401495,54.9977896 L108.761427,54.9977896 L108.761427,29.9987943 L108.761427,29.9987943 Z M77.5362814,29.9987943 L51.1150037,29.9987943 L51.1150037,54.9977896 L77.5362814,54.9977896 L77.5362814,29.9987943 L77.5362814,29.9987943 Z M46.311135,59.9975886 L19.8898576,59.9975886 L19.8898576,84.9965839 L46.311135,84.9965839 L46.311135,59.9975886 L46.311135,59.9975886 Z M77.5362814,59.9975886 L51.1150037,59.9975886 L51.1150037,84.9965839 L77.5362814,84.9965839 L77.5362814,59.9975886 L77.5362814,59.9975886 Z M108.761427,59.9975886 L82.3401495,59.9975886 L82.3401495,84.9965839 L108.761427,84.9965839 L108.761427,59.9975886 L108.761427,59.9975886 Z M139.986573,59.9975886 L113.565295,59.9975886 L113.565295,84.9965839 L139.986573,84.9965839 L139.986573,59.9975886 L139.986573,59.9975886 Z M171.211719,59.9975886 L144.790441,59.9975886 L144.790441,84.9965839 L171.211719,84.9965839 L171.211719,59.9975886 L171.211719,59.9975886 Z" fill="#2396ED" fill-rule="nonzero"></path>
+    </g></svg></span><span class="dg-label">Docker</span></div><div class="dg-node dg-node--pill" data-id="cloudflare" style="left: 136px; top: 53px;"><span class="dg-ic dg-ic--wide" data-icon="cloudflare"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 117" aria-hidden="true" focusable="false"><g>
+        <path d="M205.519951,50.8125742 C204.661781,50.8125742 203.815314,50.8437762 202.968846,50.871078 C202.831721,50.8784556 202.696997,50.9101509 202.570968,50.9646842 C202.115855,51.1195467 201.769635,51.4935902 201.650387,51.9592502 L198.022668,64.6311918 C196.45846,70.0798536 197.039673,75.1111876 199.668794,78.8047329 C202.079471,82.2213599 206.089465,84.226093 210.957627,84.4601084 L230.63702,85.6535877 C231.222135,85.6847899 231.729236,85.9656084 232.037396,86.4297393 C232.364426,86.9319605 232.438017,87.5581091 232.236336,88.1224517 C231.912697,89.0468783 231.078269,89.6966401 230.102615,89.783962 L209.654769,90.9774413 C198.545372,91.4922754 186.593409,100.556477 182.400078,111.609811 L180.925586,115.51007 C180.796838,115.838108 180.834315,116.208105 181.026226,116.503672 C181.218139,116.79924 181.540899,116.984051 181.892978,117 L252.317508,117 C253.159095,117.003367 253.899541,116.444915 254.127466,115.634879 C255.378255,111.139455 256.008217,106.494098 256,101.827962 C256,73.6680919 233.41827,50.8437762 205.551158,50.8437762" fill="#FBAD41"></path>
+        <path d="M174.781871,115.36186 L176.08473,110.779056 C177.652839,105.330394 177.071624,100.29906 174.446405,96.6055149 C172.027927,93.1888881 168.021834,91.184155 163.149771,90.9501394 L70.8380116,89.7566601 C70.2555718,89.7460583 69.7133301,89.4575773 69.379123,88.9805087 C69.0507868,88.4789246 68.97575,87.8527387 69.1762829,87.2877963 C69.502798,86.3573288 70.346548,85.7062594 71.3295088,85.6262859 L164.503339,84.4328067 C175.565927,83.9218728 187.517891,74.8537706 191.71122,63.8004365 L197.024071,49.7595042 C197.238085,49.1642337 197.294308,48.5220696 197.180101,47.8990807 C191.126105,20.511462 166.910115,0 137.958588,0 C111.269509,0 88.62553,17.4029556 80.5002228,41.5962621 C75.0297818,37.4367347 68.1785531,35.5201492 61.3435337,36.2373062 C48.5490029,37.5243917 38.250966,47.9458838 36.9793145,60.8791426 C36.6500607,64.1093172 36.8876784,67.3721713 37.6814534,70.5205828 C16.7733178,71.1446242 0,88.4539736 0,109.725986 C0,111.648814 0.136527005,113.54434 0.413481787,115.393062 C0.527528867,116.290245 1.29161639,116.962286 2.1961344,116.96097 L172.675455,116.96097 C173.661494,116.944738 174.519026,116.281033 174.781871,115.330658" fill="#F6821F"></path>
+    </g></svg></span><span class="dg-label">Cloudflare</span></div></div></div>
+        <button class="loop-pause dg-pause" type="button" data-corner="br" aria-pressed="false" aria-label="Pause animation" data-state="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.5h2.5v9H3.5zM8 2.5h2.5v9H8z"></path></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. BENCHMARKS & DEPLOYMENT COMPARISON (comparison-table, 1 screen — calm) -->
+  <section class="section ground-surface" id="benchmarks" aria-labelledby="bench-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="bench-h">Two deployment tracks, one codebase</h2>
+        <p class="muted">Run SwarRelay on your own 6 GB NVIDIA GPU behind Cloudflare Tunnel, or on a dedicated cloud GPU container. Commercial engagements are priced on request.</p>
+      </div>
+      <div class="cmp" role="table" aria-label="Deployment comparison between Self-Hosted Edge GPU and Managed Cloud GPU">
+        <div class="cmp__row cmp__row--head" role="row">
+          <div role="columnheader"><p class="cmp__label">Specification</p></div>
+          <div role="columnheader"><h3 class="cmp__head-title">Self-Hosted Edge GPU</h3><p class="cmp__head-sub">Price on request · 6 GB+ RTX host</p></div>
+          <div role="columnheader"><h3 class="cmp__head-title">Managed Cloud GPU</h3><p class="cmp__head-sub">Price on request · Docker GPU VM</p></div>
+        </div>
+        <div class="cmp__row" role="row">
+          <div class="cmp__label" role="cell">Languages included</div>
+          <div class="cmp__val" role="cell" data-col="Self-Hosted Edge GPU">Chhattisgarhi, Hindi, English</div>
+          <div class="cmp__val" role="cell" data-col="Managed Cloud GPU">Chhattisgarhi, Hindi, English + custom dialect adapters</div>
+        </div>
+        <div class="cmp__row" role="row">
+          <div class="cmp__label" role="cell">Measured live TTFA</div>
+          <div class="cmp__val" role="cell" data-col="Self-Hosted Edge GPU">2.06 s median (34 ms FAQ cache)</div>
+          <div class="cmp__val" role="cell" data-col="Managed Cloud GPU">Sub-2.0 s target on L4 / T4 GPU</div>
+        </div>
+        <div class="cmp__row" role="row">
+          <div class="cmp__label" role="cell">Local GPU footprint</div>
+          <div class="cmp__val" role="cell" data-col="Self-Hosted Edge GPU">~4.5 GB VRAM + CPU INT8 BGE-M3</div>
+          <div class="cmp__val" role="cell" data-col="Managed Cloud GPU">Isolated Docker containers per service</div>
+        </div>
+        <div class="cmp__row" role="row">
+          <div class="cmp__label" role="cell">Caller channels</div>
+          <div class="cmp__val" role="cell" data-col="Self-Hosted Edge GPU">Browser Web Audio + Bluetooth Phone Bridge</div>
+          <div class="cmp__val" role="cell" data-col="Managed Cloud GPU">HTTPS/WSS browser client + Twilio / SIP bridge</div>
+        </div>
+        <div class="cmp__row" role="row">
+          <div class="cmp__label" role="cell">Grounding and safety</div>
+          <div class="cmp__val" role="cell" data-col="Self-Hosted Edge GPU">FAISS + BM25 + Answer Guard + citation check</div>
+          <div class="cmp__val" role="cell" data-col="Managed Cloud GPU">Custom PDF ingestion, FAQ cache, escalation logs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ (1 screen — calm) -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p class="muted">How SwarRelay handles hardware, dialects, document updates, and its current platform limits.</p>
+          <a class="link" href="#demo">Request a walkthrough<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item">
+            <h3>What hardware is needed to run the stack?</h3>
+            <p>One NVIDIA GPU with 6 GB VRAM runs Faster-Whisper, Meta MMS-1B, and Coqui VITS (~4.5 GB total) while BAAI/bge-m3 embeddings run quantized on CPU RAM.</p>
+          </div>
+          <div class="faq__item">
+            <h3>Does it work on Linux and Windows?</h3>
+            <p>Yes. Chhattisgarhi and Hindi VITS run on CUDA on both systems. English TTS uses Windows SAPI on Windows and falls back to browser Web Speech on Linux until Piper/Kokoro packaging lands.</p>
+          </div>
+          <div class="faq__item">
+            <h3>What happens when a caller asks off-topic questions?</h3>
+            <p>Answer Guard blocks ungrounded replies before synthesis, speaks a polite refusal in the caller's language, and writes an escalation ticket for your staff.</p>
+          </div>
+          <div class="faq__item">
+            <h3>How fast can we update policies or catalogues?</h3>
+            <p>Drop updated PDFs or Markdown files into the ingestion folder and rebuild the FAISS and BM25 index. The 2,523-chunk campus index stays under 10 MB on disk.</p>
+          </div>
+          <div class="faq__item">
+            <h3>Can it connect to tools besides PDFs?</h3>
+            <p>Yes. Our Kisan Saathi reference build runs 12 FastMCP stdio tools for live stock lookup, cart management, and deterministic quantity formulas with file-locked state.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. DEMO BOOKING FORM (1 screen — calm) -->
+  <section class="section ground-surface" id="demo" aria-labelledby="demo-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="demo-h">Book a live voice walkthrough</h2>
+          <p class="t-lead">Test SwarRelay over a browser microphone or live phone bridge against your own sample documents in Chhattisgarhi, Hindi, or English.</p>
+          <p class="muted">Built by Punyansh Thakur, Harsh Dadsena, and Aakash Sen in Naya Raipur, Chhattisgarh. Pricing is scoped per document corpus and deployment target.</p>
+        </div>
+        <div class="demo-form-box span-6 start-7">
+          <form class="form" action="mailto:demo@swarrelay.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your live demo request is in. We reply with available walkthrough slots." novalidate="">
+            <div class="field">
+              <label for="f-name">Full name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required="" aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden="">Write your name so we know who to address.</p>
+            </div>
+            <div class="field">
+              <label for="f-email">Work email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required="" aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden="">Write an email address with an @ symbol.</p>
+            </div>
+            <div class="field">
+              <label for="f-org">Organization</label>
+              <input id="f-org" name="organization" type="text" autocomplete="organization" required="" aria-describedby="f-org-err">
+              <p class="field__error" id="f-org-err" hidden="">Write your university, clinic, or company name.</p>
+            </div>
+            <div class="field">
+              <label for="f-lang">Target languages and channel</label>
+              <input id="f-lang" name="languages" type="text" autocomplete="off" required="" aria-describedby="f-lang-err">
+              <p class="field__error" id="f-lang-err" hidden="">List the languages and whether you need web, phone, or both.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Book a live demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></button>
+            </div>
+            <p class="form__status" role="status" data-form-status=""></p>
+            <p class="t-small muted">Send a sample PDF ahead of the call to test live retrieval on your own rules.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER.CLOSING (dealt footer-statement + close-word, 1 screen) -->
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Hear your documents answer in two seconds</h2>
+          <p class="t-lead">Chhattisgarhi, Hindi, and English voice agents ready for web and phone deployment.</p>
+        </div>
+        <a class="btn btn--primary" href="#demo">Book a live demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">SwarRelay</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>SwarRelay</a>
+          <p class="footer__lede">Multilingual voice-to-voice AI agents, Naya Raipur.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="#console">Live console</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#pipeline">Turn loop</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Architecture</h3><ul><li><a href="#deployments">Open stack</a></li><li><a href="#statement">Verified results</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Benchmarks</h3><ul><li><a href="#benchmarks">Edge vs cloud</a></li><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Demo</h3><ul><li><a href="#demo">Live walkthrough</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>© 2026 SwarRelay &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></span>
+        <div class="socials"></div>
+        <span class="credits">Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute; pointer-events: none;"><filter id="mo-lt-1" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.013" numOctaves="1" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg></body></html>
